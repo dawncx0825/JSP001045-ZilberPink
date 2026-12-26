@@ -1,0 +1,386 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\definecolor{ink}{RGB}{21,70,101}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Optimal subvarieties in semiabelian fibres},pdfauthor={Xiru An}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ga}{\mathbb G}
+\newcommand{\Opt}{\operatorname{Opt}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\spc}[1]{\langle #1\rangle}
+\newcommand{\OA}{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{\vspace{-2em}Optimal subvarieties in semiabelian fibres\\[3pt]
+\large A kernel comparison for Zilber--Pink}
+\author{\href{https://github.com/dawncx0825}{Xiru An}}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A point on a semiabelian variety gives a one-motive. The kernel of its
+Mumford--Tate group over the group of the underlying semiabelian variety
+determines a connected subgroup of the fibre. We use these subgroups to
+measure exactly the change in defect differences on passing to a universal
+mixed Shimura variety. Every optimum in the fibre remains optimal in the
+total space. Applying the degree theorem of the OpenAI preprint gives one
+bound for all fibres of a fixed family and implies maximal atypical
+finiteness in both settings of MathDB 316098.
+\end{abstract}
+
+\section{Statement and inputs}
+All varieties are complex. Subvarieties below are nonempty, irreducible and
+closed unless specified otherwise. In a semiabelian variety $G$ the specials
+are $t+H$ for $t$ torsion and $H$ a connected algebraic subgroup. In a mixed
+Shimura variety $X$ we take Pink's special subvarieties, the irreducible
+images from connected components of subdata, including Hecke translates.
+Write $a_X(Z)=\dim\spc{Z}_X$ for the dimension of the smallest special
+containing $Z$, and $\delta_X(Z)=a_X(Z)-\dim Z$. In either setting define
+\[
+ \Opt_X(V)=\{W\subseteq V:\ \delta_X(W)<\delta_X(U)
+                         \text{ whenever }W\subsetneq U\subseteq V\}.
+\]
+This includes $V$. We use the fixed ambient dimension in the following
+formulation of \href{https://mathdb.com/p/316098/zilber-pink-conjecture}{MathDB 316098}.
+
+\begin{thm}\label{main}
+For either ambient variety $X$ above and any $V\subseteq X$, there are
+finitely many inclusion-maximal $W$ which occur as a component of $V\cap T$
+for some special $T$ with
+\[
+                   \dim W+\dim X>\dim V+\dim T .
+\]
+In fact $\Opt_X(V)$ is finite.
+\end{thm}
+
+\paragraph{External input and status.}
+We invoke the mathematical theorem stated in \cite[Theorem 1.1]{OAI}.
+For a fixed mixed Shimura variety $P$ and a locally closed projective
+embedding $j$, it gives a recursive function $F_{P,j}$ such that
+\begin{equation}\label{O}
+ \sum_{Z\in\Opt_P(V)}\deg_j Z\le F_{P,j}(d)
+                  \qquad(\deg_j V\le d).
+\end{equation}
+Degrees are taken after projective closure. The cited result allows
+irreducible locally closed $V$ over $\C$, with no genericity requirement.
+For those inputs optimality uses relative closedness in $V$.
+Our deduction depends on this preprint. We do not independently certify its
+proof or claim a verified Lean solution.
+
+\section{A fibrewise comparison}
+Let $P=\mathcal P^\times_{g,n}\to B=(\mathcal A_g^\vee)^{[n]}$ be the
+universal semiabelian scheme of toric rank $n$ over the $n$-fold fibre
+power of the dual universal abelian scheme. Fix a polarization type and a
+sufficiently fine level on the abelian moduli space. We take $g,n\ge1$
+and deal with the boundary cases in Section~\ref{finish}. This is a
+mixed Shimura variety, and a point $b$ of $B$ specifies an extension
+$G=P_b$ of the corresponding abelian variety by $\Ga_m^n$.
+Every such extension occurs, by the classification by $n$ points of
+the dual abelian variety \cite[Proposition 2.10 and Section 5.1]{GH}.
+Always take closures in the full $P$ or in $G$, as indicated.
+
+Write $\spc Z_G=t_Z+C_Z$ with $C_Z$ connected. These closures exist.
+Indeed a nonempty intersection of two torsion cosets is a finite union
+of torsion cosets. Multiplication by a common multiple of the orders
+takes a point of the intersection into the intersection of the groups.
+A further multiple puts it in the identity component, where divisibility
+permits subtracting a point of that component to leave a torsion point.
+Minimal dimension and irreducibility now give the smallest coset.
+For mixed Shimura closures we use \cite[Section 2]{OAI}.
+
+\begin{thm}\label{transfer}
+There are canonical connected subgroups $D_Z\subseteq C_Z$ attached to
+subvarieties of $G$. For every $W\subseteq U\subseteq G$,
+\[
+ D_W\subseteq D_U,\qquad C_U=D_U+C_W,\qquad
+ a_P(U)=a_B(b)+\dim D_U .
+\]
+In particular
+\begin{align}
+ &\big(\delta_P(U)-\delta_P(W)\big)
+      -\big(\delta_G(U)-\delta_G(W)\big) \nonumber\\
+ &\hspace{3em}=\dim(D_U\cap C_W)-\dim D_W\ \ge 0 .\label{gain}
+\end{align}
+Consequently $\Opt_G(V)\subseteq\Opt_P(V)$ for every $V\subseteq G$.
+\end{thm}
+
+\paragraph{Relation to earlier comparisons.}
+Dill and Ottolini \cite[Proposition 4.1, Example 4.2(ii), Lemma 4.3]{DO}
+compare torsion and Ribet defects and relate the latter to total-space
+defect. See also their proof of Theorem 8.2. The comparison above is
+closely related to their argument with base a point. Gu and Huang
+\cite[Theorem 7.12]{GH} deduce non-density, using a sum of two subgroups
+to control codimension. We give a direct proof of the subgroup identities
+and the exact error term in \eqref{gain} using rational Hodge structures.
+It avoids classifying special fibres, spreading torsion cosets and
+passing from non-density to finiteness. We make no priority claim for
+the conjecture or for the implication between the two settings.
+
+\section{The translation kernel}
+Put $L=H_1(G,\Q)$ and $L_\Z=H_1(G,\Z)$. For $x\in G(\C)$ let $E_x$ be
+the rational Hodge realization of $[\Z\xrightarrow{1\mapsto x}G]$.
+It fits into
+\[
+             0\longrightarrow L\longrightarrow E_x
+              \longrightarrow\Q(0)\longrightarrow0.
+\]
+Here and below we use the following concrete facts about this description.
+
+\begin{itemize}
+\item Deligne's equivalence \cite[10.1.3--10.1.4]{Del} identifies the
+semiabelian part with mixed Hodge structures of types
+$(-1,0),(0,-1),(-1,-1)$ with polarizable weight $-1$ graded part.
+A rational sub-Hodge structure $K\subseteq L$ gives a unique connected
+algebraic subgroup $D\subseteq G$ with $H_1(D,\Q)=K$. Indeed, take the
+lattice $K\cap L_\Z$, apply the equivalence to the inclusion and take the
+image. The induced map of Lie algebras is injective by strictness for $F$.
+The analytic description $G(\C)=L_\C/(F^0L_\C+L_\Z)$ identifies the
+image and gives uniqueness. Thus $\dim D=\dim_\C K_\C/F^0K_\C$.
+\item With the kernel and quotient marked, the rational extension class
+is represented by $x$ modulo torsion. Explicitly, subtract a lift of $1$
+in $F^0$ from a rational lift of $1$. This gives a class in
+$L_\C/(F^0L_\C+L)$, and changing either lift accounts for exactly this
+ambiguity. With the integral lift it is the formula for $x$ in Deligne's
+inverse construction. For $K=H_1(D,\Q)$ the extension $E_x/K$ represents
+the image of $x$ in $G/D$ modulo torsion. In particular it splits if
+$x$ is torsion modulo $D$, and points in one $D$-coset yield isomorphic
+marked quotient extensions.
+\end{itemize}
+
+Write $M_x=\MT(E_x)$ and $M=\MT(L)$ for the rational Mumford--Tate
+groups, using the functorial Deligne splitting. Equivalently each is the
+smallest rational algebraic group containing the image of the corresponding
+complex splitting torus. Restriction $M_x\to M$ is onto by minimality
+(take the inverse image of any candidate). Its kernel acts trivially
+on $L$ and on $\Q(0)$, hence consists of translations
+\[
+   e\longmapsto e+\bar e\,k,\qquad \bar e\in\Q,\quad k\in L,
+\]
+where $e\in E_x$ and $\bar e$ denotes its image in $\Q(0)$. In characteristic zero this
+algebraic subgroup of the vector group is a rational vector subspace
+$K_x\subseteq L$. Conjugation acts on translations via $M$, so $K_x$
+is a sub-Hodge structure. Let $D_x$ be the connected subgroup it defines.
+All these descriptions are independent of the choice of lift of $1$.
+
+\begin{lem}\label{point}
+For every $x\in G$ one has $a_P(x)=a_B(b)+\dim D_x$.
+\end{lem}
+\begin{proof}
+We spell out the dictionary between groups and domains used here.
+In the period description of \cite[Remark 5.2, Lemmas 5.4 and 5.6,
+Remark 5.5, Proposition 5.8 and Corollary 5.9]{GH}, the three blocks of
+the faithful representation are the toric lattice, the abelian homology
+and the last copy of $\Z$. Forgetting the last column gives the base
+datum. At a fixed lift the two flags are exactly those on $E_x$ and
+$L$. The splitting homomorphism on the representation gives the
+Deligne bigrading: modulo the weight $-2$ translations it is real,
+and these translations act only from type $(0,0)$ to $(-1,-1)$.
+Thus conjugation interchanges bidegrees up to terms strictly lower
+in both indices, as required for the canonical splitting
+\cite[Proposition 1.2(c) and Sections 2.1, 2.18]{Pink}.
+Both representations contain $\Q(1)$ in $W_{-2}L=\Q(1)^n$,
+so adjoining the Tate character adds no kernel. Thus the minimal rational groups at
+the two lifts are $M_x$ and $M$.
+
+By the smallest-subdomain and dimension calculation of
+\cite[Sections 2.2--2.4]{OAI}, the special dimension at either point
+is $\dim_\C(\Lie H_\C/F^0\Lie H_\C)$ for that minimal group $H$.
+Indeed its connected orbit gives the smallest special through the
+point, and the negative first-index directions are the pure tangent
+directions, half the weight $-1$ dimension and all of weight $-2$.
+Discrete quotients preserve dimension. The exact sequence on Lie
+algebras has kernel $K_x$ with its given bigrading, since the source
+of the translations is $\Q(0)$. Taking the negative first-index
+summands is exact. Subtraction gives the assertion.
+\end{proof}
+
+\begin{lem}\label{sat}
+For each connected algebraic subgroup $D\subseteq G$ the set
+\[
+                  \{x\in G(\C):D_x\subseteq D\}
+\]
+is a countable union of whole $D$-cosets. It contains every torsion
+translate of $D$.
+\end{lem}
+\begin{proof}
+Set $K=H_1(D,\Q)$. The image of $M_x$ on $E_x/K$ is the smallest
+rational group containing its splitting homomorphism, by functoriality
+and the inverse-image argument. The kernel of $M_x\to M$ acts trivially
+there if and only if $K_x\subseteq K$. Equivalently, the marked extension
+$E_x/K$ belongs to the tensor category generated by $L$. This is the case $N=\Q(0)$ of
+\cite[Theorem 3.3.1]{EM}. No semisimplicity of $L$ is needed.
+
+Here are details of the equivalence. The category generated by $E_x$
+is the category of rational representations of $M_x$ with the underlying
+vector-space functor. Its full tensor subcategory generated by $L$ consists
+exactly of representations factoring through the quotient $M$. This
+is the standard tensor description of Mumford--Tate groups
+\cite[IV, Proposition 1.2]{Milne}: the rational subobjects of tensor
+constructions are precisely the subspaces stable under the splitting
+torus, hence under its smallest rational group. Equivalently, one
+can test the kernel directly on the representation $E_x/K$.
+A split extension belongs to the smaller category, so the torsion
+assertion follows. The test depends only on the marked class and is
+constant on each $D$-coset.
+
+There are at most countably many objects up to isomorphism in the category
+generated by $L$. Every object is a subquotient of a finite sum of tensor
+products of $L$ and its dual, and a finite-dimensional rational vector
+space has countably many rational subspaces. For each object there are
+only countably many choices of maps from $L/K$ and to $\Q(0)$.
+Thus only countably many marked extension classes qualify.
+Each class accounts for at most countably many $D$-cosets since the
+torsion of $G/D$ is a countable union of finite groups.
+\end{proof}
+
+\begin{prop}\label{generic}
+For $Z\subseteq G$ there exists a unique connected subgroup $D_Z$ which
+occurs as $D_x$ for some $x\in Z$ and contains all $D_y$ for $y\in Z$.
+Moreover $Z\subseteq x+D_Z$ for such $x$, and
+\[
+       D_Z\subseteq C_Z,\qquad a_P(Z)=a_B(b)+\dim D_Z .
+\]
+\end{prop}
+\begin{proof}
+There are countably many possible connected subgroups, as their rational
+homology subspaces determine them. For each subgroup $D$, use
+Lemma~\ref{sat} and discard from $Z$ its intersections with the listed
+cosets that do not contain $Z$. Also discard intersections with specials
+of $P$ not containing $Z$, a countable family by \cite[Section 2.3]{OAI}.
+Over $\C$ these countably many proper closed subsets cannot cover $Z$
+(for instance use Baire on its smooth locus).
+
+Take a remaining $x$ and set $D_Z=D_x$. The list for $D_x$ contains the
+coset $x+D_x$, so this coset contains $Z$. Hence $D_y\subseteq D_x$
+for every $y\in Z$. This proves uniqueness, and any $y$ attaining the
+same group has $y+D_Z=x+D_Z$. The torsion assertion of Lemma~\ref{sat}
+applied to $t_Z+C_Z$ gives $D_Z\subseteq C_Z$. Finally the two special
+closures of $x$ and $Z$ in $P$ agree, so Lemma~\ref{point} applies.
+\end{proof}
+
+\section{Transfer and finiteness}\label{finish}
+\begin{proof}[Proof of Theorem~\ref{transfer}]
+If $W\subseteq U$, Proposition~\ref{generic} gives
+$D_W\subseteq D_U$, and minimality of the torsion cosets gives
+$C_W\subseteq C_U$. For $w\in W$ we have
+\[
+             U\subseteq w+D_U\subseteq t_W+C_W+D_U .
+\]
+The last set is a torsion coset, since the sum is the image of a
+homomorphism of connected algebraic groups. Thus $C_U\subseteq C_W+D_U$.
+Both summands are already in $C_U$. The dimension formula for addition
+gives
+\[
+   \dim C_U-\dim C_W=\dim D_U-\dim(D_U\cap C_W).
+\]
+Subtract this from $a_P(U)-a_P(W)=\dim D_U-\dim D_W$.
+The ordinary dimensions of $U,W$ cancel from the difference of defect
+gaps, proving \eqref{gain}. Since $D_W\subseteq D_U\cap C_W$, every
+strict comparison needed for optimality in $G$ persists in $P$.
+The competing subvarieties of $V$ are identical in the two calculations
+because the fibre is closed.
+\end{proof}
+
+\begin{cor}\label{uniform}
+Fix $P$ and $j$ as above. With the function of \eqref{O}, for every
+$b\in B(\C)$ and every $V\subseteq P_b$ of $j$-degree at most $d$,
+\[
+                 \sum_{Z\in\Opt_{P_b}(V)}\deg_j Z\le F_{P,j}(d).
+\]
+\end{cor}
+\begin{proof}
+Use the inclusion of Theorem~\ref{transfer} in \eqref{O}. The embedding
+and the degree on both sides of the inclusion are the same.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For mixed Shimura varieties apply \eqref{O} directly, using
+quasi-projectivity. The special convention in \cite[Section 1]{OAI}
+allows all the indicated Hecke translates and includes the pure case.
+One may work on the component containing $V$, since components are
+open and closed of the same dimension. No raising of the input level is
+required. For semiabelian varieties with both ranks positive use
+Corollary~\ref{uniform}. In both cases each degree is at least one.
+
+For any remaining $G$ embed it as a factor in $G'=G\times E\times\Ga_m$
+using the identities in the two added factors, with $E$ an elliptic curve.
+The image is a connected subgroup, hence special. The smallest torsion
+coset of a subvariety in the image is contained in the image, and there
+it is still a torsion coset. Conversely each torsion coset in the factor
+maps to one in $G'$. Thus the defects agree and optimality transfers.
+This also covers the trivial group.
+
+Finally let $W$ be maximal atypical in the original $X$, witnessed by
+$T$. Then $\delta_X(W)\le\dim T-\dim W<\dim X-\dim V$.
+If $W\subsetneq U\subseteq V$ with $\delta_X(U)\le\delta_X(W)$, take
+a component $A$ of $V\cap\spc U_X$ containing $U$. Then
+\[
+          \dim A\ge\dim U>\dim V+\dim\spc U_X-\dim X .
+\]
+Thus $A$ is atypical and properly contains $W$, a contradiction.
+This proves $W\in\Opt_X(V)$, including the possibility $W=V$.
+The argument uses $\dim X$ even when $V$ lies in a proper special.
+\end{proof}
+
+\paragraph{Why the rational kernel matters.}
+Neither the coset $x+D_Z$ nor a special fibre component has been assumed
+to be a torsion translate. This leaves room for Ribet phenomena.
+There is also a finite-kernel subtlety in passing to abelian quotients.
+For example, take a nonzero $m$-torsion class in $A^\vee$ and the associated
+extension of $A$ by $\Ga_m$. Its pullback by $[m]_A$ splits.
+The image in the original extension of the splitting is an abelian
+subvariety mapping isogenously onto $A$. That isogeny cannot be an
+isomorphism, since its inverse would split the original extension.
+So triviality after pullback to the abelian quotient of a subgroup
+does not by itself give triviality on its image in $A$.
+Compare \cite[(4.2) and the step leading to (7.1)]{GH}.
+The proof above needs no such inference and uses neither Lemma 7.11
+nor Theorem 7.12 of that paper.
+
+\paragraph{Provenance.}
+The mixed degree bound is OpenAI's. The universal family and the earlier
+defect comparisons are credited above. Expositions by Chuyi Fan and
+Eugene Sandugey on the \href{https://mathdb.com/p/316098/zilber-pink-conjecture}
+{MathDB page} already discuss the two settings and earlier reductions.
+The contribution here is the direct kernel argument, its subgroup
+identity and the fibrewise deduction with the same degree function.
+OpenAI Codex assisted in developing, checking and writing this argument.
+
+\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{Del} P. Deligne,
+\href{https://www.numdam.org/item/PMIHES_1974__44__5_0/}{Th\'eorie de Hodge III},
+Publ. Math. IH\'ES 44 (1974), 5--77.
+\bibitem{DO} G. A. Dill and N. Ottolini,
+\href{https://arxiv.org/abs/2612.22379v1}{On the Zilber--Pink conjecture for
+complex semiabelian varieties}, arXiv:2612.22379v1.
+\bibitem{EM} P. Eskandari and V. K. Murty,
+\href{https://peskandari.faculty.uwinnipeg.ca/On_the_fundamental_group_of_an_extension.pdf}{The fundamental group of an extension in a Tannakian category
+and the unipotent radical of the Mumford--Tate group of an open curve},
+Section 3.3.
+\bibitem{GH} K. Gu and C. Huang,
+\href{https://arxiv.org/abs/2410.17755v3}{On special subvarieties of the
+universal semi-abelian scheme and Zilber--Pink conjectures}, arXiv:2410.17755v3.
+\bibitem{Milne} J. S. Milne,
+\href{https://www.jmilne.org/math/articles/1990aT.pdf}{Canonical models
+of (mixed) Shimura varieties and automorphic vector bundles},
+Perspectives in Mathematics 10 (1990), 283--414.
+\bibitem{OAI} OpenAI,
+\href{\OA}{Effective Zilber--Pink for mixed Shimura varieties},
+preprint, 11 December 2026, \texttt{openai/math} revision
+\texttt{25d68c071b4859f800ddbe07a3d51f37830104d2}.
+\bibitem{Pink} R. Pink,
+\href{https://people.math.ethz.ch/~pink/ftp/phd/PinkDissertation.pdf}{Arithmetical
+compactification of mixed Shimura varieties}, Bonner Math. Schriften 209 (1990).
+\end{thebibliography}
+\end{document}
