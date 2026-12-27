@@ -1,0 +1,2 @@
+'OAI.AlgebraicGeometry.ZilberPink.Availability.Direct.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.semiabelian_finiteness' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'JSP1045.fullSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.at_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]

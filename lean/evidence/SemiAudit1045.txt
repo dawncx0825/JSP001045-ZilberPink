@@ -1,0 +1,11 @@
+JSP1045.semiabelian_finiteness : SemiabelianTarget
+def JSP1045.SemiabelianTarget : Prop :=
+∀ (G : AGp (Sp ℂ)) (d : G.SemiData) (V : Set (Points d)),
+  ZI V → ZC V → {W | Maximal (Atypical (torsionCoset d) V) W}.Finite
+def JSP1045.Atypical : {S : Type} → [Var S] → (Set S → Prop) → Set S → Set S → Prop :=
+fun {S} [Var S] sp Y Z => ∃ T, sp T ∧ Comp (Y ∩ T) Z ∧ dimZ Y + dimZ T < dimZ Z + dimZ univ
+def JSP1045.torsionCoset : {G : AGp (Sp ℂ)} → (d : G.SemiData) → Set (Points d) → Prop :=
+fun {G} d T => ∃ H, ZC ↑H ∧ IsConnected ↑H ∧ ∃ t, (∃ n, 0 < n ∧ n • t = 0) ∧ T = (fun x => x + t) '' ↑H
+'JSP1045.semiabelian_finiteness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.AlgebraicGeometry.ZilberPink.Availability.Direct.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'explicit_semiabelian_statement' depends on axioms: [propext, Classical.choice, Quot.sound]

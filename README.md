@@ -1,10 +1,20 @@
-# Optimal subvarieties in semiabelian fibres
+# Zilber–Pink over the complex numbers
+
+**Xiru An** · [MathDB 316098](https://mathdb.com/p/jcdc618e50da/zilber-pink-conjecture) · [JSP-001045](https://github.com/TheJustinSunPrize/awards/blob/main/problems/mathdb-pilot.md)
+
+## Lean formalization
+
+[Main theorem](lean/JSP1045/Solution.lean) · [Expanded statement](lean/JSP1045/Statement.lean) · [Proof guide and build instructions](lean/README.md) · [Axiom audit](lean/evidence/SolutionAudit1045.txt)
+
+The formalization addresses both semiabelian varieties and mixed Shimura varieties in Pink's algebraic model. The conclusion concerns inclusion-maximal atypical components in the fixed ambient variety. The proof uses a direct marked one-motive argument for the semiabelian case and adapts the OpenAI degree argument for the mixed case. The [proof guide](lean/README.md) describes the definition of the algebraic system, upstream contributions and the scope of local verification. MathDB's scope and priority decisions are separate.
+
+## Mathematical paper · Optimal subvarieties in semiabelian fibres
 
 **Xiru An** · 26 December 2026 · [JSP-001045](https://github.com/TheJustinSunPrize/awards/blob/f6ef7124a8569d2549c2614c6cf64e8da9b32d5e/problems/catalog-1001-1022.md#JSP-001045) · [MathDB 316098](https://mathdb.com/p/316098/zilber-pink-conjecture)
 
-[Paper (PDF)](paper/transfer.pdf) · [LaTeX](paper/transfer.tex) · [Formalization status](lean/README.md)
+[Paper (PDF)](paper/transfer.pdf) · [LaTeX](paper/transfer.tex) · [Lean project](lean/README.md)
 
-The paper gives a direct proof of optimality transfer from a complex semiabelian fibre $G$ to the universal mixed Shimura variety $P$. It then applies [OpenAI's preprint, Theorem 1.1](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex#L197-L238) to deduce the requested finiteness in both ambient settings. The deduction relies on that theorem. The preprint and the present argument have not been independently certified here. No claim of priority, complete Lean verification or prize acceptance is made.
+The paper gives a direct proof of optimality transfer from a complex semiabelian fibre $G$ to the universal mixed Shimura variety $P$. It then applies [OpenAI's preprint, Theorem 1.1](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex#L197-L238) to deduce the requested finiteness in both ambient settings. The deduction relies on that theorem. The Lean project proves the finiteness statement by a different route. The paper’s transfer identity is a separate mathematical result.
 
 ## The comparison
 

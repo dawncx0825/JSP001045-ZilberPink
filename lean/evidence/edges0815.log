@@ -1,0 +1,32 @@
+tree 1891 OAI 8221 missing []
+{'PrymDivFlat': ['PrymDivFrame'], 'PrymDivHyp': ['PrymDivFrame'], 'PrymDivShrink': ['PrymDivTransport'], 'PieceBound': ['FrameMotion'], 'SliceOutput': ['FrameMotion'], 'SliceTests': ['FrameMotion'], 'PrymGraphLift': ['PrymFilTop'], 'PrymFilUnit': ['PrymFilTop', 'PrymFilBase'], 'PrymFilLift': ['PrymFilEnd']}
+PrymDivFlat 0
+PrymDivHyp 0
+PrymDivShrink 0
+PieceBound 0
+SliceOutput 0
+SliceTests 0
+PrymGraphLift 0
+PrymFilUnit 0
+PrymFilLift 0
+PrymDivFlat compared 4 -> 4
+PrymDivHyp compared 10 -> 10
+PrymDivShrink compared 3 -> 3
+PieceBound compared 3 -> 3
+SliceOutput compared 1 -> 1
+SliceTests compared 4 -> 4
+PrymGraphLift compared 7 -> 7
+PrymFilUnit compared 18 -> 18
+PrymFilLift compared 6 -> 6
+
+PrymDivFlat matched 4 names, type parameters, types and bodies
+PrymDivHyp matched 10 names, type parameters, types and bodies
+PrymDivShrink matched 3 names, type parameters, types and bodies
+PieceBound matched 3 names, type parameters, types and bodies
+SliceOutput matched 1 names, type parameters, types and bodies
+SliceTests matched 4 names, type parameters, types and bodies
+PrymGraphLift matched 7 names, type parameters, types and bodies
+PrymFilUnit matched 18 names, type parameters, types and bodies
+PrymFilLift matched 6 names, type parameters, types and bodies
+
+All edges reproduced

@@ -1,0 +1,50 @@
+JSP1045.zilber_pink_at_level (s : OAI.AlgebraicGeometry.ZilberPink.Pink.System)
+  (D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum) (K : D.Level) :
+  JSP1045.Statement.Conclusion (s.S D K).carrier (JSP1045.Hecke.DoubleSpecial s D K)
+JSP1045.zilber_pink_original : JSP1045.Statement.Problem
+JSP1045.zilber_pink_correspondences : JSP1045.SemiabelianTarget ∧ JSP1045.CorrespondenceTarget
+JSP1045.zilber_pink_hecke : JSP1045.LiteralTarget
+JSP1045.zilber_pink : JSP1045.Target
+def JSP1045.Statement.Problem : Prop :=
+JSP1045.Statement.Semi ∧ JSP1045.Statement.Mixed
+def JSP1045.Statement.Semi : Prop :=
+∀ (G : OAI.NumberTheory.Transcendence.AGp (AlgebraicGeometry.Sp ℂ)) (d : G.SemiData),
+  JSP1045.Statement.Conclusion (JSP1045.Points d) fun T =>
+    ∃ H,
+      OAI.AlgebraicGeometry.ZilberPink.AG.ZC ↑H ∧
+        IsConnected ↑H ∧ ∃ t, (∃ n, 0 < n ∧ n • t = 0) ∧ T = (fun x => x + t) '' ↑H
+def JSP1045.Statement.Mixed : Prop :=
+∀ (X : Type) [inst : OAI.AlgebraicGeometry.ZilberPink.AG.Var X] (special : Set X → Prop),
+  (∃ s D K i,
+      OAI.AlgebraicGeometry.ZilberPink.AG.Imm i ∧
+        OAI.AlgebraicGeometry.ZilberPink.AG.ZC (Set.range i) ∧
+          OAI.AlgebraicGeometry.ZilberPink.AG.ZO (Set.range i) ∧
+            ∀ (T : Set X),
+              special T ↔
+                ∃ E f,
+                  f.Emb ∧
+                    ∃ r,
+                      OAI.AlgebraicGeometry.ZilberPink.AG.Comp
+                        {z |
+                          ∃ a x,
+                            (∃ b y, (s.S D K).proj (f.φ.af b * 1) (f.map y) = (s.S D K).proj a x) ∧
+                              (s.S D K).proj (a * r) x = z}
+                        (i '' T)) →
+    JSP1045.Statement.Conclusion X special
+def JSP1045.Statement.Conclusion : (X : Type) → [OAI.AlgebraicGeometry.ZilberPink.AG.Var X] → (Set X → Prop) → Prop :=
+fun X [OAI.AlgebraicGeometry.ZilberPink.AG.Var X] special =>
+  ∀ (V : Set X),
+    OAI.AlgebraicGeometry.ZilberPink.AG.ZI V →
+      OAI.AlgebraicGeometry.ZilberPink.AG.ZC V →
+        {W |
+            Maximal
+              (fun W =>
+                ∃ T,
+                  special T ∧
+                    OAI.AlgebraicGeometry.ZilberPink.AG.Comp (V ∩ T) W ∧
+                      OAI.AlgebraicGeometry.ZilberPink.AG.dimZ W + OAI.AlgebraicGeometry.ZilberPink.AG.dimZ Set.univ >
+                        OAI.AlgebraicGeometry.ZilberPink.AG.dimZ V + OAI.AlgebraicGeometry.ZilberPink.AG.dimZ T)
+              W}.Finite
+'JSP1045.zilber_pink_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.zilber_pink_at_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'checked_mathdb_316098' depends on axioms: [propext, Classical.choice, Quot.sound]

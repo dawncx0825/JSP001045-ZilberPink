@@ -1,0 +1,3 @@
+'JSP1045.zilber_pink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.zilber_pink_hecke' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.zilber_pink_original' depends on axioms: [propext, Classical.choice, Quot.sound]

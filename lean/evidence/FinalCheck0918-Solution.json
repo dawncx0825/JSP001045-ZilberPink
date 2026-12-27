@@ -1,0 +1,15 @@
+{
+ "inputs": {
+  "Slice0820.lean": "31b913c390c79588455ec569664b6e0327f9a0bdbaa96671eae90dbb76b5b173",
+  "JSP1045/Solution.lean": "9da840bdf26ed2f5df86101b240fc3ebc59e42e7bee8bd404c2276b10026959a",
+  "lib/JSP1045/Solution.olean": "9704498e58bccdeb3831fffe91c42bfd6459f911395161d9b85d664a6cc9e7b0"
+ },
+ "log": "ac0573ac8fe2f825b5fb882ee05abea2d9ade9ff5a9facf23968736bb6f84a97",
+ "cmd": [
+  "python3",
+  "guard1045.py",
+  "leanchecker",
+  "-v",
+  "JSP1045.Solution"
+ ]
+}

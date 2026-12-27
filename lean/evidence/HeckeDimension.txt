@@ -1,0 +1,2 @@
+'JSP1045.Hecke.operators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.Hecke.special_iff_components' depends on axioms: [propext, Classical.choice, Quot.sound]

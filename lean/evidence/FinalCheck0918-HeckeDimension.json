@@ -1,0 +1,15 @@
+{
+ "inputs": {
+  "Slice0820.lean": "31b913c390c79588455ec569664b6e0327f9a0bdbaa96671eae90dbb76b5b173",
+  "JSP1045/HeckeDimension.lean": "09929471f684f5609b90c9f0bdfb16de5cb4a9397f0d08d087a1a5d37653bf6f",
+  "lib/JSP1045/HeckeDimension.olean": "0c9ab00324e46a0f0e730a84b162e3167436088e39573859df2035b52fa9629f"
+ },
+ "log": "bde2175efce3bc619fcfafe22d070241667afed0be7a58d864afa1a9c3e89d5d",
+ "cmd": [
+  "python3",
+  "guard1045.py",
+  "leanchecker",
+  "-v",
+  "JSP1045.HeckeDimension"
+ ]
+}
