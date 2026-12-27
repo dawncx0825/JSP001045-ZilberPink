@@ -1,0 +1,4 @@
+'JSP1045.PinkGrowth.after_bend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkGrowth.bend_moderate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkGrowth.bend_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkGrowth.Steps.product' depends on axioms: [propext, Classical.choice, Quot.sound]

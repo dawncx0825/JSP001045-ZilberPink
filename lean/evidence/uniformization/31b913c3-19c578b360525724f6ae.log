@@ -1,0 +1,9 @@
+input JSP1045.PinkPureBendCone 42 declarations
+input JSP1045.PinkPureBendAverage 70 declarations
+input JSP1045.PinkPureBendLift 18 declarations
+input JSP1045.PinkPureBendHit 18 declarations
+input JSP1045.PinkPureBendCover 1 declarations
+input JSP1045.PinkJacobiOriginal 3 declarations
+input JSP1045.PinkCuspCover 2 declarations
+checking 154 entries including any identical imported theorems
+replayed 7 modules

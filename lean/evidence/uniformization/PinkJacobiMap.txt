@@ -1,0 +1,2 @@
+'JSP1045.PinkBridge.PolarOrigin.hol_jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.PolarOrigin.jacobi_level' depends on axioms: [propext, Classical.choice, Quot.sound]

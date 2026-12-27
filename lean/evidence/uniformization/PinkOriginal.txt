@@ -1,0 +1,82 @@
+def JSP1045.PinkBridge.Uniformization : Prop :=
+∃ A, PairBound A
+structure JSP1045.PinkBridge.Coordinates (D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum) (K : D.Level) : Type 1
+number of parameters: 2
+fields:
+  JSP1045.PinkBridge.Coordinates.target : Type
+  JSP1045.PinkBridge.Coordinates.varInst : OAI.AlgebraicGeometry.ZilberPink.AG.Var self.target
+  JSP1045.PinkBridge.Coordinates.smooth : AlgebraicGeometry.Smooth
+      (OAI.AlgebraicGeometry.ZilberPink.AG.model self.target).π
+  JSP1045.PinkBridge.Coordinates.qp : AlgebraicGeometry.IsQuasiProjective
+      (OAI.AlgebraicGeometry.ZilberPink.AG.model self.target).π
+  JSP1045.PinkBridge.Coordinates.f : Double D K → self.target
+  JSP1045.PinkBridge.Coordinates.I : Type
+  JSP1045.PinkBridge.Coordinates.finite : Finite self.I
+  JSP1045.PinkBridge.Coordinates.a : self.I → D.P.af
+  JSP1045.PinkBridge.Coordinates.x : self.I → D.X
+  JSP1045.PinkBridge.Coordinates.cover : ∀ (z : Double D K), ∃ i u, proj D K (self.a i) ↑u = z
+  JSP1045.PinkBridge.Coordinates.disjoint : ∀ (i j : self.I) (u : ↑(connectedComponent (self.x i)))
+      (v : ↑(connectedComponent (self.x j))), proj D K (self.a i) ↑u = proj D K (self.a j) ↑v → i = j
+  JSP1045.PinkBridge.Coordinates.immersion : ∀ (i : self.I) (u : ↑(connectedComponent (self.x i))),
+      OAI.NumberTheory.Transcendence.Analytic.HolImmersionAt (fun t => self.f (proj D K (self.a i) ↑t)) u
+  JSP1045.PinkBridge.Coordinates.proper : ∀ (i : self.I) (C : Set self.target),
+      IsCompact C →
+        ∃ L,
+          IsCompact L ∧
+            ∀ (u : ↑(connectedComponent (self.x i))),
+              self.f (proj D K (self.a i) ↑u) ∈ C → ∃ v ∈ L, proj D K (self.a i) ↑v = proj D K (self.a i) ↑u
+  JSP1045.PinkBridge.Coordinates.dimension : ∀ (i : self.I),
+      ∃ d,
+        (∀ (u : ↑(connectedComponent (self.x i))), OAI.NumberTheory.Transcendence.Analytic.HasDim u d) ∧
+          OAI.AlgebraicGeometry.ZilberPink.AG.dimZ (Set.range fun u => self.f (proj D K (self.a i) ↑u)) ≤ d
+constructor:
+  JSP1045.PinkBridge.Coordinates.mk {D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum} {K : D.Level} (target : Type)
+    [varInst : OAI.AlgebraicGeometry.ZilberPink.AG.Var target]
+    (smooth : AlgebraicGeometry.Smooth (OAI.AlgebraicGeometry.ZilberPink.AG.model target).π)
+    (qp : AlgebraicGeometry.IsQuasiProjective (OAI.AlgebraicGeometry.ZilberPink.AG.model target).π)
+    (f : Double D K → target) (I : Type) [finite : Finite I] (a : I → D.P.af) (x : I → D.X)
+    (cover : ∀ (z : Double D K), ∃ i u, proj D K (a i) ↑u = z)
+    (disjoint :
+      ∀ (i j : I) (u : ↑(connectedComponent (x i))) (v : ↑(connectedComponent (x j))),
+        proj D K (a i) ↑u = proj D K (a j) ↑v → i = j)
+    (immersion :
+      ∀ (i : I) (u : ↑(connectedComponent (x i))),
+        OAI.NumberTheory.Transcendence.Analytic.HolImmersionAt (fun t => f (proj D K (a i) ↑t)) u)
+    (proper :
+      ∀ (i : I) (C : Set target),
+        IsCompact C →
+          ∃ L,
+            IsCompact L ∧
+              ∀ (u : ↑(connectedComponent (x i))),
+                f (proj D K (a i) ↑u) ∈ C → ∃ v ∈ L, proj D K (a i) ↑v = proj D K (a i) ↑u)
+    (dimension :
+      ∀ (i : I),
+        ∃ d,
+          (∀ (u : ↑(connectedComponent (x i))), OAI.NumberTheory.Transcendence.Analytic.HasDim u d) ∧
+            OAI.AlgebraicGeometry.ZilberPink.AG.dimZ (Set.range fun u => f (proj D K (a i) ↑u)) ≤ d) :
+    Coordinates D K
+def JSP1045.PinkBridge.PairBound : Data → Prop :=
+fun A =>
+  ∀ {D E : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum} (J : D.Level) (L : E.Level)
+    (nj : OAI.NumberTheory.Transcendence.Groups.DefinedOver.LevelNeat ↑J)
+    (nl : OAI.NumberTheory.Transcendence.Groups.DefinedOver.LevelNeat ↑L) (f : D.Hom E) (r : E.P.af),
+    (∀ k ∈ ↑J, r⁻¹ * f.φ.af k * r ∈ ↑L) →
+      ∀ (a : D.P.af) (x : D.X) (d : ℕ),
+        OAI.NumberTheory.Transcendence.Analytic.HasDim x d →
+          OAI.AlgebraicGeometry.ZilberPink.AG.dimZ
+              (Set.range fun u => ((A D J nj).f (proj D J a ↑u), (A E L nl).f (proj E L (f.φ.af a * r) (f.map ↑u)))) ≤
+            d
+def JSP1045.PinkBridge.FiniteOn : Family → Prop :=
+fun R =>
+  ∀ (D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum) (K : D.Level) {X : Type}
+    [inst : OAI.AlgebraicGeometry.ZilberPink.AG.Var X] (i : X → (R D K).carrier),
+    OAI.AlgebraicGeometry.ZilberPink.AG.Imm i →
+      OAI.AlgebraicGeometry.ZilberPink.AG.ZC (Set.range i) →
+        OAI.AlgebraicGeometry.ZilberPink.AG.ZO (Set.range i) →
+          JSP1045.Statement.Conclusion X fun T => special (R D K) (i '' T)
+JSP1045.PinkBridge.original_from_uniformization (h : Uniformization) :
+  JSP1045.Statement.Semi ∧ ∃ R s, s.S = spaces R ∧ FiniteOn R
+'JSP1045.zilber_pink_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.finite_on_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.finite_on_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.original_from_uniformization' depends on axioms: [propext, Classical.choice, Quot.sound]

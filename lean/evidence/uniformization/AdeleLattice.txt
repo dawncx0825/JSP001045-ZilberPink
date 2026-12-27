@@ -1,0 +1,2 @@
+'JSP1045.Adelic.reduce_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.Adelic.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]

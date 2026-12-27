@@ -1,0 +1,2 @@
+'JSP1045.PinkGrowth.Fan.axis_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkGrowth.Fan.hit' depends on axioms: [propext, Classical.choice, Quot.sound]

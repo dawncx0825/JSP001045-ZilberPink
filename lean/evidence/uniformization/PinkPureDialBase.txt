@@ -1,0 +1,5 @@
+JSP1045/PinkPureDialBase.lean:70:2: warning: Unused tactic linter: `change twist σ (m.P.ex X).val = _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'JSP1045.PinkBridge.PolarPlane.dial_enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.PolarPlane.dial_rat' depends on axioms: [propext, Classical.choice, Quot.sound]

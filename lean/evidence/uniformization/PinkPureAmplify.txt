@@ -1,0 +1,3 @@
+'JSP1045.PinkBridge.FormList.Family.jet_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.FormList.Family.near_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.FormList.family_off' depends on axioms: [propext, Classical.choice, Quot.sound]

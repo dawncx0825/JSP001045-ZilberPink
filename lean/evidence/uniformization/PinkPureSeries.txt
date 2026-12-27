@@ -1,0 +1,1 @@
+'JSP1045.PinkBridge.prime_separates' depends on axioms: [propext, Classical.choice, Quot.sound]

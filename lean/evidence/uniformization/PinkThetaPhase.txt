@@ -1,0 +1,3 @@
+'JSP1045.Jacobi.Principal.moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.Jacobi.Deep.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.Jacobi.Deep.char' depends on axioms: [propext, Classical.choice, Quot.sound]

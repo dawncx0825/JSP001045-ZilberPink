@@ -1,0 +1,3 @@
+'JSP1045.PinkBridge.PolarOrigin.middle_vertical_travel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.PolarOrigin.vertical_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.PolarOrigin.cost_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]

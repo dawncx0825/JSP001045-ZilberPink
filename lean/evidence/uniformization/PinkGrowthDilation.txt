@@ -1,0 +1,1 @@
+'JSP1045.PinkGrowth.recession_of_shortest' depends on axioms: [propext, Classical.choice, Quot.sound]

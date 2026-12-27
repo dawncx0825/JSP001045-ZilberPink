@@ -1,0 +1,1 @@
+'JSP1045.PinkGrowth.Growth.dim_le' depends on axioms: [propext, Classical.choice, Quot.sound]

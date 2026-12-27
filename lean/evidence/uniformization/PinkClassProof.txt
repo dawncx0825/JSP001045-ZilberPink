@@ -1,0 +1,3 @@
+'JSP1045.PinkBridge.adelic_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.class_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.double_finite' depends on axioms: [propext, Classical.choice, Quot.sound]

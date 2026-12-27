@@ -46,13 +46,13 @@ def build(mods, base, opts):
 build(names('upstream-order.txt'),root/'.lake/upstream',[])
 build(local,root,['-Dlinter.unusedSectionVars=false'])
 build(['Submission'],root.parent,[])
-for m in ['SemiAudit1045','SolutionAudit1045']:
+for m in ['SemiAudit1045','SolutionAudit1045','UniformizationAudit']:
     report = subprocess.check_output([*flags,m+'.lean'],text=True)
     print(report,flush=True)
     deps = re.findall(r'depends on axioms:\s*\[([^\]]+)\]',report)
     if len(deps)!=3 or any(set(map(str.strip,a.split(','))) != {'propext','Classical.choice','Quot.sound'} for a in deps):
         sys.exit('Inspect axiom dependencies')
 for m in local if args.replay_all else ['JSP1045.'+s for s in [
-        'ArithAvailability','SemiFinal','MixedFinal','HeckeDimension','Statement','FullSpace','Solution']]:
+        'ArithAvailability','SemiFinal','MixedFinal','HeckeDimension','Statement','FullSpace','Solution','PinkCuspFinal']]:
     subprocess.run(['leanchecker','-v',m],check=True)
 subprocess.run(['leanchecker','-v','Submission'],check=True)

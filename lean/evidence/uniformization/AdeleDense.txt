@@ -1,0 +1,1 @@
+'JSP1045.Adelic.dense_of_chart' depends on axioms: [propext, Classical.choice, Quot.sound]

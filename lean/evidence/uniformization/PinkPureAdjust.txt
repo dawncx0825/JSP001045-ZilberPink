@@ -1,0 +1,2 @@
+'JSP1045.PinkGrowth.small_adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkGrowth.moving_cont' depends on axioms: [propext, Classical.choice, Quot.sound]

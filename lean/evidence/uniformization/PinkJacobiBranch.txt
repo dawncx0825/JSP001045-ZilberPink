@@ -1,0 +1,3 @@
+'JSP1045.PinkBridge.JacobiData.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.JacobiData.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.branches_iff_pure' depends on axioms: [propext, Classical.choice, Quot.sound]

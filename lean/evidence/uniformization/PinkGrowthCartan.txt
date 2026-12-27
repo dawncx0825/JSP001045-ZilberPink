@@ -1,0 +1,1 @@
+'JSP1045.PinkGrowth.metricAt_of_cartan' depends on axioms: [propext, Classical.choice, Quot.sound]

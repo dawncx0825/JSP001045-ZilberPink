@@ -1,0 +1,1 @@
+'JSP1045.PinkGrowth.Charts.finite' depends on axioms: [propext, Classical.choice, Quot.sound]

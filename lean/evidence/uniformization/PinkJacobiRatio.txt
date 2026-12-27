@@ -1,0 +1,2 @@
+'JSP1045.PinkBridge.Reads.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.Reads.phase' depends on axioms: [propext, Classical.choice, Quot.sound]

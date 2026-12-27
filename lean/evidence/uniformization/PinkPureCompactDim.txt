@@ -1,0 +1,2 @@
+'JSP1045.PinkBridge.dimZ_compact_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.CompactQuotient.bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,1 @@
+'JSP1045.PinkGrowth.lift_retreat' depends on axioms: [propext, Classical.choice, Quot.sound]

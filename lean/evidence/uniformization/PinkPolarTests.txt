@@ -1,0 +1,1 @@
+'JSP1045.PinkBridge.proper_charts' depends on axioms: [propext, Classical.choice, Quot.sound]

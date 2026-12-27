@@ -1,0 +1,3 @@
+'JSP1045.PinkBridge.PolarOrigin.move_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.PolarOrigin.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.PolarOrigin.finite_over_reductive' depends on axioms: [propext, Classical.choice, Quot.sound]

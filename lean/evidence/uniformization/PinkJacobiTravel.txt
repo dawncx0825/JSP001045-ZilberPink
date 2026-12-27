@@ -1,0 +1,2 @@
+'JSP1045.Jacobi.Travel.prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.Jacobi.Travel.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]

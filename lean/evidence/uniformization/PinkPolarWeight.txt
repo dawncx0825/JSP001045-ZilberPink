@@ -1,0 +1,2 @@
+'JSP1045.PinkBridge.PolarOrigin.same_T_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.descend_pure' depends on axioms: [propext, Classical.choice, Quot.sound]

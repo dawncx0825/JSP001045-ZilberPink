@@ -1,0 +1,3 @@
+'JSP1045.PinkBridge.FormList.project_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.FormList.Contains.immersion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.FormList.Contains.reflects' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'JSP1045.PinkGrowth.Fan.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkGrowth.Fan.common' depends on axioms: [propext, Classical.choice, Quot.sound]

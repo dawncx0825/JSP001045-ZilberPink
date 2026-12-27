@@ -1,0 +1,1 @@
+'JSP1045.PinkBridge.PolarOrigin.tube_compact' depends on axioms: [propext, Classical.choice, Quot.sound]

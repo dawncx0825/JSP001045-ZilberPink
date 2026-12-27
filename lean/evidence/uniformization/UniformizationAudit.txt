@@ -1,0 +1,118 @@
+def JSP1045.Statement.Conclusion : (X : Type) → [AG.Var X] → (Set X → Prop) → Prop :=
+fun X [AG.Var X] special =>
+  ∀ (V : Set X),
+    AG.ZI V →
+      AG.ZC V →
+        {W |
+            Maximal (fun W => ∃ T, special T ∧ AG.Comp (V ∩ T) W ∧ AG.dimZ W + AG.dimZ Set.univ > AG.dimZ V + AG.dimZ T)
+              W}.Finite
+def JSP1045.Statement.Semi : Prop :=
+∀ (G : OAI.NumberTheory.Transcendence.AGp (AlgebraicGeometry.Sp ℂ)) (d : G.SemiData),
+  Statement.Conclusion (Points d) fun T =>
+    ∃ H, AG.ZC ↑H ∧ IsConnected ↑H ∧ ∃ t, (∃ n, 0 < n ∧ n • t = 0) ∧ T = (fun x => x + t) '' ↑H
+def JSP1045.Statement.Mixed : Prop :=
+∀ (X : Type) [inst : AG.Var X] (special : Set X → Prop),
+  (∃ s D K i,
+      AG.Imm i ∧
+        AG.ZC (Set.range i) ∧
+          AG.ZO (Set.range i) ∧
+            ∀ (T : Set X),
+              special T ↔
+                ∃ E f,
+                  f.Emb ∧
+                    ∃ r,
+                      AG.Comp
+                        {z |
+                          ∃ a x,
+                            (∃ b y, (s.S D K).proj (f.φ.af b * 1) (f.map y) = (s.S D K).proj a x) ∧
+                              (s.S D K).proj (a * r) x = z}
+                        (i '' T)) →
+    Statement.Conclusion X special
+def JSP1045.PinkBridge.FiniteOn : PinkBridge.Family → Prop :=
+fun R =>
+  ∀ (D : Pink.Datum) (K : D.Level) {X : Type} [inst : AG.Var X] (i : X → (R D K).carrier),
+    AG.Imm i →
+      AG.ZC (Set.range i) → AG.ZO (Set.range i) → Statement.Conclusion X fun T => PinkBridge.special (R D K) (i '' T)
+structure JSP1045.PinkBridge.SheafAgreement {D : Pink.Datum} {S : Type} [AG.Var S] (p : D.P.af → D.X → S) : Prop
+number of parameters: 4
+fields:
+  JSP1045.PinkBridge.SheafAgreement.inj : ∀ (y : AlgebraicGeometry.SFT.ratPt (AG.model S)),
+      Function.Injective ⇑(AlgebraicGeometry.Scheme.Hom.anHolOs (AG.model S).π y)
+  JSP1045.PinkBridge.SheafAgreement.im : ∀ (y : AlgebraicGeometry.SFT.ratPt (AG.model S))
+      (f : AlgebraicGeometry.SFT.ratPt (AG.model S) → ℂ),
+      (∃ g, ((AlgebraicGeometry.Scheme.Hom.anHolOs (AG.model S).π y) g).rep =ᶠ[nhds y] f) ↔
+        ∀ᶠ (z : AlgebraicGeometry.SFT.ratPt (AG.model S)) in nhds y,
+          ∀ (a : D.P.af) (x : D.X),
+            (AG.points S) (p a x) = z →
+              OAI.NumberTheory.Transcendence.Analytic.RegAt OAI.NumberTheory.Transcendence.Analytic.Reg.hol
+                (f ∘ ⇑(AG.points S) ∘ p a) x
+constructor:
+  JSP1045.PinkBridge.SheafAgreement.mk {D : Pink.Datum} {S : Type} [AG.Var S] {p : D.P.af → D.X → S}
+    (inj :
+      ∀ (y : AlgebraicGeometry.SFT.ratPt (AG.model S)),
+        Function.Injective ⇑(AlgebraicGeometry.Scheme.Hom.anHolOs (AG.model S).π y))
+    (im :
+      ∀ (y : AlgebraicGeometry.SFT.ratPt (AG.model S)) (f : AlgebraicGeometry.SFT.ratPt (AG.model S) → ℂ),
+        (∃ g, ((AlgebraicGeometry.Scheme.Hom.anHolOs (AG.model S).π y) g).rep =ᶠ[nhds y] f) ↔
+          ∀ᶠ (z : AlgebraicGeometry.SFT.ratPt (AG.model S)) in nhds y,
+            ∀ (a : D.P.af) (x : D.X),
+              (AG.points S) (p a x) = z →
+                OAI.NumberTheory.Transcendence.Analytic.RegAt OAI.NumberTheory.Transcendence.Analytic.Reg.hol
+                  (f ∘ ⇑(AG.points S) ∘ p a) x) :
+    PinkBridge.SheafAgreement p
+structure OAI.AlgebraicGeometry.ZilberPink.Pink.System : Type 1
+number of parameters: 0
+fields:
+  OAI.AlgebraicGeometry.ZilberPink.Pink.System.S : (D : Pink.Datum) → (K : D.Level) → Pink.Space D K
+  OAI.AlgebraicGeometry.ZilberPink.Pink.System.hecke : (D : Pink.Datum) →
+      (K L : D.Level) → (r : D.P.af) → (∀ k ∈ ↑K, r⁻¹ * k * r ∈ ↑L) → (self.S D K).carrier → (self.S D L).carrier
+  OAI.AlgebraicGeometry.ZilberPink.Pink.System.morph_hecke : ∀ (D : Pink.Datum) (K L : D.Level) (r : D.P.af)
+      (h : ∀ k ∈ ↑K, r⁻¹ * k * r ∈ ↑L), AG.Morph (self.hecke D K L r h)
+  OAI.AlgebraicGeometry.ZilberPink.Pink.System.hecke_proj : ∀ (D : Pink.Datum) (K L : D.Level) (r : D.P.af)
+      (h : ∀ k ∈ ↑K, r⁻¹ * k * r ∈ ↑L) (a : D.P.af) (x : D.X),
+      self.hecke D K L r h ((self.S D K).proj a x) = (self.S D L).proj (a * r) x
+  OAI.AlgebraicGeometry.ZilberPink.Pink.System.map : {D E : Pink.Datum} →
+      (f : D.Hom E) →
+        (K : D.Level) → (L : E.Level) → (∀ k ∈ ↑K, f.φ.af k ∈ ↑L) → (self.S D K).carrier → (self.S E L).carrier
+  OAI.AlgebraicGeometry.ZilberPink.Pink.System.morph_map : ∀ {D E : Pink.Datum} (f : D.Hom E) (K : D.Level)
+      (L : E.Level) (h : ∀ k ∈ ↑K, f.φ.af k ∈ ↑L), AG.Morph (self.map f K L h)
+  OAI.AlgebraicGeometry.ZilberPink.Pink.System.map_proj : ∀ {D E : Pink.Datum} (f : D.Hom E) (K : D.Level) (L : E.Level)
+      (h : ∀ k ∈ ↑K, f.φ.af k ∈ ↑L) (a : D.P.af) (x : D.X),
+      self.map f K L h ((self.S D K).proj a x) = (self.S E L).proj (f.φ.af a) (f.map x)
+constructor:
+  OAI.AlgebraicGeometry.ZilberPink.Pink.System.mk (S : (D : Pink.Datum) → (K : D.Level) → Pink.Space D K)
+    (hecke :
+      (D : Pink.Datum) →
+        (K L : D.Level) → (r : D.P.af) → (∀ k ∈ ↑K, r⁻¹ * k * r ∈ ↑L) → (S D K).carrier → (S D L).carrier)
+    (morph_hecke :
+      ∀ (D : Pink.Datum) (K L : D.Level) (r : D.P.af) (h : ∀ k ∈ ↑K, r⁻¹ * k * r ∈ ↑L), AG.Morph (hecke D K L r h))
+    (hecke_proj :
+      ∀ (D : Pink.Datum) (K L : D.Level) (r : D.P.af) (h : ∀ k ∈ ↑K, r⁻¹ * k * r ∈ ↑L) (a : D.P.af) (x : D.X),
+        hecke D K L r h ((S D K).proj a x) = (S D L).proj (a * r) x)
+    (map :
+      {D E : Pink.Datum} →
+        (f : D.Hom E) → (K : D.Level) → (L : E.Level) → (∀ k ∈ ↑K, f.φ.af k ∈ ↑L) → (S D K).carrier → (S E L).carrier)
+    (morph_map :
+      ∀ {D E : Pink.Datum} (f : D.Hom E) (K : D.Level) (L : E.Level) (h : ∀ k ∈ ↑K, f.φ.af k ∈ ↑L),
+        AG.Morph (map f K L h))
+    (map_proj :
+      ∀ {D E : Pink.Datum} (f : D.Hom E) (K : D.Level) (L : E.Level) (h : ∀ k ∈ ↑K, f.φ.af k ∈ ↑L) (a : D.P.af)
+        (x : D.X), map f K L h ((S D K).proj a x) = (S E L).proj (f.φ.af a) (f.map x)) :
+    Pink.System
+JSP1045.mathdb_316098_complete :
+  (Statement.Semi ∧ Statement.Mixed) ∧
+    ∃ R s,
+      s.S = PinkBridge.spaces R ∧
+        PinkBridge.FiniteOn R ∧ ∀ (D : Pink.Datum) (K : D.Level), PinkBridge.SheafAgreement (s.S D K).proj
+JSP1045.system_exists : Nonempty Pink.System
+JSP1045.mixed_uniformization :
+  ∃ R s,
+    s.S = PinkBridge.spaces R ∧
+      PinkBridge.FiniteOn R ∧ ∀ (D : Pink.Datum) (K : D.Level), PinkBridge.SheafAgreement (s.S D K).proj
+JSP1045.zilber_pink_at_level (s : Pink.System) (D : Pink.Datum) (K : D.Level) :
+  Statement.Conclusion (s.S D K).carrier (Hecke.DoubleSpecial s D K)
+mathdb_316098.left : Statement.Semi
+mathdb_316098.right : Statement.Mixed
+'JSP1045.mathdb_316098_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.mixed_uniformization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.system_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

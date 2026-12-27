@@ -1,0 +1,5 @@
+'JSP1045.PinkBridge.TubeCover.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.RawTube.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.Control.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.Controlled.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.Controlled.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]

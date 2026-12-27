@@ -1,0 +1,3 @@
+'JSP1045.PinkBridge.finite_analytic_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.Coordinates.model_at_neat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.algebraize' depends on axioms: [propext, Classical.choice, Quot.sound]

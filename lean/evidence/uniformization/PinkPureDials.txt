@@ -1,0 +1,2 @@
+'JSP1045.PinkBridge.PolarPlane.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.PolarPlane.dials' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+JSP1045.PinkBridge.all_stalks (s : OAI.AlgebraicGeometry.ZilberPink.Pink.System)
+  (D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum) (K : D.Level) : SheafAgreement (s.S D K).proj
+'JSP1045.PinkBridge.system_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.system_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.all_stalks' depends on axioms: [propext, Classical.choice, Quot.sound]

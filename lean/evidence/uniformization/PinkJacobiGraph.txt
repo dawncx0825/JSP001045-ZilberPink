@@ -1,0 +1,2 @@
+'JSP1045.PinkBridge.PolarOrigin.graph_imm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.PolarOrigin.graph_level' depends on axioms: [propext, Classical.choice, Quot.sound]

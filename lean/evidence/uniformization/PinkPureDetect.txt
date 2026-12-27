@@ -1,0 +1,3 @@
+'JSP1045.PinkBridge.finite_prime_arrows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.separates_rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.small_prime_levels' depends on axioms: [propext, Classical.choice, Quot.sound]

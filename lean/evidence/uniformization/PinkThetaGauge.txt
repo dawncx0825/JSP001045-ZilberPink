@@ -1,0 +1,3 @@
+'JSP1045.Jacobi.gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.Jacobi.pull_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.Jacobi.pull_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]

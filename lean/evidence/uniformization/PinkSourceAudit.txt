@@ -1,0 +1,115 @@
+def JSP1045.Statement.Mixed : Prop :=
+∀ (X : Type) [inst : OAI.AlgebraicGeometry.ZilberPink.AG.Var X] (special : Set X → Prop),
+  (∃ s D K i,
+      OAI.AlgebraicGeometry.ZilberPink.AG.Imm i ∧
+        OAI.AlgebraicGeometry.ZilberPink.AG.ZC (Set.range i) ∧
+          OAI.AlgebraicGeometry.ZilberPink.AG.ZO (Set.range i) ∧
+            ∀ (T : Set X),
+              special T ↔
+                ∃ E f,
+                  f.Emb ∧
+                    ∃ r,
+                      OAI.AlgebraicGeometry.ZilberPink.AG.Comp
+                        {z |
+                          ∃ a x,
+                            (∃ b y, (s.S D K).proj (f.φ.af b * 1) (f.map y) = (s.S D K).proj a x) ∧
+                              (s.S D K).proj (a * r) x = z}
+                        (i '' T)) →
+    JSP1045.Statement.Conclusion X special
+structure OAI.AlgebraicGeometry.ZilberPink.Pink.System : Type 1
+number of parameters: 0
+fields:
+  OAI.AlgebraicGeometry.ZilberPink.Pink.System.S : (D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum) →
+      (K : D.Level) → OAI.AlgebraicGeometry.ZilberPink.Pink.Space D K
+  OAI.AlgebraicGeometry.ZilberPink.Pink.System.hecke : (D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum) →
+      (K L : D.Level) → (r : D.P.af) → (∀ k ∈ ↑K, r⁻¹ * k * r ∈ ↑L) → (self.S D K).carrier → (self.S D L).carrier
+  OAI.AlgebraicGeometry.ZilberPink.Pink.System.morph_hecke : ∀ (D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum)
+      (K L : D.Level) (r : D.P.af) (h : ∀ k ∈ ↑K, r⁻¹ * k * r ∈ ↑L),
+      OAI.AlgebraicGeometry.ZilberPink.AG.Morph (self.hecke D K L r h)
+  OAI.AlgebraicGeometry.ZilberPink.Pink.System.hecke_proj : ∀ (D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum)
+      (K L : D.Level) (r : D.P.af) (h : ∀ k ∈ ↑K, r⁻¹ * k * r ∈ ↑L) (a : D.P.af) (x : D.X),
+      self.hecke D K L r h ((self.S D K).proj a x) = (self.S D L).proj (a * r) x
+  OAI.AlgebraicGeometry.ZilberPink.Pink.System.map : {D E : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum} →
+      (f : D.Hom E) →
+        (K : D.Level) → (L : E.Level) → (∀ k ∈ ↑K, f.φ.af k ∈ ↑L) → (self.S D K).carrier → (self.S E L).carrier
+  OAI.AlgebraicGeometry.ZilberPink.Pink.System.morph_map : ∀ {D E : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum}
+      (f : D.Hom E) (K : D.Level) (L : E.Level) (h : ∀ k ∈ ↑K, f.φ.af k ∈ ↑L),
+      OAI.AlgebraicGeometry.ZilberPink.AG.Morph (self.map f K L h)
+  OAI.AlgebraicGeometry.ZilberPink.Pink.System.map_proj : ∀ {D E : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum}
+      (f : D.Hom E) (K : D.Level) (L : E.Level) (h : ∀ k ∈ ↑K, f.φ.af k ∈ ↑L) (a : D.P.af) (x : D.X),
+      self.map f K L h ((self.S D K).proj a x) = (self.S E L).proj (f.φ.af a) (f.map x)
+constructor:
+  OAI.AlgebraicGeometry.ZilberPink.Pink.System.mk
+    (S :
+      (D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum) →
+        (K : D.Level) → OAI.AlgebraicGeometry.ZilberPink.Pink.Space D K)
+    (hecke :
+      (D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum) →
+        (K L : D.Level) → (r : D.P.af) → (∀ k ∈ ↑K, r⁻¹ * k * r ∈ ↑L) → (S D K).carrier → (S D L).carrier)
+    (morph_hecke :
+      ∀ (D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum) (K L : D.Level) (r : D.P.af) (h : ∀ k ∈ ↑K, r⁻¹ * k * r ∈ ↑L),
+        OAI.AlgebraicGeometry.ZilberPink.AG.Morph (hecke D K L r h))
+    (hecke_proj :
+      ∀ (D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum) (K L : D.Level) (r : D.P.af) (h : ∀ k ∈ ↑K, r⁻¹ * k * r ∈ ↑L)
+        (a : D.P.af) (x : D.X), hecke D K L r h ((S D K).proj a x) = (S D L).proj (a * r) x)
+    (map :
+      {D E : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum} →
+        (f : D.Hom E) → (K : D.Level) → (L : E.Level) → (∀ k ∈ ↑K, f.φ.af k ∈ ↑L) → (S D K).carrier → (S E L).carrier)
+    (morph_map :
+      ∀ {D E : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum} (f : D.Hom E) (K : D.Level) (L : E.Level)
+        (h : ∀ k ∈ ↑K, f.φ.af k ∈ ↑L), OAI.AlgebraicGeometry.ZilberPink.AG.Morph (map f K L h))
+    (map_proj :
+      ∀ {D E : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum} (f : D.Hom E) (K : D.Level) (L : E.Level)
+        (h : ∀ k ∈ ↑K, f.φ.af k ∈ ↑L) (a : D.P.af) (x : D.X),
+        map f K L h ((S D K).proj a x) = (S E L).proj (f.φ.af a) (f.map x)) :
+    OAI.AlgebraicGeometry.ZilberPink.Pink.System
+def JSP1045.PinkBridge.Refinements : Family → Prop :=
+fun R =>
+  ∀ {D E : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum} (K : D.Level) (L : E.Level) (f : D.Hom E) (r : E.P.af),
+    ∃ J u v,
+      OAI.AlgebraicGeometry.ZilberPink.AG.Morph u ∧
+        OAI.AlgebraicGeometry.ZilberPink.AG.Morph v ∧
+          ∀ (a : D.P.af) (x : D.X),
+            u ((R D J).e (proj D J a x)) = (R D K).e (proj D K a x) ∧
+              v ((R D J).e (proj D J a x)) = (R E L).e (proj E L (f.φ.af a * r) (f.map x))
+JSP1045.PinkBridge.finite_on_realizations (R : Family) (H : Refinements R)
+  (D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum) (K : D.Level) {X : Type} [OAI.AlgebraicGeometry.ZilberPink.AG.Var X]
+  (i : X → (R D K).carrier) (hi : OAI.AlgebraicGeometry.ZilberPink.AG.Imm i)
+  (hc : OAI.AlgebraicGeometry.ZilberPink.AG.ZC (Set.range i))
+  (ho : OAI.AlgebraicGeometry.ZilberPink.AG.ZO (Set.range i)) :
+  JSP1045.Statement.Conclusion X fun Z => special (R D K) (i '' Z)
+JSP1045.PinkBridge.neat_span {D E : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum} (K : D.Level) (L : E.Level)
+  (f : D.Hom E) (r : E.P.af) :
+  ∃ J,
+    ∃ (_ : Groups.DefinedOver.LevelNeat ↑J) (_ : ↑J ≤ ↑K),
+      ∃ u v,
+        Topology.IsQuotientMap u ∧
+          (∀ (z : Double D K), (u ⁻¹' {z}).Finite) ∧
+            Continuous v ∧
+              ∀ (a : D.P.af) (x : D.X),
+                u (proj D J a x) = proj D K a x ∧ v (proj D J a x) = proj E L (f.φ.af a * r) (f.map x)
+JSP1045.PinkBridge.finite_neat_quotient {D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum} (K : D.Level) :
+  ∃ J,
+    ∃ (_ : Groups.DefinedOver.LevelNeat ↑J),
+      ∃ q t,
+        Topology.IsQuotientMap q ∧
+          (∀ (a : D.P.af) (x : D.X), q (proj D J a x) = proj D K a x) ∧
+            (Set.range t).Finite ∧
+              (∀ (k : ↥↑K), Continuous (t k)) ∧
+                t 1 = id ∧ (∀ (k l : ↥↑K), t l ∘ t k = t (k * l)) ∧ ∀ (z w : Double D J), q z = q w ↔ ∃ k, t k w = z
+JSP1045.PinkBridge.projective_orbit {D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum} {J K : D.Level} {ι : Type}
+  [Fintype ι] [DecidableEq ι] (h : ↑J ≤ ↑K) (hs : Stable J K) (e : Double D J → Analytic.CP ι)
+  (he : Topology.IsEmbedding e) : ∃ v, Topology.IsEmbedding v
+OAI.NumberTheory.Transcendence.MixedTate.Jets.Models.assemblyStep [Analytic.NormalizeImage] [Analytic.FiniteRET]
+  [Exponential.Siegel.SliceThetaUniform] [MixedTate.Jets.Borel] [Exponential.Siegel.CMDensity]
+  [Exponential.Siegel.CMArithmetic] [MixedTate.Jets.FiniteTheta] [MixedTate.Jets.CompactTransfer] :
+  MixedTate.Jets.Models
+'JSP1045.zilber_pink_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.finite_on_realizations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.neat_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.finite_neat_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.forget_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.projective_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Transcendence.MixedTate.Jets.Models.assemblyStep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,5 +1,5 @@
 """Verify recorded source and log digests. Run check.sh for live Lean checks."""
-import hashlib
+import hashlib, re
 import json
 from pathlib import Path
 import sys
@@ -20,7 +20,7 @@ for path,base in [(root / "manifest.sha256",root),
 
 main = json.loads((evidence / "replay-all-Solution.json").read_text())
 objects = json.loads((evidence / "join-solution0925.json").read_text())
-modules = {m.removeprefix("JSP1045.") for m in (root / "build-order.txt").read_text().splitlines()}
+modules = {m.removeprefix("JSP1045.") for m in (evidence / "uniformization/original-build-order.txt").read_text().splitlines()}
 assert set(main["proofs"]) == set(objects) == modules
 assert len(modules) == 1957
 records = {}
@@ -51,10 +51,48 @@ for name,key in main["proofs"].items():
     assert objects[name] == main["hashes"]["lib/JSP1045/"+name+".olean"], name
 
 entry = json.loads((evidence / "logs/Submission-0946.json").read_text())
-assert entry["Submission.lean"] == sha(root.parent / "Submission.lean")
+assert entry["Submission.lean"] == sha(evidence / "uniformization/OriginalSubmission.lean")
 assert entry["lib/JSP1045/Solution.olean"] == objects["Solution"]
 for k,v in entry.items():
     if k.startswith("logs/"):
         assert v == sha(evidence / k)
 assert (evidence / "logs/Submission-replay-0946.txt").read_text().strip() == "replaying Submission"
-print(f"Verified recorded checksums for the entry point, {len(modules)} local modules and {len(records)} replay records.")
+extra = evidence / "uniformization"
+details = json.loads((extra/"modules.json").read_text())
+listed = (root/"build-order.txt").read_text().splitlines()
+assert len(listed) == len(set(listed)) and set(details).isdisjoint(modules)
+assert set(listed) == {"JSP1045."+m for m in set(details)|modules}
+checked = {}
+for m,d in details.items():
+    src = "JSP1045/"+m+".lean"
+    assert d["source"] == sha(root/src), src
+    log = (extra/(m+".txt")).read_text()
+    reports = re.findall(r'depends on axioms:\s*\[([^\]]+)\]',log)
+    assert d["axiomReports"] == len(reports)
+    assert all(set(map(str.strip,t.split(','))) == {"propext","Classical.choice","Quot.sound"} for t in reports)
+    key = d["replay"]
+    if key == "leanchecker":
+        assert (extra/(m+"-replay.txt")).read_text().strip() == "replaying JSP1045."+m
+    else:
+        if key not in checked:
+            rec = json.loads((extra/(key+".json")).read_text())
+            log = extra/(key+".log")
+            assert sha(log) == rec["log"]
+            assert rec["inputs"]["Slice0820.lean"] == sha(evidence/"Slice0820.lean")
+            assert log.read_text().strip().endswith(f"replayed {len(rec['modules'])} modules")
+            assert [s.split()[1] for s in log.read_text().splitlines() if s.startswith('input ')] == ['JSP1045.'+s for s in rec["modules"]]
+            checked[key] = rec
+        rec = checked[key]
+        assert m in rec["modules"] and rec["inputs"][src] == d["source"]
+        assert rec["inputs"]["lib/JSP1045/"+m+".olean"] == d["olean"]
+last = json.loads((extra/"entry.json").read_text())
+assert last["Submission.lean"] == sha(root.parent/"Submission.lean")
+assert last["UniformizationAudit.lean"] == sha(root/"UniformizationAudit.lean")
+assert last["PinkCuspFinal.olean"] == details["PinkCuspFinal"]["olean"]
+assert (extra/"SubmissionFull-replay.txt").read_text().strip() == "replaying Submission"
+for name in ("SubmissionFull","UniformizationAudit","PinkCuspFinal"):
+    reports = re.findall(r'depends on axioms:\s*\[([^\]]+)\]',(extra/(name+".txt")).read_text())
+    assert len(reports)==3 and all(set(map(str.strip,t.split(','))) == {"propext","Classical.choice","Quot.sound"} for t in reports)
+assert f"Scanned {len(listed)} local modules" in (extra/"JoinUniform.txt").read_text()
+assert (extra/"JoinUniform.txt").read_text().strip().endswith("0 failures")
+print(f"Verified recorded checksums for {len(listed)} local modules and the uniformization entry point.")

@@ -1,0 +1,1 @@
+'JSP1045.PinkBridge.PolarOrigin.vertical_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]

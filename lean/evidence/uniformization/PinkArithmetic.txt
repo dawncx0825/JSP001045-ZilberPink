@@ -1,0 +1,9 @@
+JSP1045.Adelic.finite_cosets (G : OAI.AlgebraicGeometry.ZilberPink.Pink.QGrp) (K : G.Level) :
+  ∃ s, s.Finite ∧ ∀ (a : G.af), ∃ b ∈ s, ∃ g, b⁻¹ * G.diag g * a ∈ ↑K
+JSP1045.PinkBridge.system_iff_geometry : Nonempty OAI.AlgebraicGeometry.ZilberPink.Pink.System ↔ ∃ A, A.Bound
+JSP1045.PinkBridge.original_from_branches {B : Branches} (h : BranchBound B) :
+  JSP1045.Statement.Semi ∧ ∃ R s, s.S = spaces R ∧ FiniteOn R
+'JSP1045.Adelic.finite_cosets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.class_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.system_iff_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.original_from_branches' depends on axioms: [propext, Classical.choice, Quot.sound]

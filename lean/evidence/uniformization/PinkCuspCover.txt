@@ -1,0 +1,2 @@
+'JSP1045.PinkBridge.LocalPlanes.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.LocalPlanes.supply' depends on axioms: [propext, Classical.choice, Quot.sound]

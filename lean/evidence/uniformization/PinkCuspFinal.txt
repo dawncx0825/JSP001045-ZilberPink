@@ -1,0 +1,3 @@
+'JSP1045.mixed_uniformization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.system_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.zilber_pink_complete' depends on axioms: [propext, Classical.choice, Quot.sound]

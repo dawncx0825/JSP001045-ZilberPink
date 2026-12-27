@@ -1,0 +1,3 @@
+'JSP1045.PinkBridge.FormSystem.dimZ_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.FormSystem.compact_systems' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.pure_compact_systems' depends on axioms: [propext, Classical.choice, Quot.sound]

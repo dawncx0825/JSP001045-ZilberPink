@@ -1,0 +1,3 @@
+'JSP1045.mathdb_316098_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.mathdb_316098' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.system_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

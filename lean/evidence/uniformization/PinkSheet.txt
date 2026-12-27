@@ -1,0 +1,4 @@
+'JSP1045.PinkBridge.sheet_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.sheet_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.sheet_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.sheet_transition' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,1 @@
+'JSP1045.PinkGrowth.reductive_descent' depends on axioms: [propext, Classical.choice, Quot.sound]

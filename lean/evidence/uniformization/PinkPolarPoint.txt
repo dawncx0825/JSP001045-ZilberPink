@@ -1,0 +1,4 @@
+'JSP1045.PinkBridge.PolarOrigin.recover_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.PolarOrigin.middle_of_z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.PolarOrigin.move_minus_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.PolarOrigin.z_action' depends on axioms: [propext, Classical.choice, Quot.sound]

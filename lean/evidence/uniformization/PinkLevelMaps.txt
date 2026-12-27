@@ -1,0 +1,3 @@
+'JSP1045.PinkBridge.NeatMaps.morph_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.graphs_of_neat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.NeatMaps.shift_on_model' depends on axioms: [propext, Classical.choice, Quot.sound]

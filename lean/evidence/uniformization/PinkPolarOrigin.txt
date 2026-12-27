@@ -1,0 +1,2 @@
+'JSP1045.PinkBridge.PolarOrigin.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.PolarOrigin.move_t' depends on axioms: [propext, Classical.choice, Quot.sound]

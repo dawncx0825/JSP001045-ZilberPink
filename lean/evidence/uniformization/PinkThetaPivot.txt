@@ -1,0 +1,4 @@
+JSP1045/PinkThetaPivot.lean:15:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+JSP1045/PinkThetaPivot.lean:30:15: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+JSP1045/PinkThetaPivot.lean:50:77: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+'JSP1045.Jacobi.Sp.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]

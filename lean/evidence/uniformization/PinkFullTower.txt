@@ -1,0 +1,2 @@
+'JSP1045.PinkBridge.Charted.orbit_sheaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.NeatMaps.full_tower' depends on axioms: [propext, Classical.choice, Quot.sound]

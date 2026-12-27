@@ -77,6 +77,7 @@ Mathlib.Algebra.Homology.Functor
 Mathlib.Algebra.Homology.HomotopyCategory.Shift
 Mathlib.Algebra.Homology.HomotopyCategory.Triangulated
 Mathlib.Algebra.Lie.AdjointAction.Basic
+Mathlib.Algebra.Lie.Basic
 Mathlib.Algebra.Lie.Engel
 Mathlib.Algebra.Lie.Matrix
 Mathlib.Algebra.Lie.OfAssociative
@@ -732,6 +733,7 @@ Mathlib.FieldTheory.Minpoly.Finite
 Mathlib.FieldTheory.Minpoly.IsConjRoot
 Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
 Mathlib.FieldTheory.Normal.Closure
+Mathlib.FieldTheory.NormalizedTrace
 Mathlib.FieldTheory.Perfect
 Mathlib.FieldTheory.PrimitiveElement
 Mathlib.FieldTheory.PurelyInseparable.Basic
@@ -776,6 +778,7 @@ Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 Mathlib.LinearAlgebra.Alternating.Basic
 Mathlib.LinearAlgebra.Basis.Basic
 Mathlib.LinearAlgebra.Basis.Defs
+Mathlib.LinearAlgebra.Basis.SMul
 Mathlib.LinearAlgebra.Basis.VectorSpace
 Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 Mathlib.LinearAlgebra.BilinearMap
@@ -1423,6 +1426,7 @@ Mathlib.Topology.Category.TopCat.Basic
 Mathlib.Topology.Category.TopCat.Monoidal
 Mathlib.Topology.Compactification.OnePoint.Basic
 Mathlib.Topology.Compactness.Compact
+Mathlib.Topology.Compactness.Lindelof
 Mathlib.Topology.Compactness.Paracompact
 Mathlib.Topology.Connected.Basic
 Mathlib.Topology.Connected.Clopen
@@ -1506,6 +1510,7 @@ Mathlib.Topology.SeparatedMap
 Mathlib.Topology.Separation.Connected
 Mathlib.Topology.Separation.Lemmas
 Mathlib.Topology.Separation.Profinite
+Mathlib.Topology.Sets.Compacts
 Mathlib.Topology.Sets.Opens
 Mathlib.Topology.Spectral.Basic
 Mathlib.Topology.Spectral.ConstructibleTopology

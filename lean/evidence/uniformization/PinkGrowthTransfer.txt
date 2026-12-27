@@ -1,0 +1,4 @@
+JSP1045/PinkGrowthTransfer.lean:48:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JSP1045.PinkGrowth.span_by_duality' depends on axioms: [propext, Classical.choice, Quot.sound]

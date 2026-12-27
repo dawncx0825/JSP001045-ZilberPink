@@ -1,0 +1,3 @@
+'JSP1045.PinkBridge.boundary_of_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.proper_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.ProperSystem.as_branch' depends on axioms: [propext, Classical.choice, Quot.sound]

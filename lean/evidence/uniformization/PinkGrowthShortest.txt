@@ -1,0 +1,3 @@
+JSP1045/PinkGrowthShortest.lean:24:53: warning: `Set.Finite.diff` has been deprecated: Use `Set.Finite.sdiff` instead
+'JSP1045.PinkGrowth.shortest_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkGrowth.moving_min' depends on axioms: [propext, Classical.choice, Quot.sound]

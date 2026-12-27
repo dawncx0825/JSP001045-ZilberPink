@@ -1,0 +1,3 @@
+'JSP1045.PinkBridge.PrimeForms.sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.PrimeForms.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.pure_charts' depends on axioms: [propext, Classical.choice, Quot.sound]

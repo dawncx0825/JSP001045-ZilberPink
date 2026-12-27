@@ -1,0 +1,12 @@
+JSP1045/PinkPurePeriods.lean:65:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+JSP1045/PinkPurePeriods.lean:80:2: warning: Unused tactic linter: `change twist σ (m.P.ex _).val = _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'JSP1045.PinkBridge.axis_period' depends on axioms: [propext, Classical.choice, Quot.sound]

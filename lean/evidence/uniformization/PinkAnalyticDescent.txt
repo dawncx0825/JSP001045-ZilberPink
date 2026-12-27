@@ -1,0 +1,2 @@
+'JSP1045.PinkBridge.analytic_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.OrbitAction.analytic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

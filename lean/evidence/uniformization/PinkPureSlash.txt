@@ -1,0 +1,3 @@
+'JSP1045.PinkBridge.slash_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.slash_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.slash_level' depends on axioms: [propext, Classical.choice, Quot.sound]

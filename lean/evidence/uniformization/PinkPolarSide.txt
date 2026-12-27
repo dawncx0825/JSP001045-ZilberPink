@@ -1,0 +1,5 @@
+JSP1045/PinkPolarSide.lean:59:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+JSP1045/PinkPolarSide.lean:62:4: warning: Unused tactic linter: `change s w • m.pt = _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'JSP1045.PinkBridge.PolarPlane.side_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

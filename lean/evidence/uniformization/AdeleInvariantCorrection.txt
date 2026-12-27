@@ -1,0 +1,2 @@
+'JSP1045.Adelic.invariant_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.Adelic.correction_compact' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+JSP1045/PinkPolarHalf.lean:29:61: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+JSP1045/PinkPolarHalf.lean:30:53: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+'JSP1045.PinkBridge.PolarOrigin.lift_half' depends on axioms: [propext, Classical.choice, Quot.sound]

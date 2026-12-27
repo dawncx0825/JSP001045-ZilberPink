@@ -1,0 +1,5 @@
+'JSP1045.PinkBridge.Rotation.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.Rotation.div_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.Rotation.Invariant.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+JSP1045/PinkPureRotation.lean:279:51: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+'JSP1045.PinkBridge.Rotation.relation' depends on axioms: [propext, Classical.choice, Quot.sound]

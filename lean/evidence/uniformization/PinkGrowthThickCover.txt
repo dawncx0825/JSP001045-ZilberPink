@@ -1,0 +1,1 @@
+'JSP1045.PinkGrowth.shortest_thick' depends on axioms: [propext, Classical.choice, Quot.sound]

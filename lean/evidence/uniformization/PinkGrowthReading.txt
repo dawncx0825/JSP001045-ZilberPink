@@ -1,0 +1,2 @@
+'JSP1045.PinkGrowth.coeff_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkGrowth.coeff_travel' depends on axioms: [propext, Classical.choice, Quot.sound]

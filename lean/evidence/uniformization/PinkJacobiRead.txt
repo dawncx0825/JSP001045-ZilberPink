@@ -1,0 +1,2 @@
+'JSP1045.Jacobi.Presentation.dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.Jacobi.Presentation.cp' depends on axioms: [propext, Classical.choice, Quot.sound]

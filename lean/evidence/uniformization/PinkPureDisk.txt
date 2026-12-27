@@ -1,0 +1,2 @@
+'JSP1045.PinkBridge.Disk.q_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.Disk.surj' depends on axioms: [propext, Classical.choice, Quot.sound]

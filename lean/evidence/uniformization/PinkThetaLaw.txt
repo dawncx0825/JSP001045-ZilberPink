@@ -1,0 +1,1 @@
+'JSP1045.Jacobi.Principal.formula' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'JSP1045.PinkGrowth.prime_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkGrowth.prime_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkGrowth.prime_finite' depends on axioms: [propext, Classical.choice, Quot.sound]

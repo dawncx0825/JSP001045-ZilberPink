@@ -1,0 +1,4 @@
+'JSP1045.PinkBridge.class_iff_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.Seed.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.Seed.reference' depends on axioms: [propext, Classical.choice, Quot.sound]

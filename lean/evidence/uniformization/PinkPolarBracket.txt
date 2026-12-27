@@ -1,0 +1,2 @@
+'JSP1045.PinkBridge.polar_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.PolarFamily.embed_rational' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'JSP1045.PinkGrowth.pure_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkGrowth.AtHodge.gram' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'JSP1045.PinkBridge.maps_from_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.full_tower_of_neat' depends on axioms: [propext, Classical.choice, Quot.sound]

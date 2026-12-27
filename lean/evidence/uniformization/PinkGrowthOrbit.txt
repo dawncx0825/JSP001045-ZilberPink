@@ -1,0 +1,5 @@
+JSP1045/PinkGrowthOrbit.lean:42:43: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JSP1045.PinkGrowth.realLift_hol_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkGrowth.realLift_hol' depends on axioms: [propext, Classical.choice, Quot.sound]

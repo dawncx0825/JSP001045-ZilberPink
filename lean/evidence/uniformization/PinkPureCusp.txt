@@ -1,0 +1,4 @@
+'JSP1045.PinkGrowth.LieFrame.ad_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkGrowth.direction_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkGrowth.direction_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkGrowth.finite_directions' depends on axioms: [propext, Classical.choice, Quot.sound]

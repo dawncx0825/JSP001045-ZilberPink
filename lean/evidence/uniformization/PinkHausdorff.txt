@@ -1,0 +1,1 @@
+'JSP1045.PinkBridge.double_t2' depends on axioms: [propext, Classical.choice, Quot.sound]

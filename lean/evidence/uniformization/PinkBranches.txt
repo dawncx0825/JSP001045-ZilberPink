@@ -1,0 +1,3 @@
+'JSP1045.PinkBridge.aligned_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.branch_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.partition' depends on axioms: [propext, Classical.choice, Quot.sound]

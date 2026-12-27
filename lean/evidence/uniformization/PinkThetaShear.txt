@@ -1,0 +1,63 @@
+JSP1045/PinkThetaShear.lean:15:12: warning: This simp argument is unused:
+  single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [show i ≠ l from fun e => hi (e.symm ▸ hl)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JSP1045/PinkThetaShear.lean:20:49: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [shift_y, single_mulVec, a, a.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JSP1045/PinkThetaShear.lean:20:67: warning: This simp argument is unused:
+  a.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [shift_y, single_mulVec, Pi.single_apply, a]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JSP1045/PinkThetaShear.lean:24:10: warning: This simp argument is unused:
+  single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [show i ≠ l from fun e => hi (e.symm ▸ hl), show j ≠ l from fun e => hj (e.symm ▸ hl)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JSP1045/PinkThetaShear.lean:29:52: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [shift_y, add_mulVec, single_mulVec, h, Ne.symm h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JSP1045/PinkThetaShear.lean:29:70: warning: This simp argument is unused:
+  Ne.symm h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [shift_y, add_mulVec, single_mulVec, Pi.single_apply, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JSP1045/PinkThetaShear.lean:30:58: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [shift_y, add_mulVec, single_mulVec, a, a.symm, b, b.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JSP1045/PinkThetaShear.lean:30:76: warning: This simp argument is unused:
+  a.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [shift_y, add_mulVec, single_mulVec, Pi.single_apply, a, b, b.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JSP1045/PinkThetaShear.lean:30:85: warning: This simp argument is unused:
+  b.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [shift_y, add_mulVec, single_mulVec, Pi.single_apply, a, a.symm, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

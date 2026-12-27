@@ -1,0 +1,2 @@
+'JSP1045.PinkBridge.peak_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.peak_cusp' depends on axioms: [propext, Classical.choice, Quot.sound]

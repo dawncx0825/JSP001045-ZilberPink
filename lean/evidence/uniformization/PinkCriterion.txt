@@ -1,0 +1,90 @@
+def JSP1045.PinkBridge.ClassNumbers : Prop :=
+∀ (D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum), ∃ K, AdelicFinite K
+def JSP1045.PinkBridge.AdelicFinite : {D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum} → D.Level → Prop :=
+fun {D} K => ∃ s, s.Finite ∧ ∀ (a : D.P.af), ∃ b ∈ s, ∃ g, b⁻¹ * D.P.diag g * a ∈ ↑K
+structure JSP1045.PinkBridge.Seed : Type 1
+number of parameters: 0
+fields:
+  JSP1045.PinkBridge.Seed.level : (D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum) → D.Level
+  JSP1045.PinkBridge.Seed.target : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum → Type
+  JSP1045.PinkBridge.Seed.varInst : (D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum) →
+      OAI.AlgebraicGeometry.ZilberPink.AG.Var (self.target D)
+  JSP1045.PinkBridge.Seed.smooth : ∀ (D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum),
+      AlgebraicGeometry.Smooth (OAI.AlgebraicGeometry.ZilberPink.AG.model (self.target D)).π
+  JSP1045.PinkBridge.Seed.qp : ∀ (D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum),
+      AlgebraicGeometry.IsQuasiProjective (OAI.AlgebraicGeometry.ZilberPink.AG.model (self.target D)).π
+  JSP1045.PinkBridge.Seed.f : (D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum) →
+      Double D (self.level D) → self.target D
+  JSP1045.PinkBridge.Seed.proper : ∀ (D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum), IsProperMap (self.f D)
+  JSP1045.PinkBridge.Seed.immersion : ∀ (D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum) (a : D.P.af) (x : D.X)
+      (u : ↑(connectedComponent x)),
+      OAI.NumberTheory.Transcendence.Analytic.HolImmersionAt (self.f D ∘ sheet (self.level D) a x) u
+constructor:
+  JSP1045.PinkBridge.Seed.mk (level : (D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum) → D.Level)
+    (target : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum → Type)
+    [varInst : (D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum) → OAI.AlgebraicGeometry.ZilberPink.AG.Var (target D)]
+    (smooth :
+      ∀ (D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum),
+        AlgebraicGeometry.Smooth (OAI.AlgebraicGeometry.ZilberPink.AG.model (target D)).π)
+    (qp :
+      ∀ (D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum),
+        AlgebraicGeometry.IsQuasiProjective (OAI.AlgebraicGeometry.ZilberPink.AG.model (target D)).π)
+    (f : (D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum) → Double D (level D) → target D)
+    (proper : ∀ (D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum), IsProperMap (f D))
+    (immersion :
+      ∀ (D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum) (a : D.P.af) (x : D.X) (u : ↑(connectedComponent x)),
+        OAI.NumberTheory.Transcendence.Analytic.HolImmersionAt (f D ∘ sheet (level D) a x) u) :
+    Seed
+def JSP1045.PinkBridge.Seed.Bound : Seed → Prop :=
+fun A =>
+  ∀ {D E : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum} (f : D.Hom E) (r : E.P.af) (a : D.P.af) (x : D.X) (d : ℕ),
+    OAI.NumberTheory.Transcendence.Analytic.HasDim x d →
+      OAI.AlgebraicGeometry.ZilberPink.AG.dimZ
+          (Set.range fun u => (A.f D (proj D (A.level D) a ↑u), A.f E (proj E (A.level E) (f.φ.af a * r) (f.map ↑u)))) ≤
+        d
+structure JSP1045.PinkBridge.SheafAgreement {D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum} {S : Type}
+  [OAI.AlgebraicGeometry.ZilberPink.AG.Var S] (p : D.P.af → D.X → S) : Prop
+number of parameters: 4
+fields:
+  JSP1045.PinkBridge.SheafAgreement.inj : ∀
+      (y : AlgebraicGeometry.SFT.ratPt (OAI.AlgebraicGeometry.ZilberPink.AG.model S)),
+      Function.Injective ⇑(AlgebraicGeometry.Scheme.Hom.anHolOs (OAI.AlgebraicGeometry.ZilberPink.AG.model S).π y)
+  JSP1045.PinkBridge.SheafAgreement.im : ∀
+      (y : AlgebraicGeometry.SFT.ratPt (OAI.AlgebraicGeometry.ZilberPink.AG.model S))
+      (f : AlgebraicGeometry.SFT.ratPt (OAI.AlgebraicGeometry.ZilberPink.AG.model S) → ℂ),
+      (∃ g,
+          ((AlgebraicGeometry.Scheme.Hom.anHolOs (OAI.AlgebraicGeometry.ZilberPink.AG.model S).π y) g).rep =ᶠ[nhds y]
+            f) ↔
+        ∀ᶠ (z : AlgebraicGeometry.SFT.ratPt (OAI.AlgebraicGeometry.ZilberPink.AG.model S)) in nhds y,
+          ∀ (a : D.P.af) (x : D.X),
+            (OAI.AlgebraicGeometry.ZilberPink.AG.points S) (p a x) = z →
+              OAI.NumberTheory.Transcendence.Analytic.RegAt OAI.NumberTheory.Transcendence.Analytic.Reg.hol
+                (f ∘ ⇑(OAI.AlgebraicGeometry.ZilberPink.AG.points S) ∘ p a) x
+constructor:
+  JSP1045.PinkBridge.SheafAgreement.mk {D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum} {S : Type}
+    [OAI.AlgebraicGeometry.ZilberPink.AG.Var S] {p : D.P.af → D.X → S}
+    (inj :
+      ∀ (y : AlgebraicGeometry.SFT.ratPt (OAI.AlgebraicGeometry.ZilberPink.AG.model S)),
+        Function.Injective ⇑(AlgebraicGeometry.Scheme.Hom.anHolOs (OAI.AlgebraicGeometry.ZilberPink.AG.model S).π y))
+    (im :
+      ∀ (y : AlgebraicGeometry.SFT.ratPt (OAI.AlgebraicGeometry.ZilberPink.AG.model S))
+        (f : AlgebraicGeometry.SFT.ratPt (OAI.AlgebraicGeometry.ZilberPink.AG.model S) → ℂ),
+        (∃ g,
+            ((AlgebraicGeometry.Scheme.Hom.anHolOs (OAI.AlgebraicGeometry.ZilberPink.AG.model S).π y) g).rep =ᶠ[nhds y]
+              f) ↔
+          ∀ᶠ (z : AlgebraicGeometry.SFT.ratPt (OAI.AlgebraicGeometry.ZilberPink.AG.model S)) in nhds y,
+            ∀ (a : D.P.af) (x : D.X),
+              (OAI.AlgebraicGeometry.ZilberPink.AG.points S) (p a x) = z →
+                OAI.NumberTheory.Transcendence.Analytic.RegAt OAI.NumberTheory.Transcendence.Analytic.Reg.hol
+                  (f ∘ ⇑(OAI.AlgebraicGeometry.ZilberPink.AG.points S) ∘ p a) x) :
+    SheafAgreement p
+JSP1045.PinkBridge.original_from_seed (c : ClassNumbers) (A : Seed) (h : A.Bound) :
+  JSP1045.Statement.Semi ∧ ∃ R s, s.S = spaces R ∧ FiniteOn R
+JSP1045.PinkBridge.system_iff : Nonempty OAI.AlgebraicGeometry.ZilberPink.Pink.System ↔ ClassNumbers ∧ ∃ A, A.Bound
+JSP1045.PinkBridge.original_with_stalks :
+  JSP1045.Statement.Problem ∧
+    ∀ (s : OAI.AlgebraicGeometry.ZilberPink.Pink.System) (D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum)
+      (K : D.Level), SheafAgreement (s.S D K).proj
+'JSP1045.PinkBridge.original_from_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.system_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.original_with_stalks' depends on axioms: [propext, Classical.choice, Quot.sound]

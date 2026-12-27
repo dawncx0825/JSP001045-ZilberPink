@@ -1,0 +1,1 @@
+'JSP1045.Adelic.Reduced.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]

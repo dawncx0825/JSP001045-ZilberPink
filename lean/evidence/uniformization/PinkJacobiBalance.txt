@@ -1,0 +1,2 @@
+'JSP1045.PinkBridge.balance_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.balance_pos' depends on axioms: [propext, Classical.choice, Quot.sound]

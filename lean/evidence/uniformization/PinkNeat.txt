@@ -1,0 +1,5 @@
+JSP1045/PinkNeat.lean:43:43: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'JSP1045.PinkBridge.neat_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.finite_sheets' depends on axioms: [propext, Classical.choice, Quot.sound]

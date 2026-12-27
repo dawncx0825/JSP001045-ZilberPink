@@ -1,0 +1,3 @@
+'JSP1045.PinkBridge.PolarPlane.τ_hol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.PolarPlane.τ_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.PolarPlane.τ_soft_inv' depends on axioms: [propext, Classical.choice, Quot.sound]

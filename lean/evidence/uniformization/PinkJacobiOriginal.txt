@@ -1,0 +1,3 @@
+'JSP1045.PinkBridge.original_from_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.original_from_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.original_from_patches' depends on axioms: [propext, Classical.choice, Quot.sound]

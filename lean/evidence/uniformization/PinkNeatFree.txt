@@ -1,0 +1,3 @@
+'JSP1045.PinkBridge.neat_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.arith_transport_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.neat_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]

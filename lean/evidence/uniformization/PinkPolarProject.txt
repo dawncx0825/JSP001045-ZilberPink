@@ -1,0 +1,2 @@
+'JSP1045.PinkBridge.PolarOrigin.continuous_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.PolarOrigin.project_pure' depends on axioms: [propext, Classical.choice, Quot.sound]

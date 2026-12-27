@@ -1,0 +1,3 @@
+'JSP1045.PinkBridge.real_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.unipotent_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.domain_finite' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'JSP1045.PinkBridge.ZeroTests.uniform_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.ZeroTests.uniform_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

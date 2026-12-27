@@ -1,0 +1,2 @@
+'JSP1045.PinkBridge.PolarOrigin.hol_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.PolarOrigin.block_level' depends on axioms: [propext, Classical.choice, Quot.sound]

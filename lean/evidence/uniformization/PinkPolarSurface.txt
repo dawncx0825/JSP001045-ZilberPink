@@ -1,0 +1,2 @@
+'JSP1045.PinkBridge.PolarPlane.RealLift.slice_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.PolarPlane.flagLift_shift' depends on axioms: [propext, Classical.choice, Quot.sound]

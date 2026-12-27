@@ -1,0 +1,2 @@
+'JSP1045.PinkBridge.PolarOrigin.middle_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.PolarOrigin.central_box' depends on axioms: [propext, Classical.choice, Quot.sound]

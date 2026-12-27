@@ -1,0 +1,1 @@
+'JSP1045.PinkGrowth.Fan.lift' depends on axioms: [propext, Classical.choice, Quot.sound]

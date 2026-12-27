@@ -1,0 +1,6 @@
+'OAI.AlgebraicGeometry.ZilberPink.Pink.PointedDomain.Prime.peak_optic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.AlgebraicGeometry.ZilberPink.Pink.PointedDomain.peak_arithmetic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

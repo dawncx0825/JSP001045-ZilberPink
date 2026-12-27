@@ -1,0 +1,46 @@
+{
+ "modules": [
+  "PinkPureBendCone",
+  "PinkPureBendAverage",
+  "PinkPureBendLift",
+  "PinkPureBendHit",
+  "PinkPureBendCover",
+  "PinkJacobiOriginal",
+  "PinkCuspCover"
+ ],
+ "cmd": [
+  "python3",
+  "guard1045.py",
+  "lean",
+  "-j1",
+  "-M8900",
+  "-DElab.async=false",
+  "--run",
+  "Slice0820.lean",
+  "JSP1045.PinkPureBendCone",
+  "JSP1045.PinkPureBendAverage",
+  "JSP1045.PinkPureBendLift",
+  "JSP1045.PinkPureBendHit",
+  "JSP1045.PinkPureBendCover",
+  "JSP1045.PinkJacobiOriginal",
+  "JSP1045.PinkCuspCover"
+ ],
+ "inputs": {
+  "Slice0820.lean": "31b913c390c79588455ec569664b6e0327f9a0bdbaa96671eae90dbb76b5b173",
+  "JSP1045/PinkPureBendCone.lean": "b3803025308daf3e710e5d66818a2ab0b69619a4def6d7fc080fbdf9eb515736",
+  "lib/JSP1045/PinkPureBendCone.olean": "3d293e3d6e015080b6fa1f9e5c20f7af88b5c4e06f0731b841a2d5c676e35ee7",
+  "JSP1045/PinkPureBendAverage.lean": "101efc4eac0d5842179c7aacbae92f8de2d5d1999f8f700a7a7e0cdd8156ba6c",
+  "lib/JSP1045/PinkPureBendAverage.olean": "743d204685af6fda39957e42fa26d2bba7336e38c3517e38cbbfb7fc0baaa86b",
+  "JSP1045/PinkPureBendLift.lean": "c01ea728b7be24636f6125b0d6f2a561d877c9075903b74b2cdb34ca0dd97152",
+  "lib/JSP1045/PinkPureBendLift.olean": "b644afb9ab12a0991b8760f4c54268c2ed27bb62544bc5e15b765f8814dc71ef",
+  "JSP1045/PinkPureBendHit.lean": "54d42ef9146294c0e01265bf96afaf03aa9ec9f312fddb82c88dde009c660f18",
+  "lib/JSP1045/PinkPureBendHit.olean": "fb6411a4d9451504b01862b0fe0da8e622a2eb827eb6d935077bf363ac01cfb2",
+  "JSP1045/PinkPureBendCover.lean": "1fb7c1f812cb9d7412d6addcde6984a965dfaee285331dd68b44cfc9ba458b43",
+  "lib/JSP1045/PinkPureBendCover.olean": "a86d7d7446565ee138d989f8c8485dc932abb322b5b81995267562a404cc0b5e",
+  "JSP1045/PinkJacobiOriginal.lean": "71edcb35490050d50925f18bf4382ae8f9d29e6c15d48cdb1c9b835ca890457c",
+  "lib/JSP1045/PinkJacobiOriginal.olean": "814a8dcde69adcbaacf9c4b833aa2d7aa8765ac63c79ffda4e73c62594a05248",
+  "JSP1045/PinkCuspCover.lean": "10d430c318d2d1399cbf916aff6da72fef8117eec4db082ecd61174e02a3945a",
+  "lib/JSP1045/PinkCuspCover.olean": "779b78a6e1cefba4f7172b59dbf121d78d9403385397965108bb816adfee2cbe"
+ },
+ "log": "1ae6aaaf784dfbbb3d6c28bd53020eb03f8601f7501e8f1ef5344e43bdcd9ce2"
+}

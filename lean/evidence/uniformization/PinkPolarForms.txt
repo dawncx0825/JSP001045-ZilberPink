@@ -1,0 +1,6 @@
+'JSP1045.PinkBridge.PolarOrigin.rep_middleRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.PolarOrigin.rep_centerRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.PolarOrigin.continuous_middleRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.PolarOrigin.continuous_centerRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.PolarOrigin.hol_middleRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.PolarOrigin.hol_centerRaw' depends on axioms: [propext, Classical.choice, Quot.sound]

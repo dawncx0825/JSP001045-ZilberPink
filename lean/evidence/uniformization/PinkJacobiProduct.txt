@@ -1,0 +1,3 @@
+'JSP1045.Jacobi.Presentation.pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.Jacobi.Display.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.Jacobi.Display.dim' depends on axioms: [propext, Classical.choice, Quot.sound]

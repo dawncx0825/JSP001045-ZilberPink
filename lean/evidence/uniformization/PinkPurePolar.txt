@@ -1,0 +1,3 @@
+'OAI.AlgebraicGeometry.ZilberPink.Pink.PointedDomain.Prime.peak_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

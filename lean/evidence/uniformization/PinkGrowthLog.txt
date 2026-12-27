@@ -1,0 +1,2 @@
+'JSP1045.PinkGrowth.soft_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkGrowth.soft_nil' depends on axioms: [propext, Classical.choice, Quot.sound]

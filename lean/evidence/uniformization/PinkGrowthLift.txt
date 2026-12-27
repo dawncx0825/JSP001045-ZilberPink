@@ -1,0 +1,2 @@
+'JSP1045.PinkGrowth.realLift_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkGrowth.adjust_normal' depends on axioms: [propext, Classical.choice, Quot.sound]

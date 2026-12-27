@@ -6,9 +6,9 @@
 
 [Submission.lean](Submission.lean) is the MathDB entry. Run `sh check.sh` from the repository root with elan, Python 3.10+ and curl available. The script downloads the pinned OpenAI source archive. Set `OPENAI_MATH_LEAN` to an absolute path to a local archive or its extracted `lean` directory to use an existing copy. See the [proof guide](lean/README.md) for the build, verification scope and exact definitions.
 
-[Main theorem](lean/JSP1045/Solution.lean) · [Expanded statement](lean/JSP1045/Statement.lean) · [Proof guide and build instructions](lean/README.md) · [Axiom audit](lean/evidence/SolutionAudit1045.txt)
+[Main theorem](lean/JSP1045/PinkCuspFinal.lean) · [Expanded statement](lean/JSP1045/Statement.lean) · [Proof guide and build instructions](lean/README.md) · [Axiom audit](lean/evidence/uniformization/UniformizationAudit.txt)
 
-The formalization addresses both semiabelian varieties and mixed Shimura varieties in Pink's algebraic model. The conclusion concerns inclusion-maximal atypical components in the fixed ambient variety. The proof uses a direct marked one-motive argument for the semiabelian case and adapts the OpenAI degree argument for the mixed case. The [proof guide](lean/README.md) describes the definition of the algebraic system, upstream contributions and the scope of local verification. MathDB's scope and priority decisions are separate.
+The theorem `JSP1045.mathdb_316098_complete` proves the two finiteness clauses and constructs compatible algebraic models of the mixed Shimura double quotients at every compact open level. It includes full analytic structure sheaf comparison. The theorem `JSP1045.system_exists` has no input hypotheses. The conclusion concerns inclusion-maximal atypical components in the fixed ambient variety. The proof uses a direct marked one-motive argument for the semiabelian case and adapts the OpenAI degree argument for the mixed case. The [proof guide](lean/README.md) describes the definition of the algebraic system, upstream contributions and the scope of local verification. MathDB's scope and priority decisions are separate.
 
 ## Mathematical paper · Optimal subvarieties in semiabelian fibres
 

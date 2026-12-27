@@ -1,0 +1,2 @@
+'JSP1045.PinkBridge.jacobi_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.JacobiData.imm' depends on axioms: [propext, Classical.choice, Quot.sound]

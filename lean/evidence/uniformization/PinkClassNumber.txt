@@ -1,0 +1,5 @@
+def JSP1045.PinkBridge.AdelicFinite : {D : OAI.AlgebraicGeometry.ZilberPink.Pink.Datum} → D.Level → Prop :=
+fun {D} K => ∃ s, s.Finite ∧ ∀ (a : D.P.af), ∃ b ∈ s, ∃ g, b⁻¹ * D.P.diag g * a ∈ ↑K
+'JSP1045.PinkBridge.adelic_of_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.adelic_of_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.PinkBridge.adelic_of_system' depends on axioms: [propext, Classical.choice, Quot.sound]

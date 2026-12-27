@@ -1,0 +1,2 @@
+'JSP1045.Adelic.invariant_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.Adelic.invariant_finite' depends on axioms: [propext, Classical.choice, Quot.sound]

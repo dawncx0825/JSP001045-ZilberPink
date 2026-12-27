@@ -1,0 +1,1 @@
+'JSP1045.PinkBridge.normal_stalk' depends on axioms: [propext, Classical.choice, Quot.sound]

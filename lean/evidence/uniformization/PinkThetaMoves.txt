@@ -1,0 +1,7 @@
+JSP1045/PinkThetaMoves.lean:100:32: warning: This simp argument is unused:
+  mulVec_single_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [shift_x, shift_y, ea, eb, ht j hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

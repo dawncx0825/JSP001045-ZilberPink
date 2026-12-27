@@ -1,0 +1,5 @@
+JSP1045/PinkPolarCompact.lean:111:2: warning: Unused tactic linter: `change
+  q.onDom (m.act (m.P.ex X * g) m.pt) = _ ∧ O.middle _ (m.act (m.P.ex X * g) m.pt) = _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'JSP1045.PinkBridge.PolarOrigin.coordinates_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
