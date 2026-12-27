@@ -40,7 +40,9 @@ The entry module and its dependencies were compiled directly with Lean 4.34.1 us
 
 Lean's `leanchecker -v` independently replayed [Solution](evidence/FinalCheck0918-Solution.log), [MixedFinal](evidence/FinalCheck0918-MixedFinal.log), [SemiFinal](evidence/SemiFinal-replay.txt), [ArithAvailability](evidence/ArithAvailability-replay.txt), [HeckeDimension](evidence/FinalCheck0918-HeckeDimension.log), [Statement](evidence/FinalCheck0918-Statement.log) and [FullSpace](evidence/FinalCheck0918-FullSpace.log), one named module per process against its imports. The [first public proof](https://github.com/dawncx0825/JSP001045-ZilberPink/tree/c57d7b699b29fc2ce651e78c86cd1008554470a7/lean) was published on 27 December 2026 UTC. The formal proof sources in JSP1045 are unchanged. The [MathDB entry](../Submission.lean) adds a checked name for the same conjunction. Its [axiom log](evidence/logs/Submission-0946.txt) and [replay log](evidence/logs/Submission-replay-0946.txt) are separate.
 
-This version documents the individual replay checks of the entry modules. It does not certify a fresh build in a clean directory or a replay of all upstream libraries from an empty environment.
+Run `python3 verify_evidence.py` from the lean directory to check the release and evidence hashes. This offline integrity check reads the recorded digests of the compiled products. Rebuilding and replaying the proofs requires Lean.
+
+The [replay index](evidence/replay-all-Solution.json) covers the 1,957 local modules of the proof. The index links each module to a successful record, either one named module checked by leanchecker or a slice checked by Lean's kernel replay function. Each slice starts from its import frontier and rejects a frontier that reimports that slice. A theorem already present is compared by parameters, type and body. Input hashes identify the local source and module products used. The validation trusts imported dependencies at each step. It does not certify a fresh build in a clean directory or a replay of all upstream libraries from an empty environment.
 
 ## Attribution
 

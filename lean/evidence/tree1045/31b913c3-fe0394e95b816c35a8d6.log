@@ -1,0 +1,25 @@
+input JSP1045.PrymDivTransport 4 declarations
+input JSP1045.PrymDivShrink 3 declarations
+input JSP1045.PrymDivCoeff 2 declarations
+input JSP1045.PrymLift 2 declarations
+input JSP1045.BoxAt 1 declarations
+input JSP1045.PanelGauge 28 declarations
+input JSP1045.MarkMoved 3 declarations
+input JSP1045.PanelWeights 2 declarations
+input JSP1045.PanelFlags 3 declarations
+input JSP1045.LevelGood 1 declarations
+input JSP1045.PanelAffine 1 declarations
+input JSP1045.MarkAffineChart 1 declarations
+input JSP1045.MotionDensity 2 declarations
+input JSP1045.VerticalRank 4 declarations
+input JSP1045.FiniteRank 3 declarations
+input JSP1045.LogVelocity 9 declarations
+input JSP1045.VelocityLocal 2 declarations
+input JSP1045.GaussRank 6 declarations
+input JSP1045.Diagonal 3 declarations
+input JSP1045.ConstantImage 2 declarations
+input JSP1045.MovingPlane 6 declarations
+input JSP1045.VelocityGlobal 3 declarations
+input JSP1045.GaussMotion 2 declarations
+checking 93 entries including any identical imported theorems
+replayed 23 modules

@@ -1,0 +1,24 @@
+{
+ "modules": [
+  "DiffSolve"
+ ],
+ "cmd": [
+  "python3",
+  "guard1045.py",
+  "lean",
+  "-j1",
+  "-M8900",
+  "-DElab.async=false",
+  "--run",
+  "Slice0820.lean",
+  "JSP1045.DiffSolve"
+ ],
+ "inputs": {
+  "Slice0820.lean": "31b913c390c79588455ec569664b6e0327f9a0bdbaa96671eae90dbb76b5b173",
+  "JSP1045/DiffSolve.lean": "5b5f22cafc4f482603b79a682c05c0d0d07375380c6ea674c7757a7a8c3b0f2b",
+  "lib/JSP1045/DiffSolve.olean": "ad11046b4cff08ba199baeddfe2d2f384f6bef78549bc4296010bc7f0cd87745",
+  "lib/JSP1045/DiffSolve.olean.private": "5a4baebc3efcf6989f0cf5896d7d7a6871d316c825612b40a964615e97101c6d",
+  "lib/JSP1045/DiffSolve.olean.server": "b51440dd8f951296c35d51158e4c5f82cec5b5ee244bed406796ab1512f1b2b5"
+ },
+ "log": "ca22dd8442bb31855f26dd5b1c167806fd8873775222737ea47d6e6b7e1fca37"
+}

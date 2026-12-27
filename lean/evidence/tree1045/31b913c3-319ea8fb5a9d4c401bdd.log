@@ -1,0 +1,16 @@
+input JSP1045.PrymOpenStar 2 declarations
+input JSP1045.PrymTowerGraph 13 declarations
+input JSP1045.PrymLocalSlice 6 declarations
+input JSP1045.PrymTowerSlice 11 declarations
+input JSP1045.PrymTowerReturn 4 declarations
+input JSP1045.PrymDivCurveGrade 8 declarations
+input JSP1045.PrymCompress 6 declarations
+input JSP1045.PrymCompressSlide 5 declarations
+input JSP1045.PrymOpenCompare 9 declarations
+input JSP1045.PrymOpenShear 11 declarations
+input JSP1045.PrymOpenReturn 9 declarations
+input JSP1045.PrymTowerSection 1 declarations
+input JSP1045.PrymOpenMoving 1 declarations
+input JSP1045.PrymOpenExpansion 2 declarations
+checking 88 entries including any identical imported theorems
+replayed 14 modules

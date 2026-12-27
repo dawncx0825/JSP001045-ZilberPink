@@ -1,0 +1,20 @@
+input JSP1045.PrymDivCoeffRing 17 declarations
+input JSP1045.PrymTaylorDivide 1 declarations
+input JSP1045.PrymDivMeroLimit 2 declarations
+input JSP1045.PrymNeckHalf 7 declarations
+input JSP1045.PrymDivLowGlue 1 declarations
+input JSP1045.PrymDivCechSplit 1 declarations
+input JSP1045.PrymDivOmega 4 declarations
+input JSP1045.PrymDivPatch 7 declarations
+input JSP1045.PrymDivDiagonal 2 declarations
+input JSP1045.PrymDivLogVanish 1 declarations
+input JSP1045.PrymDivPairDisplay 2 declarations
+input JSP1045.PrymDivLogLow 3 declarations
+input JSP1045.PrymNodeCartLift 5 declarations
+input JSP1045.PrymNodeFTC 6 declarations
+input JSP1045.PrymNeckDivRows 8 declarations
+input JSP1045.PrymQuotientForms 1 declarations
+input JSP1045.HeckeComponents 3 declarations
+input JSP1045.PrymDivGenericVector 1 declarations
+checking 72 declarations in one kernel
+replayed 18 modules

@@ -1,0 +1,7 @@
+input JSP1045.PrymUniformAxis 16 declarations
+input JSP1045.PrymUniformMatch 5 declarations
+input JSP1045.PrymAxisDerivative 7 declarations
+input JSP1045.PrymAxisTaylor 14 declarations
+input JSP1045.PrymAxisFraction 3 declarations
+checking 45 declarations in one kernel
+replayed 5 modules

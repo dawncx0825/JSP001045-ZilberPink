@@ -1,0 +1,22 @@
+input JSP1045.PrymGraphShearRange 6 declarations
+input JSP1045.PrymDivMarkedFlag 29 declarations
+input JSP1045.PrymDivClockF 7 declarations
+input JSP1045.PrymDivGraphFiber 7 declarations
+input JSP1045.PrymHighTest 3 declarations
+input JSP1045.PrymHighLimit 4 declarations
+input JSP1045.PrymUniformLog 3 declarations
+input JSP1045.PrymUniformLift 5 declarations
+input JSP1045.PrymAxisLift 25 declarations
+input JSP1045.PrymLimitDescent 4 declarations
+input JSP1045.PrymAxisTurn 5 declarations
+input JSP1045.PrymAxisFrame 26 declarations
+input JSP1045.PrymAxisContinuous 9 declarations
+input JSP1045.PrymAxisFixed 5 declarations
+input JSP1045.PrymGraphConstant 12 declarations
+input JSP1045.PrymGraphFamily 12 declarations
+input JSP1045.PrymGraphCarry 9 declarations
+input JSP1045.PrymGraphRealizes 13 declarations
+input JSP1045.PrymGraphDynamics 11 declarations
+input JSP1045.PrymGraphSquare 2 declarations
+checking 197 declarations in one kernel
+replayed 20 modules

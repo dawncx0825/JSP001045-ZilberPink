@@ -1,0 +1,20 @@
+input JSP1045.PrymNodeLocalized 2 declarations
+input JSP1045.PrymNodeStarAxis 2 declarations
+input JSP1045.PrymNeckGrowth 14 declarations
+input JSP1045.PrymNeckCircle 7 declarations
+input JSP1045.PrymNeckResidue 7 declarations
+input JSP1045.PrymNeckSmooth 2 declarations
+input JSP1045.PrymDivResolve 2 declarations
+input JSP1045.PrymDivOpenSplit 7 declarations
+input JSP1045.PrymDivLogSplit 2 declarations
+input JSP1045.PrymDivLogForms 2 declarations
+input JSP1045.PrymNodeExtension 4 declarations
+input JSP1045.PrymDivGraphMark 9 declarations
+input JSP1045.PrymDivWindows 1 declarations
+input JSP1045.MixedDegreeAmplitude 1 declarations
+input JSP1045.PrymDivJointClear 2 declarations
+input JSP1045.PrymNodeAnchoredAxis 2 declarations
+input JSP1045.PrymNeckQuotient 12 declarations
+input JSP1045.PrymNeckSlow 3 declarations
+checking 81 declarations in one kernel
+replayed 18 modules

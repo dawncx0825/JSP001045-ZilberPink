@@ -1,0 +1,13 @@
+input JSP1045.PrymLegendre 1 declarations
+input JSP1045.PrymBaseChange 4 declarations
+input JSP1045.PrymSourceProof 1 declarations
+input JSP1045.MarkArtin 58 declarations
+input JSP1045.PrymLegendreProof 2 declarations
+input JSP1045.PrymClock 7 declarations
+input JSP1045.PrymPencil 3 declarations
+input JSP1045.PrymInterior 27 declarations
+input JSP1045.PrymDivPoly 4 declarations
+input JSP1045.PrymDivTargets 10 declarations
+input JSP1045.PrymDivSystem 36 declarations
+checking 153 entries including any identical imported theorems
+replayed 11 modules

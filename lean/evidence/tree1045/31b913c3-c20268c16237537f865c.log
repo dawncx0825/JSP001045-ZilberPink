@@ -1,0 +1,24 @@
+input JSP1045.PrymDivCrit 9 declarations
+input JSP1045.PrymDivGood 7 declarations
+input JSP1045.PrymDivJoin 2 declarations
+input JSP1045.PrymDivLinks 6 declarations
+input JSP1045.PrymDivTube 12 declarations
+input JSP1045.PrymDivLocus 17 declarations
+input JSP1045.PrymVanLocal 4 declarations
+input JSP1045.PrymVanDisk 5 declarations
+input JSP1045.PrymVanSheet 2 declarations
+input JSP1045.PrymVanTotal 6 declarations
+input JSP1045.PrymVanScale 30 declarations
+input JSP1045.PrymVanAction 14 declarations
+input JSP1045.PrymVanSplit 10 declarations
+input JSP1045.PrymDivSplit 6 declarations
+input JSP1045.PrymDivClock 4 declarations
+input JSP1045.PrymDivExact 6 declarations
+input JSP1045.PrymIdentify 8 declarations
+input JSP1045.PrymDivTransfer 8 declarations
+input JSP1045.PrymDivSwitch 3 declarations
+input JSP1045.PrymDivNode 3 declarations
+input JSP1045.PrymSaturated 2 declarations
+input JSP1045.PrymShift 2 declarations
+checking 166 entries including any identical imported theorems
+replayed 22 modules

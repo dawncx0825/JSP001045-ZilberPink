@@ -1,0 +1,24 @@
+{
+ "modules": [
+  "DiffHorizontalLifts"
+ ],
+ "cmd": [
+  "python3",
+  "guard1045.py",
+  "lean",
+  "-j1",
+  "-M8900",
+  "-DElab.async=false",
+  "--run",
+  "Slice0820.lean",
+  "JSP1045.DiffHorizontalLifts"
+ ],
+ "inputs": {
+  "Slice0820.lean": "31b913c390c79588455ec569664b6e0327f9a0bdbaa96671eae90dbb76b5b173",
+  "JSP1045/DiffHorizontalLifts.lean": "2fb22d5368018c67fdf46193cc6b81040d5a9feab963784a6c62acdfff753785",
+  "lib/JSP1045/DiffHorizontalLifts.olean": "623767c913e7e0c31367b8afac339c29780836fe642bc732bcfa9369cc842239",
+  "lib/JSP1045/DiffHorizontalLifts.olean.private": "a3d1273ae7fb6fdb09e390d13efc8143eeeb8537dfe3ebae8968525e0db0a480",
+  "lib/JSP1045/DiffHorizontalLifts.olean.server": "50bdd66e52c83905b4a48de8f6c3fd5bdcd6069c68e171666f58949783a0138a"
+ },
+ "log": "eef8aa033767135ad1b393ed4a111f067f1359e778952ab8cfb266028a5cc362"
+}

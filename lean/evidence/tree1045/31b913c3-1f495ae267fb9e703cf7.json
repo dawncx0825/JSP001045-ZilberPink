@@ -1,0 +1,30 @@
+{
+ "modules": [
+  "DiffFiber",
+  "DiffOpenDisk"
+ ],
+ "cmd": [
+  "python3",
+  "guard1045.py",
+  "lean",
+  "-j1",
+  "-M8900",
+  "-DElab.async=false",
+  "--run",
+  "Slice0820.lean",
+  "JSP1045.DiffFiber",
+  "JSP1045.DiffOpenDisk"
+ ],
+ "inputs": {
+  "Slice0820.lean": "31b913c390c79588455ec569664b6e0327f9a0bdbaa96671eae90dbb76b5b173",
+  "JSP1045/DiffFiber.lean": "6c023eb70d348f6c1ead9490a693705b4175d69f30eeffd625cce584d71a0c0b",
+  "lib/JSP1045/DiffFiber.olean": "bb25ccc1655dd2d979fdc0b9526f846c5f3870ac8c3debfd107fabbb91cbe41c",
+  "lib/JSP1045/DiffFiber.olean.private": "148d21edf11324facfd2a978c0ce3a5e5b4d69a25629a819b34c2457d022873d",
+  "lib/JSP1045/DiffFiber.olean.server": "5e88f8b95b10520f808407cd44dc2e4db5613a9e618b5a686765fe21555fd6c7",
+  "JSP1045/DiffOpenDisk.lean": "808f97914ad8a589dc822ccd2e32d7f850184c2756e33b34acf99938d49427cd",
+  "lib/JSP1045/DiffOpenDisk.olean": "bc05d9e0a878fc112cb325aefaea4afbe021c74f6bf5491c96c88cc68f1bd280",
+  "lib/JSP1045/DiffOpenDisk.olean.private": "f1bf73e3fe646b1bc1e976b3d3244db447f59833127a20397f0055aa44127823",
+  "lib/JSP1045/DiffOpenDisk.olean.server": "cc83b171f24e2f3e6925f172a9f041fb09a98b62e5d675847e5fdfe0461a7f14"
+ },
+ "log": "e670c02a5b469b8071b6dabe80cb659bd2194c8e62ead14ed4843588afbb70f8"
+}

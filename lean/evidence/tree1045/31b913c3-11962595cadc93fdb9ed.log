@@ -1,0 +1,25 @@
+input JSP1045.MinorProjection 3 declarations
+input JSP1045.MinorChart 1 declarations
+input JSP1045.WordCost 6 declarations
+input JSP1045.WordChart 5 declarations
+input JSP1045.SpreadEmbedding 6 declarations
+input JSP1045.AffineMarked 3 declarations
+input JSP1045.SliceAffineFrame 2 declarations
+input JSP1045.SlicePeriod 1 declarations
+input JSP1045.SliceDescend 1 declarations
+input JSP1045.SliceGrowth 1 declarations
+input JSP1045.SliceDominating 5 declarations
+input JSP1045.SliceEmbed 1 declarations
+input JSP1045.SemiDense 7 declarations
+input JSP1045.SectionBound 2 declarations
+input JSP1045.SemiPrincipal 3 declarations
+input JSP1045.SemiMono 7 declarations
+input JSP1045.SliceBoundary 3 declarations
+input JSP1045.SliceIntegral 4 declarations
+input JSP1045.MarkFrobPure 11 declarations
+input JSP1045.MarkFrobBoundary 9 declarations
+input JSP1045.MarkFrobShift 4 declarations
+input JSP1045.MarkFrobZero 10 declarations
+input JSP1045.MarkFrobBasis 16 declarations
+checking 111 entries including any identical imported theorems
+replayed 23 modules

@@ -1,0 +1,20 @@
+input JSP1045.PrymDivRawSplit 5 declarations
+input JSP1045.PrymDivLogCompare 10 declarations
+input JSP1045.PrymNodeLink 3 declarations
+input JSP1045.HeckeTarget 4 declarations
+input JSP1045.PrymFilPoint 2 declarations
+input JSP1045.MixedDegreeInitialGroup 38 declarations
+input JSP1045.MixedDegreeBoundInputs 2 declarations
+input JSP1045.PrymNeckBranch 5 declarations
+input JSP1045.PrymNeckRegular 4 declarations
+input JSP1045.PrymDivNGlue 4 declarations
+input JSP1045.PrymDivPairTransport 1 declarations
+input JSP1045.HeckeCosets 19 declarations
+input JSP1045.MixedDegreeGap 3 declarations
+input JSP1045.MixedDegreePairedAreas 45 declarations
+input JSP1045.PrymNeckInvariant 10 declarations
+input JSP1045.PrymDivClass 41 declarations
+input JSP1045.PrymDivResolveCx 1 declarations
+input JSP1045.PrymDivLogPairRep 10 declarations
+checking 207 declarations in one kernel
+replayed 18 modules

@@ -1,0 +1,18 @@
+input JSP1045.PrymLegendreCharts 16 declarations
+input JSP1045.PrymReady 1 declarations
+input JSP1045.PrymSource 8 declarations
+input JSP1045.PrymLegendreBranches 5 declarations
+input JSP1045.PrymLegendreFit 4 declarations
+input JSP1045.PrymLegendreSolutions 21 declarations
+input JSP1045.PrymLegendrePeriods 18 declarations
+input JSP1045.PrymLegendreExistence 1 declarations
+input JSP1045.PrymCalibration 134 declarations
+input JSP1045.DiffAxis 48 declarations
+input JSP1045.DiffEtaleCoordinateDisk 28 declarations
+identical imported theorem OAI.AlgebraicGeometry.ZilberPink.Coefficients.LegendreFamily.num.eq_1
+identical imported theorem OAI.AlgebraicGeometry.ZilberPink.Coefficients.LegendreFamily.test.eq_1
+identical imported theorem OAI.NumberTheory.Transcendence.Modularity.EC.map.eq_1
+identical imported theorem OAI.NumberTheory.Transcendence.Modularity.EC.mk.congr_simp
+identical imported theorem OAI.NumberTheory.Transcendence.IteratedPeriods.EllipticCohomologyFrame.ShortWeierstrassModel.ellipticCurve.eq_1
+checking 284 entries including any identical imported theorems
+replayed 11 modules

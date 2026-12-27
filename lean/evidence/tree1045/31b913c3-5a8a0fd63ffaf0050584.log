@@ -1,0 +1,24 @@
+input JSP1045.ConnectingArcs 2 declarations
+input JSP1045.ShortArcs 4 declarations
+input JSP1045.MotionCost 2 declarations
+input JSP1045.SemiBound 18 declarations
+input JSP1045.FrameRemainder 1 declarations
+input JSP1045.FrameLinear 2 declarations
+input JSP1045.FrameInput 13 declarations
+input JSP1045.FrameCost 8 declarations
+input JSP1045.FrameMotion 4 declarations
+input JSP1045.PieceBound 3 declarations
+input JSP1045.PieceMatrix 4 declarations
+input JSP1045.PieceTests 32 declarations
+input JSP1045.MovingTests 12 declarations
+input JSP1045.TotalSpace 21 declarations
+input JSP1045.MarkArcs 4 declarations
+input JSP1045.MarkedModerate 3 declarations
+input JSP1045.TubeBound 3 declarations
+input JSP1045.FiberCosts 27 declarations
+input JSP1045.FiberReading 5 declarations
+input JSP1045.AffineModerate 5 declarations
+input JSP1045.WordValue 5 declarations
+input JSP1045.WordPlot 9 declarations
+checking 187 entries including any identical imported theorems
+replayed 22 modules

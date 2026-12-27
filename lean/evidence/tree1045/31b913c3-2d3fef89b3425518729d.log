@@ -1,0 +1,8 @@
+input JSP1045.DiffCharts 11 declarations
+input JSP1045.DiffLocal 84 declarations
+input JSP1045.DiffCoords 2 declarations
+input JSP1045.PrymContinuity 18 declarations
+input JSP1045.PrymHall 19 declarations
+input JSP1045.PrymModel 11 declarations
+checking 145 entries including any identical imported theorems
+replayed 6 modules

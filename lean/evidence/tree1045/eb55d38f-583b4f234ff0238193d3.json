@@ -1,0 +1,38 @@
+{
+ "modules": [
+  "PrymUniformAxis",
+  "PrymUniformMatch",
+  "PrymAxisDerivative",
+  "PrymAxisTaylor",
+  "PrymAxisFraction"
+ ],
+ "cmd": [
+  "python3",
+  "guard1045.py",
+  "lean",
+  "-j1",
+  "-M7400",
+  "-DElab.async=false",
+  "--run",
+  "SliceReplay1045.lean",
+  "JSP1045.PrymUniformAxis",
+  "JSP1045.PrymUniformMatch",
+  "JSP1045.PrymAxisDerivative",
+  "JSP1045.PrymAxisTaylor",
+  "JSP1045.PrymAxisFraction"
+ ],
+ "inputs": {
+  "SliceReplay1045.lean": "eb55d38fe35580d875b7920dfb472625781eaefab84f19066885c96ed3835910",
+  "JSP1045/PrymUniformAxis.lean": "8fee61403e287a8ca74dc9f5b533fc472c496248c4bf91e13fa261e5c50a6f0c",
+  "lib/JSP1045/PrymUniformAxis.olean": "128d5dfb3270f1996a31e0250ad25a95dc593a284f2bd7793f6345952e20217e",
+  "JSP1045/PrymUniformMatch.lean": "c79cd198cef0596114afab60caa1b6569abd75e3973dc711b78edea7a7d3a7b2",
+  "lib/JSP1045/PrymUniformMatch.olean": "3bcd0288155179d551d4a9d60162964a85a00fd57e0850d88c28a5ffa06d0b86",
+  "JSP1045/PrymAxisDerivative.lean": "375984b2a24b3568ee742ceebaeab4337a7296b966f1ead7b914c0771f9bbed3",
+  "lib/JSP1045/PrymAxisDerivative.olean": "8f4109d50dd08351a4d856e27a854529bccda61a03b5cec14ab3d993213db416",
+  "JSP1045/PrymAxisTaylor.lean": "72871210934880a2d3f4856a0be6719edaa4a826c9115e936dd115488e1dc647",
+  "lib/JSP1045/PrymAxisTaylor.olean": "f1729df15153248b58e51f6cabfc32bfa5499a2ee1145c8417da2b2ce6d42e65",
+  "JSP1045/PrymAxisFraction.lean": "6da6db7e3419e8497c9711a7b853e0dbdbd47859663d2adc4e2d04c6a0434e36",
+  "lib/JSP1045/PrymAxisFraction.olean": "e9950ec78815b7a50476b19e22e0b2609826047bf42a7af77b8aafe43c83c405"
+ },
+ "log": "c07d1e30d7c602854291232d7feb6f5f1430e3faa7c7c9162a725f93536a2ba2"
+}

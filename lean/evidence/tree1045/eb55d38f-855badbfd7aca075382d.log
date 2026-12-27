@@ -1,0 +1,12 @@
+input JSP1045.PrymAntiMatch 5 declarations
+input JSP1045.PrymAntiLift 2 declarations
+input JSP1045.PrymAntiCart 7 declarations
+input JSP1045.PrymAntiFrame 8 declarations
+input JSP1045.PrymAntiJoin 5 declarations
+input JSP1045.PrymDivProjection 3 declarations
+input JSP1045.PrymDivProjectFormula 5 declarations
+input JSP1045.PrymDivComplexRead 9 declarations
+input JSP1045.PrymDivColumn 9 declarations
+input JSP1045.PrymFocusAvoid 2 declarations
+checking 55 declarations in one kernel
+replayed 10 modules

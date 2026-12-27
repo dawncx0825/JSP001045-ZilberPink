@@ -1,0 +1,17 @@
+{
+ "inputs": {
+  "Slice0820.lean": "31b913c390c79588455ec569664b6e0327f9a0bdbaa96671eae90dbb76b5b173",
+  "JSP1045/DiffEtaleDiskTransport.lean": "e78bad2bd834bcc4573108550a8dc6aabddbebbc7a0f82ad48427a32a1776554",
+  "lib/JSP1045/DiffEtaleDiskTransport.olean": "d2266b74c86725ffec1d28bf01136b5eb81d961d588795a4f9c6e0869d16c84b",
+  "lib/JSP1045/DiffEtaleDiskTransport.olean.private": "ac3a64f1292fb67c682c7d16db085617d26d010d98840f9858251c932eb6c6a6",
+  "lib/JSP1045/DiffEtaleDiskTransport.olean.server": "615fe0470a107685d48587a4e764ed6a095b44774bbe9f17eefe997f803973cb"
+ },
+ "cmd": [
+  "python3",
+  "guard1045.py",
+  "leanchecker",
+  "-v",
+  "JSP1045.DiffEtaleDiskTransport"
+ ],
+ "log": "5ad2936d314c1bbc0269aeef693537e6bd171a08f24150e93fdd7c6454ab573b"
+}
