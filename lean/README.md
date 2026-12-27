@@ -21,7 +21,7 @@ The [paper](../paper/transfer.pdf) gives a related mathematical solution by tran
 
 ## Reproduce
 
-Use Lean 4.34.1 and the committed Lake manifest, including Mathlib at `d13f23b723b8a846827a245b89c10fc7d3f11612`. Python 3.10 or later is sufficient. Start from the repository root.
+The root command is `sh check.sh`. For a manual run use Lean 4.34.1 and the committed Lake manifest, including Mathlib at `d13f23b723b8a846827a245b89c10fc7d3f11612`. Python 3.10 or later is sufficient. Start from the repository root.
 
 ```sh
 cd lean
@@ -38,7 +38,9 @@ Alternatively pass an existing checkout's `lean` directory to `prepare.py`. The 
 
 The entry module and its dependencies were compiled directly with Lean 4.34.1 using cached dependencies. The separate [import audit](evidence/SolutionAudit1045.txt) and [semiabelian audit](evidence/SemiAudit1045.txt) list only `propext`, `Classical.choice` and `Quot.sound`. The [declaration scan](evidence/join-solution0925.txt) reads the module data including private parts. It found no new axiom, placeholder proof or conflicting declaration among 23,346 entries in the exact local dependency closure. The [axiom table](evidence/axioms.tsv) records the individual reports that were printed during compilation. The audit also [rebuilt nine consumers](evidence/edges0815.log) whose timestamps required checking.
 
-Lean's `leanchecker -v` independently replayed [Solution](evidence/FinalCheck0918-Solution.log), [MixedFinal](evidence/FinalCheck0918-MixedFinal.log), [SemiFinal](evidence/SemiFinal-replay.txt), [ArithAvailability](evidence/ArithAvailability-replay.txt), [HeckeDimension](evidence/FinalCheck0918-HeckeDimension.log), [Statement](evidence/FinalCheck0918-Statement.log) and [FullSpace](evidence/FinalCheck0918-FullSpace.log), one named module per process against its imports. This first proof snapshot records those checks. It does not certify a fresh build in a clean directory or a replay of all upstream libraries from an empty environment.
+Lean's `leanchecker -v` independently replayed [Solution](evidence/FinalCheck0918-Solution.log), [MixedFinal](evidence/FinalCheck0918-MixedFinal.log), [SemiFinal](evidence/SemiFinal-replay.txt), [ArithAvailability](evidence/ArithAvailability-replay.txt), [HeckeDimension](evidence/FinalCheck0918-HeckeDimension.log), [Statement](evidence/FinalCheck0918-Statement.log) and [FullSpace](evidence/FinalCheck0918-FullSpace.log), one named module per process against its imports. The [first public proof](https://github.com/dawncx0825/JSP001045-ZilberPink/tree/c57d7b699b29fc2ce651e78c86cd1008554470a7/lean) was published on 27 December 2026 UTC. The formal proof sources in JSP1045 are unchanged. The [MathDB entry](../Submission.lean) adds a checked name for the same conjunction. Its [axiom log](evidence/logs/Submission-0946.txt) and [replay log](evidence/logs/Submission-replay-0946.txt) are separate.
+
+This version documents the individual replay checks of the entry modules. It does not certify a fresh build in a clean directory or a replay of all upstream libraries from an empty environment.
 
 ## Attribution
 

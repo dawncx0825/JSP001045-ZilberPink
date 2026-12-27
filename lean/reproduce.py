@@ -45,6 +45,7 @@ def build(mods, base, opts):
         seal.write_text(digest(out))
 build(names('upstream-order.txt'),root/'.lake/upstream',[])
 build(local,root,['-Dlinter.unusedSectionVars=false'])
+build(['Submission'],root.parent,[])
 for m in ['SemiAudit1045','SolutionAudit1045']:
     report = subprocess.check_output([*flags,m+'.lean'],text=True)
     print(report,flush=True)
@@ -54,3 +55,4 @@ for m in ['SemiAudit1045','SolutionAudit1045']:
 for m in local if args.replay_all else ['JSP1045.'+s for s in [
         'ArithAvailability','SemiFinal','MixedFinal','HeckeDimension','Statement','FullSpace','Solution']]:
     subprocess.run(['leanchecker','-v',m],check=True)
+subprocess.run(['leanchecker','-v','Submission'],check=True)

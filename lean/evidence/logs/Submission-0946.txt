@@ -1,0 +1,3 @@
+'JSP1045.mathdb_316098' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.zilber_pink_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1045.zilber_pink_at_level' depends on axioms: [propext, Classical.choice, Quot.sound]
