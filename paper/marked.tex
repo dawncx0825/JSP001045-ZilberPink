@@ -1,0 +1,1844 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[textwidth=157mm,textheight=240mm,centering,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,mathrsfs,xcolor,booktabs,array,fancyhdr}
+\definecolor{ink}{RGB}{20,71,95}
+\definecolor{grey}{RGB}{83,92,99}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Maximal atypical intersections via marked one-motives and mixed Shimura uniformization},pdfauthor={Xiru An}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{grey}Xiru An}
+\fancyhead[R]{\small\color{grey}Maximal atypical intersections}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathbb A}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Opt}{\operatorname{Opt}}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\rev}{dcc83fba67c7c826dbc4f48b7117fd682163087c}
+\newcommand{\our}{https://github.com/dawncx0825/JSP001045-ZilberPink/blob/\rev}
+\newcommand{\uprev}{25d68c071b4859f800ddbe07a3d51f37830104d2}
+\newcommand{\up}{https://github.com/openai/math/blob/\uprev}
+\newcommand{\src}[3]{\href{\our/lean/JSP1045/#1.lean\#L#3}{\textsf{\small\detokenize{#2}}}}
+\newcommand{\oai}[3]{\href{\up/lean/OAI/AlgebraicGeometry/ZilberPink/#1.lean\#L#3}{\textsf{\small\detokenize{#2}}}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries Maximal atypical intersections via marked\\[4pt]
+one-motives and mixed Shimura uniformization\par}
+\vspace{10pt}
+{\large Xiru An\par}
+\vspace{4pt}
+{\small 29 December 2026\par}
+\end{center}
+\begin{abstract}
+We present a formal proof of the Zilber--Pink finiteness statement for
+maximal atypical components in complex semiabelian varieties and mixed
+Shimura varieties.
+In a semiabelian variety we compare the variation of a marked one-motive
+modulo a torsion coset with the excess dimension of a flag orbit. A
+motion with the rank required by the period estimates has Zariski closure
+equal to the component under study. This reduces finiteness to bounding
+the complexity of equations for auxiliary varieties. In the mixed case we explain the
+optimal-lift argument in the degree method of OpenAI and its compatibility
+with full Hecke correspondences. We also construct a simultaneous system
+of algebraic models for the analytic quotients. Two ingredients are a
+boundary estimate obtained by subtracting translated forms and a dimension
+bound for pairs of projective coordinate maps. The proof uses the
+period and arithmetic results of the cited Lean libraries.
+\end{abstract}
+
+\section{The finiteness problem}\label{sec:intro}
+We study the form of the Zilber--Pink problem stated in
+\href{https://mathdb.com/p/jcdc618e50da/zilber-pink-conjecture}{MathDB 316098}.
+Let $X$ be a complex algebraic variety with specified special subvarieties.
+Fix an irreducible closed $V\subset X$. We call $W$ \emph{atypical} in
+$V$ if there exists a special $T$ such that
+\begin{equation}\label{eq:atyp}
+  W\in\operatorname{Irr}(V\cap T),\qquad
+  \dim W+\dim X>\dim V+\dim T .
+\end{equation}
+We order these $W$ by inclusion, allowing the witness $T$ to change.
+The ambient dimension in \eqref{eq:atyp} stays fixed. For instance,
+if $V$ is contained in a proper special of smaller dimension than $X$,
+then $V$ itself is the unique maximal member. All dimensions of
+algebraic sets are Krull dimensions. We take irreducible sets to be
+nonempty.
+
+\begin{theorem}[Maximal atypical finiteness]\label{thm:main}
+The set of inclusion-maximal $W$ in \eqref{eq:atyp} is finite in each
+of the following settings.
+\begin{enumerate}
+\item $X=G$ is a complex semiabelian variety. The special subvarieties
+are the translates $t+H$ of connected closed algebraic subgroups by
+torsion points.
+\item There is a compatible system as below and an algebraic immersion
+$i\colon X\to S_K(D)$ with Zariski open and closed image. A subset
+$T\subseteq X$ is special if and only if $i(T)$ is an irreducible
+component of the full Hecke image of an embedded subdatum.
+\end{enumerate}
+\end{theorem}
+
+Here a semiabelian variety is an extension of an abelian variety by a torus.
+The torus splits over $\C$ and the extension class is arbitrary.
+In the formal definition the map to the abelian quotient is surjective
+on points over each local $\C$-algebra. Indeed a fibre over such a
+point is a torsor under a split torus. Its factors correspond to
+invertible modules, which are free over a local ring. The resulting
+local sections impose no group splitting.
+We use the algebraic group and its own Zariski topology on complex points.
+In the second setting we use the data of Pink \cite{Pink} as encoded in
+\oai{Pink}{Pink.System}{135}. To specify the quantifiers, write
+$D=(P,\mathcal X)$ for a datum, $K\subset P(\A_f)$ for a compact open
+subgroup, and put
+\[
+  S_K(D)^{\rm top}=P(\Q)\backslash
+       \bigl(\mathcal X\times P(\A_f)/K\bigr).
+\]
+Denote the quotient point by $[x,a]_K$. A compatible system gives normal
+quasi-projective models $S_K(D)$ with this quotient topology and
+holomorphic maps $\pi_a(x)=[x,a]_K$. It identifies the analytic
+local rings wherever $\pi_a$ is a local homeomorphism. The maps
+\begin{equation}\label{eq:maps}
+  [x,a]_K\longmapsto [x,ar]_L,\qquad
+  [x,a]_K\longmapsto [f(x),f(a)]_L
+\end{equation}
+are algebraic for $r^{-1}Kr\subset L$ and $f(K)\subset L$, respectively,
+with $f$ a morphism of data in the second formula. The definition is
+simultaneous in $D$ and $K$. Theorem~\ref{thm:main}(2) quantifies over
+every such system.
+
+\begin{theorem}[Existence and analytic comparison]\label{thm:exist}
+There exists a compatible system as above. In the constructed system,
+at every point $y$ of every level the analytic local ring embeds in the
+ring of complex-valued function germs. Its image consists precisely of
+the germs admitting a representative $h$ on a neighbourhood $U$ of $y$
+such that $h\circ\pi_a$ is holomorphic at every $x$ with $\pi_a(x)\in U$,
+for every $a$. Theorem~\ref{thm:main}(2) holds on this same system.
+\end{theorem}
+
+In fact \src{PinkAllStalks}{all_stalks}{50} proves this comparison
+on every compatible system. The condition on $U$ includes branch points. It is stronger than a
+comparison on the free locus. We make no assertion about the uniqueness
+of an algebraization chosen separately for one analytic quotient.
+
+\paragraph{Method and dependencies.}
+Our earlier paper \cite{An} compares defects in a semiabelian fibre
+and in a universal family. Here we keep $G$ fixed. The key comparison
+charges the motion of a logarithm transverse to a torsion coset to a
+change of orbit dimension. Sections~\ref{sec:leaf} and \ref{sec:finite}
+explain why the resulting rigidity suffices for the arithmetic argument.
+Section~\ref{sec:degree} uses the degree method of OpenAI \cite{OAI}
+on any compatible system. Sections~\ref{sec:pure} and \ref{sec:tower}
+construct one such system without assuming its existence.
+The proofs below cite substantial results on periods, reduction theory
+and analytic geometry from the fixed sources \cite{Library,Code}.
+We give the intervening arguments in mathematical notation. Linked
+declaration names identify the precise inputs, including the ones
+whose proofs we do not reproduce.
+
+\subsection{The cost of enlarging a component}\label{sec:defect}
+For an irreducible closed $Z$ let $a(Z)$ be the least dimension of a
+special containing it, whenever this minimum exists, and put
+$\delta(Z)=a(Z)-\dim Z$. In the semiabelian setting $G$ is available
+and we write $c(Z)=a(Z)$. In the mixed setting the special-closure
+theorem used in Section~\ref{sec:degree} supplies even a least special.
+We say that $W$ is \emph{optimal} in $V$ when
+$\delta(W)<\delta(Z)$ for every irreducible closed $W\subsetneq Z\subseteq V$,
+following the defect convention of Habegger and Pila \cite{HP}.
+
+\begin{lemma}\label{lem:max}
+If the minima exist and the special sets are closed, each maximal
+atypical $W$ in $V$ is optimal.
+\end{lemma}
+\begin{proof}
+A witness for $W$ gives
+$\delta(W)<\dim X-\dim V$. If a strict enlargement $Z$ had
+$\delta(Z)\le\delta(W)$, choose a special $T'$ containing $Z$
+of dimension $a(Z)$. An irreducible component $B$ of $V\cap T'$
+containing $Z$ satisfies
+\[
+  \dim V+\dim T'=\dim V+\delta(Z)+\dim Z
+      <\dim X+\dim Z\le\dim X+\dim B .
+\]
+Thus $B$ is a larger atypical member. This contradicts maximality.
+\end{proof}
+
+\begin{remark}
+For a concrete check take $G=\mathbb G_m^2$ and $V$ given by $x+y=1$.
+A positive-dimensional proper torsion coset is cut out by a primitive
+monomial equation $x^a y^b=\zeta$. Its restriction $x^a(1-x)^b$ is
+nonconstant, as its orders at $0$ and $1$ show. Any nonempty intersection with $V$
+has the expected dimension zero. A point of $V$ is atypical precisely when both
+coordinates are roots of unity. The equations $|x|=|1-x|=1$ give exactly
+the two points $(e^{\pm i\pi/3},e^{\mp i\pi/3})$. Both are maximal.
+The curve itself is optimal by definition, yet fails \eqref{eq:atyp}.
+\end{remark}
+
+
+\section{Rigidity from a marked logarithm}\label{sec:leaf}
+
+Let $G$ be a complex semiabelian variety, $V\subseteq G$ irreducible
+and closed, and $W$ maximal atypical in $V$. For a nonempty closed
+subvariety $Y$ put
+\[
+ c(Y)=\min\{\dim H\mid Y\subseteq t+H,\quad t\text{ torsion},\quad
+ H\leq G\text{ connected and algebraic}\}.
+\]
+The minimum exists since $G$ itself is admissible. We need only the
+dimension of a minimizing coset. Lemma~\ref{lem:max}, here
+\src{Semiabelian}{maximal_coset_optimal}{90}, gives
+\begin{equation}\label{eq:leaf-strict}
+ c(W)-\dim W<c(Z)-\dim Z
+ \qquad(W\subsetneq Z\subseteq V,\ Z\text{ irreducible and closed}).
+\end{equation}
+Suppose an analytic motion has Zariski closure $Z$ containing $W$.
+To force $Z=W$ it suffices to bound the defect on the right by the
+one on the left. We obtain this bound when the differential rank of
+the motion is at least $\dim W$ plus the increase in flag orbit rank.
+
+\subsection{The dimension of a moving germ}
+
+Write $\mathfrak g=\Lie G$. Let $u\colon U\to\mathfrak g$ be
+holomorphic on a connected open subset of a finite-dimensional
+complex vector space. Put $f=\exp_G\circ u$ and let $Z$ be the Zariski
+closure of $f(U)$. Fix $a\in U$ and write $r=\operatorname{rank}d u_a$.
+The identity principle shows that the image of every nonempty open
+subset has the same Zariski closure and that $Z$ is irreducible.
+
+\begin{lemma}\label{lem:leaf-ax}
+Suppose $p=\exp_G w\in Z\cap(t+H)$ for a torsion coset $t+H$.
+Let $D\subseteq\mathfrak g$ be a complex linear space containing
+$\Lie H$ and all $u(s)-w$. Then
+\[
+                 r\leq\dim Z,\qquad
+                 r+c(Z)\leq\dim Z+\dim D .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $P\colon\mathfrak g\to\mathfrak g/D$ for the projection.
+On the smooth locus of $Z$, consider the image of the tangent space
+under translation to the identity followed by $P$. This is the image
+of an algebraic bundle map. On the open set of its maximal rank $k$
+it defines a regular map to a Grassmannian. Near any point there, the
+bundle map is the differential of $P\log_G$ for a local logarithm.
+Different branches differ by constants.
+
+Shrink about $a$ so that the rank of $du$ stays at least $r$. By
+density choose $s_0$ in this neighbourhood mapping to the maximal-rank
+open set. Near $s_0$ the map $P\log_G$ is constant along $f$.
+The constant rank theorem gives a local image manifold of dimension
+$k$ for $P\log_G$ on $Z$. Along the fibre through $f(s_0)$ the
+differential images all equal the tangent space $R$ of that manifold
+at the common value. In particular the Grassmannian map is constant
+on the image of a neighbourhood of $s_0$. By Zariski density it is
+constant on the full maximal-rank open set. Also $r+k\leq\dim Z$,
+since the exponential is locally invertible and the motion is
+tangent to the fibre.
+
+Set $B=P^{-1}R$. On the full maximal-rank smooth open $S$ of $Z$, which is connected and contains $f(s_0)$, all logarithmic tangent spaces lie in $B$.
+Integrating local logarithms along paths from $f(s_0)$ gives
+$S-p\subseteq\exp_G B$, since $u(s_0)-w\in D$. In this step one
+adds the logarithmic increments of successive arcs. A global choice
+of logarithm on $S$ is unnecessary.
+
+To pass to a torsion coset, form $A=(S\cup\{p\})-p$ and the successive
+sum images $H+nA$, beginning with $H$ at $n=0$. These irreducible
+constructible sets increase because $0\in A$. Their closures agree at
+two consecutive indices by $n=\dim G$ at the latest. The resulting
+closure $K$ is stable under addition by $A$ and $H$, hence under
+addition by its own points, by density. Each translate $K+x$ for
+$x\in K$ is closed in $K$ of the same dimension and therefore equals
+$K$. Thus $K$ is a connected algebraic subgroup and $Z\subseteq t+K$.
+
+Every sum image lies in $\exp_G B$ because $H=\exp_G(\Lie H)$.
+Its dimension is at most $\dim B$. Indeed it contains a smooth open
+part of its closure. Take an ambient neighbourhood $\Omega$ retracting
+holomorphically onto a smooth coordinate patch of that part. On
+$B\cap\exp_G^{-1}(\Omega)$ the exponential followed by this retraction
+and coordinates covers the patch. If the dimension
+of the smooth part exceeded $\dim B$, all values in the image would be
+critical, contradicting Sard's theorem. This use of constructibility
+precedes passage to the closure. Consequently $c(Z)\leq\dim K\leq\dim B=k+\dim D$.
+Together with $r+k\leq\dim Z$ this proves both assertions.
+\end{proof}
+
+The projected tangent-space argument appears in
+\src{GaussMotion}{gauss_motion}{39}. The finite sum step is
+\src{SumHull}{sums_hull}{124}, and the resulting estimate is
+\src{AxMotion}{ax_motion_bounds}{23}.
+
+\subsection{The mark and its rational affine coset}
+
+In a Betti frame put $E=H_1(G,\Q)$ and let
+$\pi\colon E_{\C}\to\mathfrak g$ be the complexified period map.
+For a logarithm $v$ the marked structure $M(v)$ has rational space
+$E\oplus\Q$, negative weights those of $E$, and quotient $\Q(0)$.
+Its filtration is given by
+\[
+ \theta_v(h,z)=\pi(h)-zv,\qquad
+ F^{-1}M(v)=M(v)_{\C},\qquad F^0M(v)=\ker\theta_v,\qquad F^1M(v)=0.
+\]
+This is the Betti description of the one-motive with mark
+$1\mapsto\exp_G v$. We use the sign convention of
+\src{MarkBetti}{splitLat}{38}. If $\exp_G\lambda=n\exp_G v$, the lattice
+coordinates are $(h,z)=(\lambda-nv,-n)$, identifying the period
+$\lambda-nv$ with its homology class. Thus $\theta_v(h,z)=\lambda$.
+The rational coordinates split off the last
+coordinate, denoted by $\operatorname{pr}$. The filtration retains
+the extension data.
+
+Choose $t+H$ attaining $c(W)$, put $L=\Lie H$, and fix
+$p=\exp_G w\in W$. Write $S_H\subset E_{\C}$ for the complexified
+subgroup homology. The following observation isolates the reason for
+using a torsion coset. There exists $e\in F^0M(w)$ with
+$\operatorname{pr}(e)=1$ for which
+\begin{equation}\label{eq:leaf-affine}
+                  e+(S_H\oplus 0)
+\end{equation}
+is rational and stable under the splitting torus of $M(w)$.
+
+Indeed choose $b\in E$ with $w-\pi(b)\in L$. One obtains such a
+$b$ by subtracting a logarithm in $L$ of $p-t$ and multiplying the
+remaining logarithm by the order of $t$ to get a period. Choose
+$x\in S_H$ lifting $w-\pi(b)$ under $\pi$, with
+$x-\bar x\in W_{-2}E_{\C}$. To see this, first project to the abelian
+quotient of $G$. The real subgroup periods span the projected Lie
+space over $\R$, so a real lift gives the desired projection. The
+remaining error lies in $L$ in the toric direction and is corrected
+by a complex combination of periods of the connected torus in $H$.
+This is precisely the pair of period properties in
+\src{RankComparison}{subgroup_periods}{17}.
+
+Now $e=(b+x,1)$ belongs to $\ker\theta_w$ and
+$e-\bar e\in W_{-2}M(w)_{\C}$. For these Hodge types the latter
+condition together with $e\in F^0$ puts $e$ in Deligne bidegree
+$(0,0)$, since $W_{-2}$ is of type $(-1,-1)$. Thus the splitting
+torus fixes $e$ and preserves the subgroup homology. The affine
+space \eqref{eq:leaf-affine} has rational origin $(b,1)$, proving
+the observation. The lift itself need not be rational.
+
+\subsection{Evaluation on a quotient}
+
+For a filtration $F$ let $\mathfrak p_F$ denote the endomorphisms
+preserving all its steps. For an algebraic group $N$ acting on that
+space, write
+\[
+ \rho_N(F)=\dim\bigl(\Lie N/(\Lie N\cap\mathfrak p_F)\bigr),\qquad
+ m(X)=\rho_{\operatorname{MT}(X)}(F_X)
+\]
+for the flag orbit rank and its value for a mixed Hodge structure $X$.
+All tangent spaces here are complex. Assume now $W\subseteq Z\subseteq V$.
+On one fixed rational space consider structures $X$ and $X_s$ for
+$s\in U$, with a \emph{single} surjective rational linear map $A$
+inducing morphisms of mixed Hodge structures
+\[
+                 X\longrightarrow M(w),\qquad
+                 X_s\longrightarrow M(u(s)).
+\]
+Let $N$ contain the Mumford--Tate groups of $X$ and every $X_s$.
+Auxiliary summands are allowed in the source of $A$.
+
+\begin{proposition}\label{prop:leaf-quotient}
+With $q\colon\mathfrak g\to\mathfrak g/L$ the quotient, put
+$R_u=\operatorname{span}_{\C}\{q(u(s)-w)\mid s\in U\}$. Then
+\begin{equation}\label{eq:leaf-rank}
+                     \dim R_u+m(X)\leq\rho_N(F_X).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By strictness lift $e$ to $\tilde e\in F^0X$. Consider the map
+\[
+                 T\longmapsto q\theta_w A(T\tilde e)
+                 \qquad(T\in\Lie N).
+\]
+It kills $\Lie N\cap\mathfrak p_{F_X}$ by filtration compatibility.
+It also kills $\Lie\operatorname{MT}(X)$. In fact the inverse image
+under $A$ of \eqref{eq:leaf-affine} is a rational affine space
+preserved by the splitting torus of $X$ by functoriality. Its
+stabilizer is a rational algebraic subgroup, so it contains
+$\operatorname{MT}(X)$. Differentiate at the identity, using
+$\theta_w(S_H\oplus 0)\subseteq L$. The resulting map on the tangent
+space of the $N$-orbit therefore has kernel of dimension at least $m(X)$.
+
+For each $s$, evaluate at the derivative of the first Hodge
+cocharacter of $X_s$, which belongs to $\Lie N$. Under $A$ this
+derivative acts by the corresponding derivative $T_s$ on $M(u(s))$.
+Its eigenvalues are the first Hodge indices $0,-1$. Hence
+$\theta_{u(s)}T_s=-\theta_{u(s)}$ and
+$\operatorname{pr}T_s=0$. In particular
+\[
+ \theta_w(T_s e)=\theta_{u(s)}(T_s e)
+                =-\theta_{u(s)}(e)=u(s)-w .
+\]
+The image contains $R_u$. Rank-nullity proves \eqref{eq:leaf-rank}.
+\end{proof}
+
+The displacement calculation and its passage through $A$ are
+\src{MarkMotion}{mark_displacement}{71} and
+\src{MarkQuotient}{quotient_bound}{46}.
+
+\begin{corollary}[Rigidity of the motion]\label{cor:leaf-rigid}
+If $\dim W+\rho_N(F_X)\leq r+m(X)$, then $Z=W$ and
+$\rho_N(F_X)=m(X)$.
+\end{corollary}
+\begin{proof}
+Use Lemma~\ref{lem:leaf-ax} with $D=q^{-1}R_u$.
+Since $\dim D=c(W)+\dim R_u$, Proposition~\ref{prop:leaf-quotient}
+gives
+\[
+ r+c(Z)+m(X)\leq\dim Z+c(W)+\rho_N(F_X).
+\]
+The assumed inequality gives $c(Z)-\dim Z\leq c(W)-\dim W$.
+Equation~\eqref{eq:leaf-strict} forces $Z=W$. Now $r\leq\dim W$
+and $\operatorname{MT}(X)\subseteq N$ give equality of the ranks.
+\end{proof}
+
+\paragraph{From the group to a finite-fibre chart.}
+The group statement is \src{QuotientLeaf}{quotient_leaf_rigid}{68}.
+We record precisely the change needed when a chart can ramify.
+Let $j:F\to G$ be a morphism with finite fibres on a closed affine
+variety. Suppose $C\subset F$ is irreducible closed with
+$\overline{j(C)}=W$ and $h:U\to F$ is holomorphic on a connected open set, with
+$j h=\exp_G u$ and $jh(U)\subset V$. A local analytic section of
+$h$ along $C$ at a point of $C$ puts a relative analytic neighbourhood
+in the image. Thus $C\subseteq B:=\overline{h(U)}^{\,\mathrm{Zar}}$,
+and $W\subseteq Z=\overline{j(B)}$. Finite fibres give $\dim C=\dim W$
+and $\dim B=\dim Z$. Assume the common quotient and group hypotheses
+of Proposition~\ref{prop:leaf-quotient}. If the rank test holds with
+$C,h$ in place of $W,u$, shrink to a neighbourhood where the rank of
+$h$ is at least its central rank, and choose there a point where the
+rank of $u$ is locally maximal. At this new point the constant rank theorem applies to $u$.
+On each small connected level manifold of $u$, the image of $h$ is in a finite fibre and so is
+constant. Thus $\ker du\subseteq\ker dh$ there, and the rank test
+holds for $W,u$ at that point. The group result forces $Z=W$, and
+the dimension equalities give $B=C$ by irreducibility. See
+\src{FiniteLeaf}{finite_chart_leaf}{60}.
+
+The distinguished point $p$ was allowed to differ from $f(a)$.
+This freedom permits measurement of the smaller orbit at a point
+where the generic Mumford--Tate group is attained, even if the group
+drops at the centre of the motion. The remaining arithmetic task is
+to bound the complexity of all candidates passing the chart test
+uniformly for the fixed input.
+
+
+\section{From rigid motions to a finite set of subvarieties}\label{sec:finite}
+
+Fix $G$ and $V$ as in Section~\ref{sec:leaf}. The coefficients defining
+both may be transcendental. The integer equations used in the proof will
+describe the \emph{spread of a lift} of a maximal atypical $W$. Two issues
+then arise. One must recover the lift on the original complex fibre, and
+the motion test must hold on the spread, where the parameters of that
+fibre can move.
+
+\subsection{A single presentation on an open stratum}
+
+Write $k=\overline{\Q}\subset\C$ and $\Gamma=\operatorname{Aut}(\C/k)$.
+Let $B\subseteq V$ be irreducible and closed. We use the following
+consequences of the marked period construction, with the same data for
+every $W\subseteq B$. We detail the inputs because a bound depending
+on the choice of $W$ would give no finiteness here.
+
+\begin{enumerate}
+\item There are a Zariski open $U$ meeting $B$, a closed set $F$ in an
+affine coordinate space, and a morphism $j:F\to G$ with finite fibres
+whose image contains $B\cap U$. A coordinate projection $b$ to $\C^a$
+is constant on $F$, with value $t$ algebraically independent over $k$.
+There is a closed $k$-defined set $D$ containing $F\cap j^{-1}(V)$,
+cut out inside the fixed ambient chart by integer polynomials. We allow
+additional affine coordinates in this description.
+\item On each $\sigma F$ there is a corresponding finite-fibre chart
+$j_\sigma$ into a transported group $G_\sigma$, with transported
+input $V_\sigma$. Transport preserves torsion cosets, dimensions and
+components. Near $z\in\sigma F\cap D$ we have
+\[
+    y\in D,\quad b(y)=b(z)
+    \quad\Longrightarrow\quad y\in\sigma F,\quad j_\sigma(y)\in V_\sigma .
+\]
+If $\sigma F$ meets $F$, then $\sigma F\subseteq F$ and the return
+acts through a transport of $(G,V)$ to itself, compatible with $j$.
+\item A fixed affine period system on the base coordinates covers the
+chart by period patches. For every $y\in\sigma F$ in such a patch and
+every logarithm of $j_\sigma(y)$, its marked mixed Hodge structure
+is a quotient of the system at $y$. The system contains a Tate summand
+and satisfies the jet and Mumford--Tate estimates used below.
+\end{enumerate}
+
+\paragraph{Inputs to the construction.}
+Here we invoke the marked family and period estimates in the cited
+formalization. The geometric construction
+\src{ActualModel}{actual_model}{30} spreads out $G$, $V$ and $B$ together
+and takes two sections of a family with a normal crossings compactification.
+The relative group is $H^1$ of the mapping cone of restriction
+to the disjoint union of the two labelled sections, shifted by $-1$.
+Even if the sections coincide, their labels remain distinct. The
+cokernel of the diagonal on constants still contributes one line
+of weight zero. Choose a Betti frame on a smaller open. Comparison with the
+basis attached to the given logarithm identifies the dual fibre
+with the marked structure. A rational change of frame on the dual
+is absorbed by composing with its inverse, and projection away
+from the extra Tate summand gives the desired surjection
+(\src{MarkMoved}{Presents.moved_compat}{54},
+\src{MarkAffineChart}{marked_affine_chart}{25}).
+The choice of a dominant finite-fibre parameter space
+precedes the choice of algebra generators. This order permits one to
+include the projection $b$ and the coefficients distinguishing the
+original fibre among the coordinates. The passage to $U$ is
+\src{DenseSystems}{Model.on_open}{43}, with the properties recorded in
+\src{Presentation}{Presentation}{16} and \src{Presentation}{Fibre}{55}.
+
+For clarity, the two arithmetic inputs in this passage have different
+functions. Generation reduces by restriction to relative affine curves
+with two distinct marked sections, connected distinguished fibre and
+injective base evaluation. The comparison with the curve is an injection
+on the relevant cohomological system after base change. The curve
+construction uses the anti-invariant part of a smoothing with involution.
+A typical filtration test for a column $v$ measuring a class from a
+global form is
+\[
+             P(a_\epsilon)\, t_\epsilon(v)\in F^1(a_\epsilon)
+             \qquad(0<\epsilon\ll1).
+\]
+Here $P$ is the comparison matrix, and the specialization $t_\epsilon$
+agrees on the base with the marking $a_\epsilon$. This is
+\src{PrymDivMetric}{Measured.flag}{25}. The simultaneous scalar comparisons
+choose the columns over a localization before the test paths are
+chosen. The implication from those comparisons to generation uses
+\src{PrymDivScalar}{scalar_plan}{12}, \src{PrymFilConclude}{ScalarPlan.analysis}{271}
+and \src{PrymStrongApply}{AnalysisPlan.generated}{61}. Here the lower bound $N$ on the auxiliary degree
+is set to $3$, since generation requires $N>2$. The two homogeneous
+polynomials have degrees $n$ and $2n$ with $n\ge N$, whereas the
+smoothing variable $\epsilon$ still tends to zero
+(\src{PrymDivHall}{MarkedPolynomial}{16}, \src{PrymSemiProof}{semi_of_live}{21}). The restriction and weight arguments are combined in
+\src{PrymDescent}{arithmetic_from_generated}{66}.
+
+Separately, synchronized transport supplies the grid measurements
+(\src{ArithAvailability}{Direct.live}{95}). Together with certification of
+arcs, these turn generation into the availability hypothesis of the
+arithmetic estimates. For a good affine system of bounded size this
+gives the jet estimate. The Mumford--Tate estimate also uses the Tate
+summand and the weight condition. In particular, these implications are
+applied to a system with the realization data just constructed
+(\src{DenseArithmetic}{Measured.equip}{31} and
+\src{TrueEstimates}{finish_from_generation}{19}). We use the resulting
+estimates as inputs in the descent below.
+
+\subsection{Recovering a lift from its spread}
+
+For the above presentation let $\mathcal P$ consist of the irreducible
+closed $S\subseteq F$ such that $\overline{j(S)}$ is maximal atypical
+in $V$. Closures of algebraic images are Zariski closures. The family is
+an antichain. Indeed, inclusion forces equality of image closures by
+maximality, and finite fibres preserve dimension. The same argument
+shows that each $S$ is a component of $F\cap j^{-1}(\overline{j(S)})$.
+Connected algebraic subgroups of $G$ are determined by rational period
+subspaces, and torsion points are represented by rational multiples of
+lattice vectors. Thus the torsion cosets are countable. Taking finitely
+many components per intersection and then per inverse image shows that
+$\mathcal P$ is countable
+(\src{CosetCount}{countable_torsionCoset}{63}, \src{Lifted}{countable}{37}).
+The return property gives
+\[
+ S\in\mathcal P,\quad \sigma S\cap F\ne\varnothing
+          \quad\Longrightarrow\quad \sigma S\in\mathcal P .
+\]
+
+\begin{lemma}\label{lem:recover-lift}
+For each $S\in\mathcal P$ the set
+$Z=\overline{\bigcup_{\sigma\in\Gamma}\sigma S}$ is irreducible,
+defined over $k$, and contained in $D$. Moreover, $S$ is an
+irreducible component of $Z\cap F$.
+\end{lemma}
+
+\begin{proof}
+The set $Z$ is the smallest closed $k$-defined set containing $S$.
+Choose $x\in S$ avoiding the countably many closed $k$-defined sets
+that fail to contain $S$. This uses countable avoidance over $\C$.
+Then $x$ is generic over $k$ in $Z$. Its orbit is dense in $Z$ and
+any two such generic points are conjugate, by extension of isomorphisms
+of their coordinate fields. Equivalently, $Z$ is the locus of $x$
+over the algebraically closed field $k$, hence is irreducible.
+
+Take a component $A$ of $Z\cap F$ containing $S$. If $S\subsetneq A$,
+no member of $\mathcal P$ contains $A$, by the antichain property.
+Also no closed $k$-defined set missing part of $Z$ contains $A$.
+Avoid both countable families on $A$. The point obtained is generic
+in $Z$, hence equals $\sigma x$ for some $\sigma\in\Gamma$. It belongs
+to $\sigma S\cap F$, so $\sigma S\in\mathcal P$, a contradiction.
+This is the argument of \src{SpreadFinite}{comp_of_spread}{13}.
+\end{proof}
+
+\paragraph{Rigidity on the spread.}
+In a connected regular patch representing $Z$, a residual set of points
+$z$ is simultaneously generic over $k$ and has the generic
+Mumford--Tate group $H$ of the patch. Write $z=\sigma x$ as above.
+The fibres over the dense orbit of $t$ contain the corresponding
+conjugates of $S$. Consequently
+\[
+         \dim Z\ \geq\ a+\dim\sigma S .
+\]
+Indeed, the locus where fibre dimension is at least $\dim S$ contains
+the generic parameter orbit. At $z$ the projection $b|_Z$ has a local
+analytic section by generic smoothness in the root chart
+(\src{SpreadDimension}{spread_dimension}{29}, \src{GenericSection}{stem_split}{30}).
+
+Here is the precise motion test on this patch. Let $f:U_f\to D$
+be holomorphic on a connected open set, with image in the period
+sector, and with a local analytic right inverse $g$ along $Z$ at
+$x_0=f(c)$ in the patch, where $g(x_0)=c$. Let $N\supseteq H$ be
+a rational algebraic group containing the Mumford--Tate groups along
+$f$. At the flag $\mathcal F$ at $x_0$ suppose
+\[
+ \dim Z+\rho_N(\mathcal F)
+       \leq \operatorname{rank}d f_c+\rho_H(\mathcal F).
+\]
+We claim $\overline{f(U_f)}=Z$ and $\rho_N(\mathcal F)\leq\rho_H(\mathcal F)$.
+
+At nearby generic $z$ as above, $b\circ f$ is submersive
+at $g(z)$, by composing the two sections. Restriction to the fibre costs
+exactly $a$ in differential rank. After shrinking, the rank of $f$ is at least its rank at the original centre. Both flag
+orbit ranks in the motion inequality are constant on the patch by
+\src{FixedRigidity}{generic_flag_rank}{20}. The displayed inequality
+therefore gives the vertical rank inequality for $\sigma S$.
+
+More explicitly, at $g(z)$ the submersion $b\circ f$ cuts out a
+smooth local fibre. Write $h$ for the restriction of $f$ to a small
+connected coordinate ball in that fibre. By the presentation it maps
+to $\sigma F$ and $j_\sigma h$ maps to $V_\sigma$. Since
+$\sigma S\subseteq Z$ is in this fibre downstairs, $g$ restricts to
+a section along $\sigma S$ after shrinking. Thus
+\[
+ \dim\sigma S+\rho_N(\mathcal F)
+ \le \dim Z-a+\rho_N(\mathcal F)
+ \le \operatorname{rank}dh_{g(z)}+\rho_H(\mathcal F).
+\]
+Choose an analytic logarithm of $j_\sigma h$ on this ball. The possible
+rational quotient matrices form a countable set. After shrinking the ball, Baire's theorem gives a single
+surjective matrix valid on a nonmeagre subset. For fixed weight steps and holomorphic local frames
+the remaining filtration conditions are analytic identities. They
+therefore hold on the entire ball
+(\src{FixedComparison}{fixed_projection}{46}).
+Use the auxiliary fibre at $z$ as $X$ and the logarithm of $j_\sigma(z)$
+as $w$. Then $m(X)=\rho_H(\mathcal F)$ by generic attainment and
+rank constancy. Apply the finite-fibre argument of Section~\ref{sec:leaf}
+to $\sigma S$ and $h$. It gives both the orbit rank comparison and
+$\overline{h(U_h)}^{\,\mathrm{Zar}}=\sigma S$, where $U_h$ is the ball.
+
+For each such $z$, the germ on the fibre through $g(z)$ maps into $Z$.
+In local submersion coordinates, each equation for $Z$ pulled back by
+$f$ vanishes on an open part of that fibre, hence on the whole connected
+coordinate slice. The base values so obtained are dense locally, since
+$b|_Z$ has a section and the chosen points are dense. Continuity and
+analytic continuation give $f(U_f)\subseteq Z$ on the connected motion
+domain $U_f$. The right inverse gives the opposite inclusion after
+taking closure. This proves the required rigidity
+(\src{RelativeMotion}{relative_motion}{23}, \src{ConjugateChart}{conjugate_rigid}{48}).
+
+\subsection{The arithmetic descent}
+
+A root chart selects parameter coordinates $a=(x_{i_j})_j$.
+Each coordinate $x_i$ satisfies a primitive irreducible integer equation
+$P_i(a,x_i)=0$ of positive degree in its last variable, with
+$P_{i_j}(a,T)=T-a_j$. The open set is obtained by inverting the product
+of the leading coefficients and the resultants of $P_i$ with
+$\partial_T P_i$. A root hull is the ordinary analytic closure of a
+connected component over this open set
+(\oai{ReturnEstimates/Root}{Root.Represents}{80}).
+Let $p(Z)$ be the least integer $p$ such that $Z$ is the analytic
+closure of a connected component of such a chart with defining
+polynomials of degree at most $p$ and coefficients of absolute value
+at most $\exp p$. This cost is charged to the root equations only. It excludes the auxiliary polynomial defining the open set. The root representation theorem applies to our
+irreducible $k$-defined $Z$.
+
+\begin{proposition}\label{prop:cost-finite}
+For a fixed presentation as above, the costs $p(Z)$ of the rigid
+spreads are bounded by a single integer.
+\end{proposition}
+
+\begin{proof}
+Choose a single tensor expression $e$ by
+\src{ArithUniformDetection}{sweep_exists}{77}. The choice is uniform
+over marks of the fixed good system with Tate summand. Fix a safe
+radius parameter $c_0$, a size bound $m_0$ for that system and the
+integer input bound $n$ for $D$. With $J$ the free coordinate index
+set, the common budget in \src{DirectFamily}{finite_of_rigidity}{24} is
+\[
+         c_0+m_0+\operatorname{stock}(e)+|J|+n,
+\]
+where $\operatorname{stock}(e)$ measures the tensor expression. The
+choice of patch, centre and spread may vary with this budget fixed.
+On a regular period patch of a least-cost chart, choose an integral tensor $v$ detecting $H$.
+This means that its stabilizer cuts out $H$ scheme-theoretically and
+each integral $H$-fixed $w$ satisfies $Cv=mw$ for an integral
+intertwiner $C$ and $0\ne m\in\Z$. Here $C$ commutes with the tensor
+representation of the full general linear group over every commutative
+ring, with $\|C\|,|m|$ polynomially
+bounded in $1+\|v\|+\|w\|$ for fixed tensor dimension. Choose $v$ with norm at most one plus the infimum for this $H$ and $e$
+(\src{DirectInitialGroup}{first}{127}).
+
+We recall the quantitative descent in the nonstandard setting of the
+period estimates. At a positive infinite scale $u$, write $h\leq
+u^{o(1)}$ if $h\leq u^\epsilon$ for every standard rational $\epsilon>0$.
+Suppose $p(Z),\|v\|\leq u^{O(1)}$. All input bounds, including the
+period system size, safe radius parameter, tensor expression size,
+number of extra coordinates and cost of the equations of $D$, are
+standard. The following are the return and rank estimates used in
+\src{DirectSecondArea}{enter}{38} and \src{DirectLevelAgreement}{confluence}{28}.
+
+\begin{enumerate}
+\item For the tensor period matrix $P_e(y)$ take the horizontal graph
+$y\mapsto(y,P_e(y)^{-1}v)$. Sampling and the return estimates give a
+point $p=(y_*,s_*)$ on this graph and nested root hulls
+$L\subseteq T$ through it. The graph on the selected patch lies in $L$.
+Each coordinate of $p$ is internally algebraic of degree and logarithmic
+height at most $u^{O(1)}$. The respective bounds on degree and logarithmic
+coefficient size for the root equations of $L$ are $u^{o(1)},u^{o(1)}$.
+For $T$ they are $O(1),O(\log u)$. For each chart the selected
+coordinates of $p$ satisfy no nonzero internal integral polynomial
+within its corresponding class of bounds. This last independence is
+part of \oai{ReturnEstimates/ExactLocus}{Captures}{45}. The chart for
+$T$ records the bounded input equations, giving $\pi(T)\subseteq D$
+for $\pi(y,s)=y$. The generic group $N$ on the chosen patch of $L$
+contains $H$ and has a detector $w$ of norm $\le u^{o(1)}$.
+In particular $w$ is $H$-fixed, so an intertwiner $C$ of polynomial
+size gives $Cv=mw$ for some nonzero integer $m$. Thus
+$N=\operatorname{Stab}(Cv)$.
+
+\item Write $T_e(y,s)=P_e(y)s$. On the regular patch of $T$ take
+the level $C T_e=Cv$. At $p$, the vector $s_*=P_e(y_*)^{-1}v$
+lies in the fixed de Rham step $F^0$. The coordinate equations
+expressing this membership persist on $T$ by the recording property.
+Consequently $C T_e$ belongs to the moving $F^0$ there. On the level
+this gives $Cv\in F^0$, and $Cv$ belongs to $W_0$ since it does so at
+the centre and the weight filtration is fixed. Thus $Cv$ is a rational
+Hodge tensor on the level and the groups there lie in $N$
+(\src{DirectTransferMatrix}{hears}{77}).
+\end{enumerate}
+
+Put $E=\ker(d(CT_e)_p|_{T_pT})$. The infinitesimal motion estimate
+places $dT_e(T_pT)$ in $\mathfrak{gl}\cdot v$. For a vector in $E$
+write its image as $A\cdot v$. Equivariance gives
+$A\cdot(Cv)=0$, hence $A\in\Lie N$. The jet and orbit estimate
+\src{ArithRankTarget}{forte}{46} gives the reverse dimension inequality.
+Thus $dT_e(E)=(\Lie N)\cdot v$ (\src{DirectLeafDimension}{range}{72}).
+At the central flag $\mathcal F$, the map $A\mapsto A\cdot v$
+respects the Hodge splitting since the centre's Mumford--Tate group
+lies in $H=\operatorname{Stab}(v)$. Strictness identifies the inverse
+image of $F_e^0$ with $\Lie H+\mathfrak p_{\mathcal F}$.
+Restricting to $\Lie N$ shows that $dT_e|_E$ modulo $F_e^0$
+has rank $\rho_N(\mathcal F)-\rho_H(\mathcal F)$
+(\oai{Period/FilteredRank}{rank_release}{92}).
+It kills $\ker(d\pi|_E)$ since a vertical tangent varies only the
+de Rham coordinate within its fixed filtration step. It therefore
+factors through $d\pi(E)$. The projected tangents of the horizontal
+graph give at least $\dim Z$ independent kernel directions there,
+since $T_e$ is constant on that graph. Rank-nullity yields
+\[
+    \dim Z+\rho_N(\mathcal F)
+         \leq\dim d\pi(E)+\rho_H(\mathcal F)
+\]
+as in \src{DirectLeafDimension}{gain}{108}.
+
+
+At the sampled point the regularity estimate used in
+\src{DirectLevelAgreement}{confluence}{28} gives locally constant rank
+of the differential of $CT_e$ restricted to the smooth patch of $T$.
+The holomorphic constant rank theorem thus supplies a retraction to the
+level inside that patch.
+
+We apply rigidity twice. First, the resulting local analytic
+retraction to the level fixes the horizontal graph and acts identically
+on $E$ to first order. Its projection has a section along $Z$ given
+by the graph, so rigidity gives $\rho_N\leq\rho_H$. Second, project a
+local parametrization of $L$. The graph again supplies a section and
+the projected rank is at least $\dim Z$. The rank comparison just
+proved makes rigidity applicable, giving
+$\overline{\pi(L)}=Z$ by \src{DirectLeaf}{basin_eq}{100}.
+
+The projection estimate for root charts now gives $p(Z)\leq u^{o(1)}$.
+Reapplying the short detector estimate to the original chart gives
+$\|v\|\leq u^{o(1)}$, by the near-minimal choice
+(\src{DirectDescent}{descend}{55}). If $u=\max(p(Z),\|v\|)$ were infinite
+this would imply $u\leq u^{1/2}$. Thus each internal cost is limited.
+For transfer fix the stage (including the affine system) and the
+budget. Quantify over all requests satisfying the motion test and
+the input bounds at this stage. If their costs were unbounded,
+transfer to a sufficiently saturated model of the estimates would
+give such a request exceeding an infinite integer. The stage is
+unchanged, so the preceding argument applies to this request, a
+contradiction (\src{DirectFinite}{stage_bound}{29}).
+\end{proof}
+
+\paragraph{Conclusion for $G$.}
+For $p(Z)\leq m$, the integer output lemma realizes $Z$ as a component
+of a locus cut out inside the ambient chart by polynomials of degree
+and absolute coefficient size at most $3^m$. In a fixed number of
+variables there are finitely many such polynomials, finitely many
+subsets of that list, and finitely many components for each subset
+(\src{FinitePool}{finite_pool}{12}, \src{DirectFinite}{stage_finite}{57}).
+There are thus finitely many spreads. Each $Z\cap F$ has finitely
+many components, so Lemma~\ref{lem:recover-lift} gives finitely many
+$S$ (\src{ComplexFamily}{complex_fibre_finite}{20}). This argument
+gives an existence bound, with no assertion of a computable
+enumeration for arbitrary complex semiabelian input.
+
+Every maximal atypical $W\subseteq B$ meeting $U$ occurs as
+$\overline{j(S)}$ for one of these lifts. Indeed, the images of the
+finitely many components of $F\cap j^{-1}(W)$ cover $W\cap U$, so
+one is dense in $W$. All remaining $W$ lie in the finitely many
+components of $B\setminus U$, each of smaller dimension. Induct on
+$\dim B$, starting with $B=V$, always keeping maximality relative to
+the original $V$ (\src{DenseInduction}{finite_on_strata}{14}). This
+proves the semiabelian assertion.
+
+
+\section{The mixed case by lifting optimal subvarieties}\label{sec:degree}
+
+Fix a compatible system. We first match two descriptions of the
+special subvarieties. We then explain the transfer of degree estimates
+from auxiliary affine varieties. In this section we use the mixed
+period and degree theory of \cite{OAI,Library}, with the realization
+and arithmetic inputs of \cite{Code}. The conclusions about recursive
+bounds in this section pertain to the mixed case.
+
+\subsection{Full Hecke correspondences}
+Write $f\colon E\hookrightarrow D$ for a subdatum, with group map
+also denoted by $f$. For $r\in P(\A_f)$ put
+\[
+ A(r)=\{\,[f(y),f(b)r]_K\mid y\in\mathcal X_E,\ b\in P_E(\A_f)\,\}.
+\]
+For $B\subset S_K(D)$ let $\mathcal H_r(B)$ be the set of all
+$[x,ar]_K$ with $[x,a]_K\in B$. The choice of representative before
+multiplication matters.
+
+\begin{lemma}\label{lem:hecke}
+As $f$ and $r$ vary, the irreducible components of
+$\mathcal H_r(A(1))$ are exactly the images of connected components
+of subdata with adelic translations.
+\end{lemma}
+\begin{proof}
+The rational action in the double quotient commutes with right
+multiplication. Changing representatives thus gives
+\begin{equation}\label{eq:hecke}
+ \mathcal H_r(A(1))=\bigcup_{k\in K} A(kr).
+\end{equation}
+Only finitely many distinct terms occur in this union since $K\cap rKr^{-1}$
+is open in the compact group $K$. For $u=kr$ take the intermediate level $uKu^{-1}$
+and a compact open source level contained in its inverse image
+under $f$. This expresses $A(u)$ by the maps in \eqref{eq:maps}.
+Closedness and irreducibility of the connected images follow from
+\src{MixedComponentCover}{spec}{80} applied to
+\src{MixedComponentCoverSystem}{System.house}{143}. The special-image and dimension results
+\src{HeckeDimension}{special_iff_components}{53} and
+\src{HeckeDimension}{dimension_at}{39} give closed irreducible images of
+connected components of the common dimension
+\[
+               d_E=\dim_{\C}\bigoplus_{p<0,\,q}\mathfrak p_{E,\C}^{p,q},
+\]
+where the sum ranges over all pairs with negative first index in the
+adjoint decomposition at a point of $\mathcal X_E$. Indeed the tangent
+space of the subdomain has this dimension and the quotient image has
+the same dimension. Transitivity conjugates the decompositions, so
+$d_E$ is independent of the point. The source has finitely many
+components by the finite class number argument below.
+
+In a finite union of irreducible closed sets of the same dimension
+none can be properly contained in another. Every irreducible subset
+of the union lies in one member, so the distinct images are precisely
+the components. Applying this twice, first within each translate
+and then to \eqref{eq:hecke}, proves the result since the term $k=1$
+retains every branch of $A(r)$. Restriction to an open and closed
+union of components keeps or discards each branch in its entirety.
+\end{proof}
+
+\subsection{Two inequalities for a correspondence}
+We describe the part of the degree argument that controls the
+direction of optimality. A \emph{tile} consists here of a closed affine
+base $M$ with a specified special geometry on every power $M^r$.
+Its amplitude $a_M$ is the dimension of the special closure. In
+$M^r\times\C^j$ give an irreducible set $U$ the integer defect
+\[
+            d_M(U)=a_M(\operatorname{pr}_{M^r} U)-\dim U .
+\]
+The free coordinates contribute to the second term only. This defect
+can be negative. Amplitudes and dimensions are unchanged upon taking
+Zariski closure.
+
+For any locally closed $Y$, let
+$\Opt(Y)$ consist of the irreducible relatively closed $W\subseteq Y$
+such that $\delta(W)<\delta(Z)$ for every irreducible relatively
+closed $Z$ with $W\subsetneq Z\subseteq Y$ \cite{HP}. We use the
+same convention with the integer defect of a tile.
+
+We use tiles satisfying \oai{Transfer/Tile}{Tile.Spec}{67}.
+Their bases and special sets are defined over $\overline{\Q}$.
+On each power the special sets form a countable family of closed
+irreducible sets with dense special points, and every irreducible
+subset has a least special closure. The family argument
+uses the following additional condition. For irreducible
+$A\subseteq B\subseteq M^r$ and any projection $q$ selecting distinct
+factors, one has
+\[
+ a_M(qB)-a_M(qA)\le a_M(B)-a_M(A).
+\]
+We use the degree estimates in \href{\up/lean/OAI/AlgebraicGeometry/ZilberPink/AG/Degree.lean\#L33}{\textsf{AG.Degree}}.
+
+Here are the inputs from the period argument in the form needed below.
+We spell them out to distinguish two different uniformity assertions.
+For the mixed ambient $X$ with its connected-image specials there is a
+least special containing any irreducible subset. There is a finite
+family of locally closed correspondences $Q_b\subset X\times M_b$,
+with projections $p_b,t_b$, such that
+\begin{align}
+ \delta(p_b U)&\le a_{M_b}(t_b U)-\dim U
+       &&\text{for every irreducible } U\subset Q_b, \label{eq:forward}\\
+ \overline{p_b U}&=Z,\qquad a_{M_b}(t_b U)-\dim U\le\delta(Z)
+       &&\text{for some } b,U \text{ for each closed irreducible } Z .
+       \label{eq:back}
+\end{align}
+Amplitudes of images are taken after Zariski closure.
+In \eqref{eq:back} the lift $U$ is irreducible and contained in $Q_b$. The
+choice in \eqref{eq:back} may depend on $Z$.
+For each tile there is also a computable function $B_b$ with the
+following property. If $1\le r\le n$, $j\le n$ and $Y\subset
+M_b^r\times\C^j$ is cut out there by integer equations of degrees and
+absolute coefficients at most $n$, then every $d_{M_b}$-optimal
+subset of $Y$ is an irreducible component of a set cut out there
+with both bounds at most $B_b(n)$.
+
+\paragraph{Source of these inputs.}
+The first assertion is the correspondence theorem
+\src{MixedTransfer}{transfer_theorem}{65} with the hypotheses supplied
+in \src{MixedFinal}{combined}{40}. It uses affine period charts closed
+under pairing, including a supplementary factor providing the Tate
+structure. For the second assertion, the period systems on the powers
+are tuned so that the Mumford--Tate orbit rank gives the amplitude of
+a point, special points are detected by commutativity, and the required
+germ test holds at special points. The implication \src{MixedDegreeBoundInputs}{objective_of_finale}{36}
+is applied to the tile estimates in
+\src{MixedDegreeEstimates}{periodEstimates}{20}.
+In \src{MixedFinal}{combined}{40} the arithmetic service, return,
+grid, jet and Mumford--Tate estimates give
+\oai{DegreeEstimates/Extraction}{Extracts}{21} for every ready tile
+satisfying the geometric specifications. The arithmetic hypothesis
+is discharged in \src{Solution}{zilber_pink}{13} using
+\src{ArithAvailability}{Direct.live}{95}.
+The bounds clause of \oai{Listing/Extraction}{joint_construction}{52}
+then gives the integer bound. The degree argument uses this clause
+alone, so the target immersion and $V$ need no field of definition
+assumption beyond $\C$.
+
+\begin{proposition}[Optimal lifts]\label{prop:lifts}
+Fix a locally closed projective immersion $j_X$ of $X$. There are
+finitely many affine versions of these correspondences, obtained by
+choosing a projective chart, with the following property. For every
+irreducible closed $V\subset X$ and every $Z\in\Opt(V)$, some version
+has an optimal $W$ in $Q_b\cap p_b^{-1}(V)$ in that chart satisfying
+\[
+                 \overline{p_b W}=Z,\qquad d_{M_b}(W)=\delta(Z).
+\]
+In the chart the affine coordinates of $j_X$ serve as the free coordinates.
+\end{proposition}
+\begin{proof}
+Take $U$ in \eqref{eq:back} and a chart meeting $Z$. Restriction over
+that chart leaves a nonempty open in $U$ and preserves the two
+projection closures and the dimension. Identify this open with its
+image in the affine version. It lies over $V$ since $Z\subseteq V$.
+Among irreducible supersets of this restriction in the inverse image of $V$ having defect
+at most $d_{M_b}(U)$, take $W$ of largest dimension. Replacing it by
+its relative closure does not change the defect. A proper irreducible
+relatively closed enlargement with no larger defect would contradict
+the choice of dimension. Thus $W$ is optimal. Now
+\[
+ Z\subseteq\overline{p_bW}\subseteq V,\qquad
+ \delta(\overline{p_bW})\le d_{M_b}(W)\le d_{M_b}(U)\le\delta(Z).
+\]
+Optimality downstairs forces equality of the sets and then equality
+of every defect. This is the lift used in
+\oai{Transfer/Lift}{lifts_of_subset}{30}.
+\end{proof}
+
+\subsection{Complex coefficients and degree}
+For completeness we give the last counting step. We use the
+complex-family theorem \oai{Transfer/ComplexFamily}{complex_bound}{85}
+and the affine extension and degree inequalities of
+\oai{Transfer/Bound}{Transfer.recursiveBound}{45}. The former passes from
+the integer bound on \emph{all powers} of a tile to a computable bound
+$f_b(d)$ on the sum of degrees of any finite collection of distinct
+optima of a complex algebraic input cut out in the affine space by
+equations of degree at most $d$. The free dimension is fixed here.
+For fixed output bounds there are only finitely many integer systems
+in a fixed number of variables. Summing the B\'ezout bounds over those
+systems gives a computable degree sum for integral inputs.
+For complex inputs take a universal family with $t$ coefficient
+parameters, counted as free coordinates. Its relative powers are
+defined inside the tile spaces by integer equations. The family
+lemma \oai{Transfer/Family}{bound_family}{112} bounds the degree sum
+on any one fibre by a common bound for the total spaces of the first
+$t+1$ relative powers. In its proof the projection inequality is used
+twice, first for the new factor and then for the preceding factors
+(\oai{Transfer/SlackDecrease}{drop}{34}).
+The resulting function is computable in $d$ for the fixed tile and
+fixed number of free coordinates.
+
+Write $C$ for one affine correspondence and $q$ for projection onto
+the free coordinates. In the chosen chart let $S_i(V)$ denote the
+normalized representatives of $j_X(V)$ with $i$th coordinate one.
+Set
+\[
+ E=\overline C\cap q^{-1}(\overline{S_i(V)}),\qquad
+ O=C\cap q^{-1}(S_i(V)).
+\]
+Both factors defining $O$ are relatively open in the corresponding
+closed factors of $E$. If $\overline C$ is cut out in degree at most
+$c_b$ and $\deg_{j_X}V\le d$, then $E$ is cut out in degree at most
+$c_b+d$ by \oai{Transfer/Extend}{slice_cut}{92}.
+The lift $W$ is relatively closed in $O$, so $W=\overline W\cap O$.
+For every irreducible closed $B$ with $\overline W\subsetneq B\subseteq E$,
+$B\cap O$ is dense in $B$. Thus $B\cap O$ strictly contains $W$ and
+has the same defect as $B$.
+Hence $\overline W$ is optimal in $E$. Moreover
+\[
+ \overline{q(\overline W)}=\overline{S_i(Z)},\qquad
+ \deg_{j_X} Z=\deg\overline{S_i(Z)}\le\deg\overline W
+\]
+by \oai{Transfer/Extend}{degree_le}{77}. For fixed $C$ and $V$,
+$\overline W$ determines $W$ and hence $Z=\overline{p_b(W)}$ in $X$.
+Assign each member of any finite $\mathcal F\subseteq\Opt(V)$ one lift.
+Then
+\begin{equation}\label{eq:degree}
+       \sum_{Z\in\mathcal F}\deg_{j_X} Z
+       \le \sum_b f_b(c_b+d).
+\end{equation}
+Here $b$ includes the chart. Every summand on the left is at least
+one. This gives finiteness of $\Opt(V)$ by taking finite subsets of
+arbitrary cardinality if necessary. The immersion exists by
+quasi-projectivity. Take $d=\deg_{j_X}V$ and apply
+Lemmas~\ref{lem:max} and \ref{lem:hecke}. This proves
+Theorem~\ref{thm:main}(2) in every compatible system.
+
+
+\section{From adelic components to pure coordinates}\label{sec:pure}
+
+We turn to the existence assertion. The construction needs a finite
+collection of holomorphic coordinates which is immersive and has the
+following compactness property. Over any compact subset of the chosen
+target there must be a compact set in the domain meeting every orbit
+in the inverse image. The target may be an open part of a projective
+variety. This qualification is essential at a cusp.
+
+\subsection{Finitely many sheets}
+
+\begin{proposition}\label{prop:class}
+For a rational linear algebraic group $P$ as in the datum and every
+compact open $K$, the set $P(\Q)\backslash P(\A_f)/K$ is finite.
+\end{proposition}
+\begin{proof}
+Write $P=N\rtimes L$ by rational Levi decomposition. We use the
+reductive compact-representative theorem
+\src{AdeleReductive}{reductive_reps}{11} for $L$. It supplies a compact
+$C\subset L(\A_f)$ meeting every left $L(\Q)$-orbit. Its proof
+uses lattice reduction in a general linear group, a closed orbit
+presentation for the reductive subgroup and correction by homogeneous
+invariants. The other input is density of $N(\Q)$ in $N(\A_f)$.
+In the unipotent coordinates of \src{AdeleUnipChart}{unip_chart}{41}
+this follows from finite adelic approximation for the additive group,
+since the coordinates and their inverses are rational and respect
+the restricted product outside finitely many primes.
+
+Let $K_0$ be a fixed compact open in $P(\A_f)$. Write a given adele
+as $uy$, with $u\in N(\A_f)$ and $y\in L(\A_f)$. Choose
+$\ell\in L(\Q)$ such that $\ell y\in C$. The open set of $w\in N(\A_f)$
+with $\ell wu\ell^{-1}\in K_0$ contains $u^{-1}$. Choose a rational
+$w$ in it. Then
+\[
+           (\ell w)(uy)=(\ell wu\ell^{-1})(\ell y)\in K_0C .
+\]
+This chooses the approximation after $\ell$ is fixed. The compact
+set $K_0C$ is covered by finitely many translates $bK$, giving the
+claim (\src{AdeleProduct}{finite_cosets}{49}).
+\end{proof}
+
+The domain has finitely many connected components. For fixed $a$ and
+a component $\mathcal X^+$ the image of $\mathcal X^+\times\{a\}$
+is connected, open and closed. Openness and closedness follow by
+saturating the component times $aK$ under $P(\Q)$, a union of pieces
+of the same partition. Proposition~\ref{prop:class} therefore reduces
+the construction at a given level to finitely many sheets
+(\src{PinkSeed}{representatives}{19}, \src{PinkBranches}{partition}{105}).
+
+\subsection{The reduction data at a cusp}
+We first treat the pure factors called prime in
+\oai{Pink/PureAtoms}{PointedDomain.Prime}{20}. These are nontrivial
+$\Q$-simple adjoint factors with absolutely irreducible defining
+representation and injective domain marking. On such a domain use
+the automorphic line $L$ with peak sections from the pure-domain
+construction. We work initially at an integral neat level $K$,
+writing $\Gamma_K$ for its arithmetic group on the chosen component.
+Here a form on the flag line or one of its successive squares is a
+holomorphic equivariant section of moderate growth. In the defining
+matrix representation this means
+$\|s(gx_0)\|\le C_s(2+\|g\|+\|g^{-1}\|)^{N_s}$.
+We use \src{PinkPureSeries}{pure_peak}{173} for the initial line
+and \src{PinkPureSeries}{pure_summable}{164} at integral neat levels.
+We recall the reduction inputs to make explicit the finiteness and
+uniformity used at the boundary.
+
+Take a rational Lie lattice $\Lambda$ and a moving Hodge norm $p$
+on the real Lie algebra $\mathfrak p$. For constants $C\ge1$ and
+$\tau>0$ set $t_0=C$, $t_{j+1}=C^3t_j^2$. A subspace $E$ of dimension
+$j$ is short here if it is spanned by its lattice vectors of norm
+at most $t_j\tau$. The reduction theorem
+\src{PinkPureBendCone}{prime_positions}{123} gives fixed $C,\tau$ and a
+compact set of representatives for the starting positions of the
+following motions. After arithmetic translation a point is reached
+from one of these positions by an imaginary displacement
+$\exp(\mathrm{i}z)$ on the flag. The vector $z$ is a nonnegative
+combination of axes for a chain of nonzero short subspaces $E$
+at that position. In the notation of the reduction, with $x$ the
+transported Hodge element, the identities are
+\[
+ [E,E]=0,\qquad [E,[E,\mathfrak p]]\subseteq E,\qquad
+ e\in E,\qquad [[e,x],v]=v\quad(v\in E)
+\]
+for the axis $e$ of $E$. The construction retains the short space
+at each step of the reduction. Nestedness implies that the
+translations commute. The short-space and dilation arguments draw
+on \cite{Ser}.
+
+\begin{lemma}\label{lem:planes}
+Finitely many cusp parameterizations suffice modulo $\Gamma_K$.
+In each one the covering set has coordinates
+\[
+ \operatorname{Re}z_i=0,\quad \operatorname{Im}z_i\ge0\ (i\in I),
+ \qquad |z_j|\le1\ (j\notin I)
+\]
+for a finite set $I$ of active indices. Real translations of the active
+coordinates act by commuting elements $d(a)$. Each unit step
+$d(e_i)$ is a nonidentity element of $\Gamma_K$, and at any finer
+level a common positive integral multiple of the steps is a period.
+Rational vectors $a$ give rational elements $d(a)$. The moving frame
+transforms equivariantly, and in this frame forms of the chosen powers
+have holomorphic scalar coefficients of polynomial growth on the
+enlarged product.
+Write $p$ for the parameterization. There is a fixed complex linear
+map $R_0$ into the inactive coordinates such that
+$w\mapsto p(z+R_0w)$ is a local biholomorphism at zero for every $z$
+in the closed core, allowing arbitrary active real parts.
+The enlarged product is common to all weights and all sections,
+although the growth constants may depend on the section.
+\end{lemma}
+\begin{proof}
+On the compact set of starting positions the norms are uniformly
+equivalent. Thus all the required short vectors belong to a bounded
+part of $\Lambda$. Their spans and the possible chains form finite
+sets (\src{PinkPureStacks}{finite_stacks}{54}).
+
+Fix a chain and one position. In each rational $E$ enclose its
+nonzero axis in a small rational box in a lattice basis, avoiding
+zero. For nearby positions the axis is a convex combination of the
+vertices. Clearing denominators and increasing periods replaces the
+vertices by integral directions with nonnegative coefficients. The
+coefficients need no longer sum to one. The normalized directions
+remain as close to the initial axis as desired
+(\src{PinkPureCusp}{finite_directions}{264}).
+For a chain of length $s$ use an error smaller than $\rho/(s+1)$ per
+space, where $\rho$ is the tolerance of the real lifting lemma.
+The simultaneous real lift \src{PinkPureBendLift}{lift}{90} and the
+moving-frame construction \src{PinkPureBendCover}{local_planes}{15}
+give a parameterization on a slightly larger product of half-planes
+and discs with these periods. In particular the lift estimate is
+uniform for all nonnegative heights. This is the analytic input
+needed to use a single neighbourhood of the starting position.
+These are the properties of
+\src{PinkPurePlane}{CuspPlane}{13}. The cone of the chosen directions contains all the indicated
+displacements, so the covering set above suffices. Take a finite
+subcover of the compact set for each chain and unite them
+(\src{PinkCuspCover}{LocalPlanes.cover}{13}).
+\end{proof}
+
+\subsection{A denominator that detects escape}
+Here is the local argument that gives compactness. Pass to a smaller
+neat level $J$ excluding the finitely many nontrivial unit steps of
+Lemma~\ref{lem:planes}. Write $D$ for a common positive integer period
+on one parameterization and rescale the active variables by $D$.
+In the equivariant frame, a form of fixed weight at level $J$ has
+a scalar expansion holomorphic in
+\[
+             q_i=\exp(2\pi\mathrm{i} z_i)\ (i\in I),
+             \qquad q_j=z_j\ (j\notin I)
+\]
+on a neighbourhood of the closed unit polydisc. Indeed periodicity
+gives the expansion off the coordinate divisors. On a fundamental
+strip polynomial growth in $z$ gives at worst powers of logarithms
+in the inverse radii. Use the diagonal lines $t\mapsto y+t\mathbf1$.
+At each intersection with a coordinate divisor the resulting
+logarithmic growth is $o(|t-t_0|^{-1})$, so the singularity
+is removable. A small circle about zero avoiding all such intersections
+for $y=q^*$ still avoids them for $y$ near $q^*$. The Cauchy integral
+on this circle at $t=0$ depends holomorphically on $y$ and agrees with
+the original function away from the divisors
+(\oai{PurePeriod/DepthRemoval}{remove_depth}{71}). These extensions agree
+by density on the common enlarged polydisc
+(\src{PinkPureRead}{expansion}{20}). Put $R(q)=\prod_{i\in I}|q_i|$
+on the polydisc. A lower bound $R\ge\eta>0$ bounds all heights
+on the covering set, hence puts its image in a compact set.
+
+\begin{lemma}[Rational rotations]\label{lem:rotation}
+Suppose finitely many such expansions $f_j$ have no common zero
+on the closed polydisc away from the active coordinate divisors.
+There exist $k\ge0$, $C_1>0$ and finitely many pairs $(j,\zeta)$,
+where $\zeta$ rotates active coordinates by roots of unity, such that
+\[
+            R(q)^k\le C_1\sum_{j,\zeta}|f_j(\zeta q)|.
+\]
+\end{lemma}
+\begin{proof}
+At a point $q^*$ let $I_0$ be the active coordinates vanishing there.
+Freeze the other variables. Some $f_j$ has a nonzero germ on the
+resulting slice, by taking nearby points off the divisors.
+In the local ring the ideal generated by its rotations in $I_0$
+contains a power of $\prod_{i\in I_0}q_i$. Suppose otherwise. There is a prime
+ideal containing all these rotations but missing the product.
+Intersect all its rational rotations to obtain a proper invariant
+ideal $J$ containing $f_j$. Each prime in the intersection avoids
+every $q_i$ with $i\in I_0$. Hence $q_i h\in J$ implies $h\in J$.
+
+If $g\in J$, its restriction $g|_{q_i=0}$, viewed as a germ independent
+of $q_i$, also lies in $J$. Indeed put $c=g|_{q_i=0}$. Initially
+$c\in J+(q_i)$. Given $c-q_i^n a\in J$ with $n\ge1$, rotate $q_i$
+by a root of unity $\zeta$ with $\zeta^n\ne1$, writing $\sigma$
+for the substitution. Subtract the rotated relation from $\zeta^n$
+times the original one. Since $\sigma a-a$ is divisible by $q_i$,
+\[
+             (\zeta^n-1)c\in J+(q_i^{n+1}).
+\]
+Induction and Krull intersection modulo $J$ give $c\in J$
+(\src{PinkPureRotation}{constant}{28}).
+Subtract the restriction and use saturation to divide by $q_i$.
+Repeating with the remaining variables gives
+\[
+ g=g|_{q_i=0\ (i\in I_0)}+\sum_{i\in I_0}q_i g_i,\qquad g_i\in J .
+\]
+On the slice the first term is $g(q^*)=0$ since $J$ is proper.
+Consequently every member of $J$ vanishes on the slice to every
+order, by induction. Analyticity contradicts the choice of $f_j$.
+This gives the claimed radical membership, as in
+\src{PinkPureRotation}{Invariant.slice}{212} and
+\src{PinkPureRotation}{relation}{301}.
+
+Only finitely many rotations enter a germ relation. On a smaller
+neighbourhood the coefficients are bounded. Since
+$R(q)\le|\prod_{i\in I_0}q_i|$, the desired bound holds locally.
+Use a finite subcover and the largest exponent, since $R\le1$.
+\end{proof}
+
+Fix a point $x$ of the domain, which may be far from the given patch.
+A section $b$ \emph{controls} the patch at $x$ if $b(x)\ne0$ and there
+are finitely many sections $a_j$ of the same weight for which bounded
+$|a_j/b|$ where $b\ne0$ forces compact representatives on the patch.
+Apply Lemma~\ref{lem:planes} anew at the integral neat level $J$
+to cover all its orbits. After rescaling the active variables, the map $q$
+is injective on each covering strip and
+$q(z+R_0w)=q(z)+R_0w$. The expansions extend to a common
+neighbourhood of the closed polydisc. Thus the strips give the
+finite family of tubes of \src{PinkPureStrip}{PrimePlanes.tubes}{112}.
+On the retained subset of each polydisc, and on products of two
+such subsets, use the analytic tests for first jets and the
+two-by-two evaluation determinants for separation. Peak sections
+give pointwise tests. Since these tests extend across the omitted
+faces, \src{PinkPureCover}{finite_nonzero}{51} gives a finite
+subfamily, even though the retained subsets need not be compact.
+Successive squaring of the line makes the weights agree.
+The finite-dimensionality theorem \src{PinkGrowthPure}{prime_finite}{53}
+and the separation and jet results \src{PinkPureLocal}{TubeCover.tests}{23}
+give a weight at level $J$ with a base-point-free finite family and
+separation of distinct orbits. Apply Lemma~\ref{lem:rotation} to the
+family in the frame. The resulting numerators are rational translates
+of forms. We construct a controlling denominator on each region where
+one height, say $\operatorname{Im}z_i$, is largest.
+
+Assume $I$ is nonempty. For the largest subspace in the chain take $H=[e,x_{\rm Hdg}]$.
+Then $[H,n_j]=n_j$ for every chosen integral direction $n_j$.
+The rational algebraic subgroup acting by a common scalar on
+these directions contains $\exp(tH)$, with scalar $e^t$.
+Rational approximation in its real identity component gives
+arbitrarily large positive scalars
+(\src{PinkPureEnlarge}{expand_generators}{57}).
+Choose a rational dilation $\delta$ conjugating $d(a)$ to $d(ra)$
+with $r\ge\max(1,|I|(k+1))$, as supplied by
+\src{PinkCuspDecay}{magnify}{13}. Put $\alpha=d(e_i)$.
+The points $\delta x$ and $\alpha\delta x$ are distinct modulo
+$\Gamma_J$, since $\Gamma_K$ acts freely on this prime domain
+(\src{PinkPureSeries}{pure_free}{143}) and $\alpha\notin\Gamma_J$.
+Choose a form $s$ nonzero at the first and zero at the second.
+In slash notation the denominator is
+\[
+                    b=(s\mid\delta)-(s\mid(\alpha\delta)).
+\]
+It is nonzero at $x$. In the coordinates of period $D/r$ the active variables are
+$Q_j=\exp(2\pi\mathrm{i}r z_j)$. Since
+$\alpha\delta=\delta d(e_i/r)$, the second term replaces
+$Q_i$ by $\exp(2\pi\mathrm{i}/D)Q_i$.
+The constant term in that variable cancels. All transverse coordinates remain
+in a compact polydisc, so the difference in the common frame satisfies
+\[
+ |b|_{\rm frame}\le C_2\exp(-2\pi r\operatorname{Im}z_i)
+       \le C_2 R(q)^{k+1}
+\]
+by maximality of the height (\src{PinkCuspDecay}{decay}{25}).
+All finitely many translates are forms at a common finer level.
+If the ratios are bounded by $M$ and there are $h$ numerators, then
+\[
+          R^k\le C_1 h M C_2 R^{k+1}.
+\]
+Since $R>0$ on the original domain, this gives compact control.
+When $I$ is empty the patch is already compact.
+
+\paragraph{Assembly of the pure model.}
+There are finitely many patches and the translations used to refine
+levels can be chosen before $x$. At a common normal refinement take
+also the finitely many coset translates of the patches. Products of
+denominators, after aligning weights, retain the required controls
+by multiplying each numerator by the complementary factors
+(\src{PinkPurePatch}{LocalControl.global}{37}). Applying the same
+finite nonvanishing test to the extended controlling denominators
+gives a common weight (\src{PinkPureUniform}{Tube.denominators}{78}).
+The tube and boundary
+criterion \src{PinkPureSupply}{supply_of_patches}{23} assembles these
+pointwise estimates and the jet separation into a finite homogeneous
+system. Its map is immersive and has compact representatives over
+compact subsets of the open projective target where the boundary
+sections do not vanish simultaneously.
+
+Finally the finite collection of prime tests of
+\src{PinkPolarTests}{proper_charts}{58} separates tangent directions on a
+reductive pointed domain and detects boundedness modulo the adjoint
+arithmetic action. Pull back the prime systems and intersect the
+finitely many level conditions. The product is immersive by tangent
+separation. Compactness in each factor gives the boundedness tests,
+and adjoint reduction gives compact representatives at the common
+level. This is the pure input to the next section.
+
+
+\section{Mixed coordinates and the algebraic tower}\label{sec:tower}
+
+The supply of forms obtained from the local planes gives a pure model by
+\src{PinkPolarBranch}{pure_model}{27}. We use two of its properties separately.
+On a connected reductive domain the coordinates form a holomorphic
+immersion, invariant at some level, for which inverse images of compact
+sets admit compact sets of representatives. In addition, the individual
+coordinates come from form systems with control along the reduction
+paths. The second property will allow us to study two maps at once.
+
+Write $M$ for a connected pointed domain, $P$ for its group, $W$ for
+the unipotent radical, and $U$ for its weight $-2$ subgroup. Write
+$q_M\colon M\to M_0$ for the pure projection. A \emph{branch} on $M$
+will mean a holomorphic immersion $b_M$ into a smooth quasi-projective
+variety with the invariance and compact-representative properties just
+described. We seek branches for which every homomorphism $f\colon M\to N$
+of pointed domains satisfies
+\begin{equation}\label{eq:paired-tower}
+ \dim\overline{\{(b_M(x),b_N(f(x)))\mid x\in M\}}^{\,\mathrm{Zar}}
+ \leq \dim_{\C} M .
+\end{equation}
+Taking $f$ to be the identity controls each individual image. The joint
+bound will give algebraicity of the maps between the images.
+
+\subsection{Two polarizations for each central coordinate}
+
+Fix a rational Euler element $E$. For $x\in M$ let $T_x$ be the
+$h_x$-invariant lift of $E$ modulo $\mathfrak w_{\C}$ supplied by the
+Euler decomposition. Uniqueness follows because the radical has strictly
+negative weights. Put
+\[
+ t_x=T_x-E,\qquad v_x=t_x\bmod\mathfrak u_{\C},\qquad
+ C_x=-[E,t_x]-t_x .
+\]
+Then $v_x$ is real and $C_x\in\mathfrak u_{\C}$. The operator $-\operatorname{ad}(E)-1$
+is the identity on $\mathfrak u_{\C}$, so the pair determines $t_x$.
+Use all matrix entries $c_\ell=(C_x)_\ell$ in the fixed representation.
+This retains even the part of the centre outside the span of commutators.
+
+On $\mathfrak w/\mathfrak u$ let $\beta_\ell$ denote the alternating
+form obtained by taking entry $\ell$ of the bracket of two lifts.
+There is a rational polarization $B_0$ such that every
+$B_\ell=B_0+\beta_\ell$ is a polarization. Indeed, at the base point
+a sufficiently large positive integral multiple of a fixed positive
+form dominates the finitely many perturbations. Invariance under the
+transitive subgroup preserving the forms transports positivity to all
+points (\src{PinkPolarFamily}{polar_family}{93}). Thus $B_\ell-B_0$
+records exactly the bracket term in the transformation of $c_\ell$.
+
+In rational Darboux coordinates for $B_i$, let $\tau_i$ be the Siegel
+period, $w_i=(a_i,b_i)$ the coordinates of $v_x$, and
+$z_i=\tau_i a_i+b_i$. Put $Q_i=a_i^{t}z_i$ and $e(s)=\exp(\pi\mathrm{i}s)$.
+Our convention is
+$B_i((a,b),(a',b'))=a^tb'-b^ta'$ and, for $\alpha=(p,q)$,
+\[
+  \theta_\alpha(\tau,z)=
+  \sum_{n\in\Z^g}e\big((n+p)^t\tau(n+p)+2(n+p)^t(z+q)\big).
+\]
+Take one finite grid of common denominator $N$ as in
+\src{PinkJacobiData}{jacobi_data}{28}.
+For each of its characteristics $\alpha$ write
+\[
+ F_i(\alpha)=e(Q_i)\theta_\alpha(\tau_i,z_i),\qquad
+ F_i^0(\alpha)=\theta_\alpha(\tau_i,0).
+\]
+We use the uniform theta immersion lemma
+\src{PinkThetaImmersion}{thetaPoint_imm}{36}. The grid can be fixed so that
+the theta vector never vanishes and its projectivization, together with
+the period, is immersive for every Siegel period. The proof reduces
+the period, uses a finite sample detecting values and tangent vectors
+in the reduced region, and transports the samples back by the theta
+transformation law.
+
+Adjoin to the pure coordinates all $[F_i]$ and, for each $\ell$, the
+single projective point represented by the two blocks
+\begin{equation}\label{eq:two-block}
+ A_{\alpha\beta}=F_0(\alpha)F_\ell^0(\beta),\qquad
+ B_{\alpha\beta}=e(c_\ell) F_\ell(\beta)F_0^0(\alpha).
+\end{equation}
+Use the open set where both blocks are nonzero. Call the resulting
+map $b_M$.
+
+\begin{proposition}\label{prop:theta-branch}
+The map $b_M$ is a branch.
+\end{proposition}
+\begin{proof}
+Dividing both blocks by $e(Q_0)$ leaves the phase
+$e(c_\ell+Q_\ell-Q_0)$ in the second. The corrected coordinate
+$c_\ell+Q_\ell-Q_0$ is holomorphic. Fix $x_0$ and choose a local holomorphic flag lift $g(y)$ from $x_0$
+to $y$. Write $\widetilde t=\operatorname{Ad}(g(y))T_{x_0}-E$,
+$\Delta=\widetilde v-v_y$, using tildes for the quantities defined
+by $\widetilde t$. The flag identities give
+$(\tau_i,I_g)\Delta_i=0$ in every Darboux chart and
+$(-\operatorname{ad}(T_y)-1)(\widetilde t-t_y)=0$. Hence
+\[
+ \widetilde Q_i-Q_i=-B_i(v_y,\Delta),\qquad
+ \widetilde c_\ell-c_\ell=\beta_\ell(v_y,\Delta).
+\]
+Thus $z_i$ and $c_\ell+Q_\ell-Q_0$ equal their holomorphic
+expressions in the lifted coordinates
+(\src{PinkPolarFlag}{hol_z}{268},
+\src{PinkPolarFlag}{hol_corrected}{292}).
+The pure immersion recovers
+the periods locally, and the theta immersion then recovers the $z_i$.
+Dividing a nonzero entry of the second block by a nonzero entry of the
+first and removing the known theta factors recovers the corrected
+coordinate by a local logarithm. These functions detect every tangent
+vector. Indeed a vector missed by the pure coordinates is vertical,
+the reference $z_0$ detects its middle component, and the corrected
+coordinates detect the remaining central component. This is the
+differential calculation of \src{PinkPolarImmersion}{immersion_of_reads}{201}.
+
+At neat level the arithmetic group fixes $\mathfrak u$ pointwise
+and preserves the chosen forms
+(\src{PinkPolarArithmetic}{neat_polar}{58}).
+Write $v_{gx}=t_g+A_gv_x$ and $r_i=B_i(t_g,A_gv_x)$.
+By \src{PinkPolarCongruence}{theta_level}{88} one may simultaneously
+require translations in $2N\Z^{2g}$ in every chart, linear parts
+congruent to the identity modulo $2N^2$, and even integral constant
+central shifts. The resulting common multipliers are supplied by
+\src{PinkPolarTheta}{multipliers}{39}.
+The multipliers of $F_i^0$ and $F_i$ are respectively $m_i$ and
+$m_i e(-r_i)$, independent of the characteristic.
+The change of $c_\ell$ is $r_\ell-r_0$ modulo $2\Z$.
+Hence both blocks acquire the same multiplier $m_0m_\ell e(-r_0)$
+(\src{PinkPolarTheta}{raw_law}{82}).
+
+Finally take a compact subset of the target. Choose a rational Levi section $\sigma$ of the reductive quotient.
+If $H$ is the arithmetic group used for the pure branch and
+$\Gamma$ the chosen mixed group, then
+$H'=H\cap\sigma^{-1}(\Gamma)$ has finite index in $H$
+(\src{PinkJacobiLift}{virtual_lift}{14}).
+Write $H=\bigcup_j a_jH'$. If $a_jh'$ moves the base point into
+a compact set $S$, then $\sigma(h')$ moves it into $a_j^{-1}S$.
+This gives compact representatives for the base after enlarging
+$S$ by finitely many translates, as in \src{PinkJacobiLift}{Branch.lift_base}{19}.
+Reduce the middle vector by the arithmetic translations in the radical.
+In the resulting coordinates put $\rho=\|B\|_\infty/\|A\|_\infty$.
+This positive continuous function is independent of the lift. Equation
+\eqref{eq:two-block} gives
+\[
+ \pi\operatorname{Im}c_\ell
+ =\log\frac{\|F_\ell\|_\infty\|F_0^0\|_\infty}
+                 {\|F_0\|_\infty\|F_\ell^0\|_\infty}-\log\rho .
+\]
+The first term is bounded on compact base and middle sets, the second
+on the prescribed compact target set. Thus only the real central
+directions still need reduction. The lattice reduction in
+\src{PinkPolarRepresentatives}{vertical_representatives}{14} gives compact
+representatives, proving the claim (\src{PinkJacobiBranch}{compact}{16}).
+\end{proof}
+
+\subsection{A common reduction and a finite jet argument}
+
+We explain the dimension estimate behind \eqref{eq:paired-tower}.
+A finite homogeneous coordinate vector $u$ is used with a positive
+weight $w$. Locally there is a nonvanishing holomorphic lift $L$
+with $wu=\lambda L$ and both $|\lambda|$ and $|\lambda|^{-1}$ bounded. Along each reduction path $p$,
+parametrized by the right half-plane with initial value $p(1)$, we
+require a scalar $a$ such that $a(1)=1$, every coordinate of
+$a(z)u(p(z))$ is holomorphic inside, continuous up to the boundary
+and of polynomial growth, and
+\begin{equation}\label{eq:travel-tower}
+ |a(\mathrm{i}t)|w(p(1))\leq B w(p(\mathrm{i}t))
+ \qquad(t\in\R).
+\end{equation}
+A single vertical step takes the boundary to the real central slice
+without increasing a locally bounded integer height. On this slice
+each horizontal step from positive height strictly lowers the height
+at every boundary point. At height zero an arithmetic translation
+moves the point into a fixed compact set and the starting weighted
+vector is a scalar multiple of the translated one with multiplier of
+modulus at most one. The horizontal bound $B$ is uniform. The vertical $B$
+need only be locally bounded.
+
+\begin{lemma}\label{lem:jet-tower}
+On a $d$-dimensional domain, any finite collection of projective
+coordinates with these properties for the same reduction has joint
+Zariski image dimension at most $d$.
+\end{lemma}
+\begin{proof}
+Take the tensor product of the vectors and the product of their weights.
+The path multipliers and bounds multiply. On a nonzero tensor chart,
+changing just one index recovers each factor's affine ratios. It
+therefore suffices to give the following bound on each of the finitely
+many tensor charts.
+
+Choose finitely many holomorphic lifts $L_j$ on coordinate polydiscs
+of radius two whose unit polydiscs cover the compact set. Shrinking
+charts initially, the scalars comparing the lifts and the weighted
+vector are bounded in both directions on the closed larger polydiscs.
+For any homogeneous polynomial $H$ of degree $m$ let $S$ be the
+maximum of $|H(L_j)|$ on the closed unit polydiscs.
+The half-plane maximum principle applied to $H(w(p(1))a(z)u(p(z)))$ propagates
+a bound on the weighted vectors at the boundary to the starting point
+at a cost $B^m$. Polynomial growth suffices, by dividing by a large
+power of $1+\epsilon z$ and letting $\epsilon$ decrease to zero.
+Induction on height followed by the vertical step gives
+$|H(wu)(x)|\leq C_x^m S$ with locally bounded $C_x$
+(\src{PinkJacobiCore}{local_reach}{53}). Compactness of the finitely many
+larger chart images consequently gives one $C\geq1$ with
+\[
+ \max_{j,\ \|v\|_\infty\leq 2}|H(L_j(v))|\leq C^m S .
+\]
+
+Select any $d+1$ affine ratios with a common denominator. Homogenize
+the $(k+1)^{d+1}$ monomials of separate degrees at most $k$ to degree
+$m=k(d+1)$. Choose $N=\lceil m\log_2 C\rceil+2$. Vanishing to order
+at least $N$ at every chart centre imposes $O(N^d)$ linear conditions,
+so for large $k$ some nontrivial combination $H$ satisfies them.
+At a maximizing pair $(j,v)$ apply Schwarz's lemma to
+$z\mapsto H(L_j(zv))$ on the radius-two disc. We obtain
+$S\leq 2^{-N}C^m S$, hence $S=0$. Propagation gives the polynomial
+relation throughout the ratio chart. No projection to $d+1$ such
+coordinates is dense. On any irreducible component of dimension
+greater than $d$, some $d+1$ coordinates would be algebraically
+independent. This proves the lemma
+(\src{PinkGrowthFrame}{frame_dim}{96}, \src{PinkJacobiFinite}{patch_dim}{61}).
+\end{proof}
+
+\begin{proposition}\label{prop:pair-tower}
+The branches of Proposition~\ref{prop:theta-branch} satisfy
+\eqref{eq:paired-tower}.
+\end{proposition}
+\begin{proof}
+Take the pure domains to be Hodge orbits for the full reductive
+quotients, with injective Hodge marking. Strictness for the weight
+filtration gives $f(W_M)\subseteq W_N$ and $f(U_M)\subseteq U_N$.
+The target marking identifies the descended map $f_0$ on points
+(\src{PinkPolarWeight}{descend_pure}{51}). Intersect the pure
+source level with the inverse image of the pure target level under
+$f_0$. Refine the mixed levels for the theta multipliers, then intersect
+the mixed source level with the inverse image of the target level under
+$f$. Thus each arithmetic translation at the source works for all
+four families of coordinates, pure and relative, source and target.
+
+Here are the path estimates used in this construction.
+The pure reduction height is the least number of doublings needed
+to reach the compactness threshold, minimized over derived lifts.
+Local continuous changes of lift give local boundedness. The reductive
+reduction lemma gives horizontal paths doubling the size at every
+boundary point. Lift these paths keeping $T_x$ fixed
+(\src{PinkJacobiPath}{choose_descent}{24}). The target invariant lift is then constant as well. Indeed
+$T_x=T_y$ is equivalent to $h_x(a,a)=h_y(a,a)$ for all
+$a\in\C^\times$, an equality preserved by $f$
+(\src{PinkPolarWeight}{same_T_map}{43}). The pure form estimates apply to both pure projections on these
+paths by \src{PinkJacobiPrime}{prime_control}{21}. The horizontal paths lift holomorphically on $\Re z>-1$ with
+constant $T$ (\src{PinkPolarHalf}{lift_half}{36}).
+For $Y(z)=\operatorname{Im}\tau_i(p(z))$ and $\Re z\ge0$,
+Harnack's inequality applied to $v^tY(z)v$ gives
+$Y(1)\le |z+3|^2Y(z)$
+(\src{PinkThetaSiegelRay}{SiegelRay.quad}{15}).
+For fixed real $w_i=(a_i,b_i)$ and characteristic $(p_i,q_i)$,
+the absolute values of the summands of $F_i$ are
+$\exp(-\pi(n+p_i+a_i)^tY(z)(n+p_i+a_i))$.
+The resulting Gaussian sum grows at most polynomially.
+Taking determinants in the preceding inequality gives
+$w(1)\le |z+3|^{g/2}w(z)$ for $w(z)=(\det Y(z))^{1/4}$.
+Thus $(4/(z+3))^g$ is normalized at $1$ and gives boundary
+cost at most $4^g$, independent of the path.
+Use the product for the two-block vector
+(\src{PinkJacobiHorizontal}{center_travel}{59}).
+
+The vertical path acts by $\exp((z-1)X)$ for
+$X=(C_x-\overline{C_x})/4$. It fixes the pure and middle coordinates
+and changes $C_x$ to $C_x+2(z-1)X$, real on the imaginary axis.
+Its image under $f$ uses $df(X)$. For either set of central coordinates
+the new phase factor has the form $\exp(r(z-1))$ with $r$ real.
+Multiplying both blocks by $\exp(-|r|(z-1))$ gives bounded exponentials
+on the half-plane at boundary cost $\exp(|r|)$, locally bounded in $x$
+(\src{PinkJacobiVertical}{vertical_center}{49}). The source real slice is preserved by the neat arithmetic
+action since all shifts and cross-terms are real. At height zero
+apply \src{PinkPolarTube}{tube_compact}{38} with bound zero for compact
+representatives and \src{PinkPolarFactor}{factor_level}{56} for the
+norm-preserving weighted multipliers.
+Lemma~\ref{lem:jet-tower} now applies to all four families together,
+as in \src{PinkJacobiPair}{pair_display}{15}.
+\end{proof}
+
+\subsection{Algebraization and descent through ramification}
+
+Finite class number and the component decomposition give finitely many
+sheets at a common reference level for each datum. Refine to align
+the sheet stabilizers with the branch levels. Use a disjoint union of
+the coordinate targets. Changing representatives by rational elements
+$g,h$ at the two ends replaces $f$ on connected domains by
+$h\circ f\circ g^{-1}$, so \eqref{eq:paired-tower} still applies
+(\src{PinkBranchBound}{reference}{11}).
+
+At any neat level below the reference level, pull back these coordinates.
+We use the normalization theorem for immersive images in
+\src{PinkImage}{normalize_chart}{17}, based on the OpenAI normalization
+theorem. Properness modulo symmetries and the individual dimension
+bound give a smooth quasi-projective model of the image with a
+finite map to the coordinate target and a surjective local
+biholomorphism from the domain, invariant under sheet identifications.
+After refinement the sheet stabilizer has finite index in the
+arithmetic group of the branch, so finitely many coset translates
+of a compact set of representatives suffice. At a neat level the
+sheet projection is a local homeomorphism
+(\src{PinkCharts}{neat_charts}{55}). Only the effective action
+needs to be free. If $p$ denotes the finite map from the smooth
+model and $C$ is compact in that image, representatives over $p(C)$
+show that the inverse image of $C$ in the neat quotient is a closed
+subset of a compact set (\src{PinkSheetCover}{sheet_cover}{11}).
+The connected neat quotient therefore maps to the model by
+a proper local homeomorphism.
+Its degree may exceed one. The finite-cover form of Riemann existence algebraizes this
+remaining cover (\src{PinkCoverModel}{component_cover}{26}). We thus get
+a smooth model with an algebraic map to the coordinate target having
+finite fibres.
+
+For compatible neat levels $J,L$ the map
+\[
+ [x,a]_J\longmapsto [f(x),f(a)r]_L,\qquad r^{-1}f(J)r\subseteq L,
+\]
+is holomorphic in these local charts. The product of the algebraic coordinate maps has finite fibres.
+Its restriction to the Zariski closure of the graph thus preserves
+dimension, and the image of the graph is dense in that of its closure. By \eqref{eq:paired-tower} this
+dimension is at most that of the source component. The graph criterion
+\oai{AG/HolExtend}{morph_of_hol_dimZ}{79} applies. Indeed the graph is a
+closed analytic subset of its irreducible algebraic closure of the
+same dimension, hence fills it. Projection is bijective and is an
+isomorphism by normality in characteristic zero. This proves
+algebraicity (\src{PinkReference}{maps_of_bound}{48}).
+
+For arbitrary $K$ choose a sufficiently small neat $J$ normal in $K$.
+The finite image of $K/J$ acts algebraically. Its normal quasi-projective
+orbit space has exactly the required quotient topology and fibres.
+For two such quotients take a common finer source level mapping to
+both neat covers. The image of this algebraic pair is constructible by
+Chevalley's theorem. When the levels are compatible it is the graph
+of a continuous map, hence closed in the analytic topology and therefore
+Zariski closed. Work on each connected component of the normal source.
+For any Zariski closed subset of the product of source and target,
+intersect it with the graph and project to the source. This is the
+preimage under $x\mapsto(x,f(x))$. It is constructible by Chevalley's
+theorem and analytically closed by continuity, hence Zariski closed.
+The graph map is therefore Zariski continuous. Its image is irreducible
+since each connected component of a normal variety is irreducible.
+The projection from the reduced graph is bijective and quasi-finite,
+and is birational in characteristic zero. Zariski's main theorem
+and normality identify it with the source
+(\src{PinkBridge}{morph_iff_graph}{59}).
+
+Finally let $\pi$ be the finite orbit map, $x$ a smooth lift and
+$F\circ\pi$ holomorphic at $x$. The trace argument in
+\src{PinkAnalyticDescent}{analytic_iff}{515} avoids any freeness assumption.
+Choose functions $v$ regular on the inverse image of an affine neighbourhood downstairs and giving local coordinates at $x$ with $F\circ\pi=G(v)$ near $x$, and a regular $b$ equal to
+one at $x$ and zero elsewhere on the orbit. Set
+\[
+ V=(b(1-b),b(v-v(x))),\qquad
+ \delta=d(V_0),\quad d(t)(1-d(t))=t,\quad d(0)=0 ,
+\]
+where $d$ is the analytic inverse of $s\mapsto s(1-s)$ near zero. Then
+$w=b-\delta$ vanishes near the other orbit points. Near $x$ we have
+$v=v(x)+V'/(1-\delta)$, where $V'$ denotes the remaining entries.
+Writing $\operatorname{Tr}$ for the sum over the finite action image,
+we obtain locally
+\[
+ F\circ\pi=
+ \frac{\operatorname{Tr}\bigl(w\,G(v(x)+V'/(1-\delta))\bigr)}
+      {\operatorname{Tr}(w)} .
+\]
+Both traces descend analytically. Indeed the entries of $V$ vanish on
+the whole orbit. Their monic orbit polynomials have invariant regular
+coefficients and specialize to powers of the variable. Successive
+Weierstrass division reduces analytic expressions in $V$ to finite
+sums of monomials with analytic coefficients downstairs. Taking traces
+with regular weights then uses only invariant regular functions.
+The denominator at $x$ is the stabilizer order. This proves descent
+even at ramified points. The converse follows by pullback, and
+the germ map is injective since the analytic model is reduced.
+Moreover the quotient map is open, as the saturation of an open set
+is open. A function germ whose pullback vanishes near one lift
+therefore vanishes downstairs.
+For a germ satisfying the pullback condition in
+Theorem~\ref{thm:exist}, choose a neat lift and a domain point over it.
+The projection to that neat level is locally biholomorphic, so the
+pullback to the neat level is holomorphic at the chosen lift.
+The trace formula now gives an analytic germ downstairs.
+Conversely an analytic representative on a neighbourhood pulls back
+holomorphically along every domain projection over that neighbourhood.
+Thus the tower has the analytic quotient sheaf at every point
+(\src{PinkAllStalks}{all_stalks}{50}).
+
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:exist}]
+Apply Proposition~\ref{prop:pair-tower} to the pure systems of
+Section~\ref{sec:pure} and the relative theta coordinates. The preceding
+descent produces models and algebraic maps for all data and levels.
+Compositions agree on complex points by \eqref{eq:maps} and hence
+agree as morphisms of reduced complex varieties. The trace calculation
+gives the required description of the analytic germs. Applying
+Theorem~\ref{thm:main}(2) to these very models gives the last assertion.
+\end{proof}
+
+\appendix
+\section{Correspondence with the formal statements}\label{app:code}
+The source links refer to one fixed revision of \cite{Code}.
+The mathematical assertions have the following logical order. Let
+$\mathcal S$ range over compatible systems, let $P(\mathcal S)$ denote
+maximal atypical finiteness on all their open and closed unions, and
+let $A(\mathcal S)$ denote analytic comparison at all points. Suppressing
+the explicit carrier family in the existential quantifier, the root
+statement has the form
+\[
+ \bigl(P_{\rm semi}\ \land\ \forall\mathcal S\,P(\mathcal S)\bigr)
+ \quad\land\quad
+ \exists\mathcal S\,\bigl(P(\mathcal S)\land A(\mathcal S)\bigr).
+\]
+In the formal statement the carrier family $R$ and system $s$ are
+chosen together with $s.S=\operatorname{spaces}(R)$.
+The projection of the existence result to nonemptiness alone is often
+called \textsf{system\_exists}. It is a corollary of the construction.
+The existential assertion ensures that the universal claim is nonvacuous.
+
+\medskip
+\noindent\begin{tabular}{@{}p{.51\linewidth}p{.44\linewidth}@{}}
+\toprule
+Mathematical step & Linked declaration\\
+\midrule
+Fixed ambient dimension and maximality & \src{Statement}{Conclusion}{13}\\
+Two classes of ambient varieties & \src{Statement}{Semi}{19}, \src{Statement}{Mixed}{27}\\
+Mixed defect comparison & \src{Atypical}{maximalOptimal}{13}\\
+Quotient motion and rank test & \src{QuotientLeaf}{quotient_leaf_bounds}{23}\\
+Descent to the complex fibre & \src{SpreadFinite}{comp_of_spread}{13}\\
+Arithmetic input and finite pool & \src{ArithAvailability}{Direct.live}{95}, \src{DirectFinite}{stage_finite}{57}\\
+Semiabelian conclusion & \src{SemiFinal}{semiabelian_finiteness}{9}\\
+Degree bound and optimality & \src{MixedFinal}{combined}{40}, \src{Pink}{mixedMaximalFinite}{36}\\
+Full Hecke images & \src{HeckeUnion}{special_iff_double}{67}\\
+Both universal assertions & \src{Solution}{zilber_pink_original}{23}\\
+Adelic representatives & \src{AdeleProduct}{finite_cosets}{49}\\
+Cusp cover and forms & \src{PinkPureBendCover}{local_planes}{15}, \src{PinkCuspCover}{LocalPlanes.supply}{41}\\
+Simultaneous dimension bound & \src{PinkJacobiPair}{models_bound}{65}\\
+Analytic comparison & \src{PinkAllStalks}{all_stalks}{50}\\
+Construction of the algebraic system & \src{PinkCuspFinal}{mixed_uniformization}{11}\\
+Complete statement & \href{\our/Submission.lean\#L10}{\small\textsf{mathdb\_316098\_complete}}\\
+\bottomrule
+\end{tabular}
+
+\clearpage\paragraph{Verification scope.}
+The \href{\our/lean/evidence/uniformization/UniformizationAudit.txt}{entry audit}
+in Lean 4.34.1 lists the three axioms \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound} for the combined theorem. The
+\href{\our/lean/README.md}{build guide} distinguishes source checksums,
+kernel replay against imported dependencies and a fresh build.
+The article groups the formal steps into mathematical arguments.
+The prose and the identification of mathematical conventions with
+formal definitions remain subject to mathematical review.
+
+\paragraph{Attribution.}
+The mixed degree theorem and much of the theory of periods, arithmetic
+estimates, algebraic geometry and theta functions are due to OpenAI
+and the contributors to \cite{Library}. The present account follows
+the direct marked argument and the construction of compatible models
+in \cite{Code}. The comparison by transfer through a universal family
+in \cite{An} is independent of the direct reduction used here.
+OpenAI Codex assisted in the formalization and preparation of this manuscript.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{An}
+X.~An,
+\href{\our/paper/transfer.pdf}{\emph{Optimal subvarieties in semiabelian fibres}},
+preprint, 26 December 2026.
+
+\bibitem{Code}
+X.~An, \href{https://github.com/dawncx0825/JSP001045-ZilberPink/tree/\rev}{\emph{Zilber--Pink over the complex numbers}},
+Lean sources, revision \texttt{dcc83fba67c7}. See
+\href{\our/Submission.lean}{the entry theorem} and
+\href{\our/lean/JSP1045/Statement.lean}{the expanded definitions}.
+
+\bibitem{HP}
+P.~Habegger and J.~Pila,
+\href{https://arxiv.org/abs/1409.0771}{\emph{O-minimality and certain
+atypical intersections}}, Ann. Sci. \'Ec. Norm. Sup\'er. (4)
+\textbf{49} (2016), 813--858.
+
+\bibitem{OAI}
+OpenAI,
+\href{\up/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex}{\emph{Effective Zilber--Pink for mixed Shimura varieties}},
+preprint, December 2026, especially Theorem~1.1.
+
+\bibitem{Library}
+OpenAI and contributors,
+\href{https://github.com/openai/math/tree/\uprev/lean/OAI/AlgebraicGeometry/ZilberPink}{\emph{Zilber--Pink}},
+in the \texttt{openai/math} library at revision \texttt{25d68c071b48}.
+
+\bibitem{Pink}
+R.~Pink,
+\href{https://people.math.ethz.ch/~pink/ftp/phd/PinkDissertation.pdf}{\emph{Arithmetical compactification of mixed Shimura varieties}},
+Bonner Mathematische Schriften \textbf{209}, Bonn, 1990.
+
+\bibitem{Ser}
+L.~Sernau,
+\href{https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Lib/Hermitian/Cusp}{\emph{Hermitian cusp arguments}},
+Lean sources in \texttt{abc-lean}, revision \texttt{6b1a33c1a329}.
+\end{thebibliography}\endgroup
+\end{document}
